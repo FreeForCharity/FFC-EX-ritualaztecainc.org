@@ -1,0 +1,27 @@
+{
+  "domain": "ritualaztecainc.org",
+  "charityName": "Ritual Azteca Inc",
+  "websiteSituation": "New charity domain name and new charity website",
+  "currentWebsiteUrl": "",
+  "domainRegistrar": "No domain yet",
+  "requesterGitHubUsername": "clarkemoyer",
+  "technicalPocGitHubUsername": "RAI-xochipillimedrano",
+  "cloudflareZoneControlled": false,
+  "footer": {
+    "email": "ritualaztecainc@gmail.com",
+    "phone": "2135437834",
+    "address": "Los Angeles, CA",
+    "ein": "42-4285263",
+    "irsStatus": "",
+    "guideStarProfileUrl": "",
+    "guideStarDirectProfileUrl": "",
+    "socialLinks": ["facebook: https://www.facebook.com/RitualAztecaInc"],
+    "mission": "Preserving, teaching, and practicing indigenous Mesoamerican culture through traditional Aztec dance, music, and art.",
+    "donationUrl": "",
+    "volunteerUrl": ""
+  },
+  "leadership": [],
+  "generatedUtc": "2026-11-30T01:53:51.1079193Z",
+  "pendingFields": ["donationUrl", "volunteerUrl", "guidestar", "team"],
+  "pendingRendered": true
+}
