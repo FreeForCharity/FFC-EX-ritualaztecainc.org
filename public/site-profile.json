@@ -1,12 +1,12 @@
 {
   "schemaVersion": "ffc.site-profile.v1",
   "siteId": "https://freeforcharity.github.io",
-  "siteName": "Free For Charity",
+  "siteName": "Ritual Azteca Inc",
   "canonicalUrl": "https://freeforcharity.github.io",
   "organization": {
-    "name": "Free For Charity",
-    "ein": "46-2471893",
-    "nonprofitStatus": "https://schema.org/Nonprofit501c3"
+    "name": "Ritual Azteca Inc",
+    "ein": "42-4285263",
+    "nonprofitStatus": null
   },
   "supportedBy": {
     "name": "Free For Charity",
@@ -18,7 +18,7 @@
     "branch": "main"
   },
   "contacts": {
-    "primaryEmail": "clarkemoyer@freeforcharity.org",
+    "primaryEmail": "ritualaztecainc@gmail.com",
     "vulnerabilityDisclosureUrl": "https://freeforcharity.github.io/vulnerability-disclosure-policy"
   },
   "profileEndpoints": {
