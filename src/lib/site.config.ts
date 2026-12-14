@@ -253,16 +253,17 @@ export type SiteConfig = {
 
 export const siteConfig: SiteConfig = {
   name: 'Ritual Azteca Inc',
-  tagline: 'Nonprofit Organization',
+  tagline: 'Danza, Canto, Y Flor',
   mission:
     'Preserving, teaching, and practicing indigenous Mesoamerican culture through traditional Aztec dance, music, and art.',
   // Empty = a charity's Donate / Volunteer sections email contactEmail instead.
-  donationUrl: '',
-  volunteerUrl: '',
+  donationUrl: 'https://www.zeffy.com/en-US/donation-form/ritual-azteca-inc',
+  volunteerUrl:
+    'https://www.idealist.org/en/nonprofit/ef77a74d78044c49842e3b0a9d5000b1-ritual-azteca-inc-los-angeles',
   description:
-    'Preserving, teaching, and practicing indigenous Mesoamerican culture through traditional Aztec dance, music, and art.',
+    'Ritual Azteca Inc empowers the Los Angeles community by providing open, family-friendly access to public presentations, opening blessings, and educational workshops. We preserve cultural heritage and strengthen identity by welcoming participants of all levels to join us in honoring our ancestral roots and passing these sacred traditions to the next generation.',
   shortDescription:
-    'Preserving, teaching, and practicing indigenous Mesoamerican culture through traditional Aztec dance, music, and art.',
+    'Ritual Azteca Inc’s purpose is to preserve, teach, and practice indigenous Mesoamerican culture through traditional Aztec dance, music, and art.',
   // Bare origin only (drift-check enforced). The template deploys to the
   // GitHub Pages default URL; the /FFC-IN-FFC_Single_Page_Template subpath
   // comes from NEXT_PUBLIC_BASE_PATH, which siteUrl() folds in at build time.
@@ -270,8 +271,24 @@ export const siteConfig: SiteConfig = {
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
   contactEmail: 'ritualaztecainc@gmail.com',
-  keywords: ['nonprofit', 'charity', 'donate', 'volunteer', 'Ritual Azteca Inc'],
-  themeColor: '#ffffff',
+  keywords: [
+    'nonprofit',
+    'Ritual Azteca Inc',
+    'Aztec Dance',
+    'Danza Azteca',
+    'Aztec dance Los Angeles',
+    'traditional Aztec music',
+    'indigenous Mesoamerican culture',
+    'authentic Aztec dance group',
+    'Ritual Azteca Los Angeles',
+    'Aztec dance classes LA',
+    'free cultural events Los Angeles',
+    'family-friendly cultural workshops',
+    'Aztec drum huehuetl',
+    'cultural preservation nonprofit LA',
+    'indigenous arts charity California',
+  ],
+  themeColor: '#1D6358',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [{ label: 'Facebook', href: 'https://www.facebook.com/RitualAztecaInc' }],
   ein: '42-4285263',
@@ -312,7 +329,7 @@ export const siteConfig: SiteConfig = {
 
   // Footer-standard fields still awaiting the charity; each renders a visible
   // 'awaiting information' placeholder until it is filled in.
-  pending: ['donationUrl', 'volunteerUrl', 'guidestar', 'team'],
+  pending: ['guidestar'],
 }
 
 /**
