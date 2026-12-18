@@ -1,8 +1,8 @@
 {
   "schemaVersion": "ffc.site-profile.v1",
-  "siteId": "https://freeforcharity.github.io",
+  "siteId": "https://freeforcharity.github.io/FFC-EX-ritualaztecainc.org",
   "siteName": "Ritual Azteca Inc",
-  "canonicalUrl": "https://freeforcharity.github.io",
+  "canonicalUrl": "https://freeforcharity.github.io/FFC-EX-ritualaztecainc.org",
   "organization": {
     "name": "Ritual Azteca Inc",
     "ein": "42-4285263",
@@ -19,13 +19,13 @@
   },
   "contacts": {
     "primaryEmail": "ritualaztecainc@gmail.com",
-    "vulnerabilityDisclosureUrl": "https://freeforcharity.github.io/vulnerability-disclosure-policy"
+    "vulnerabilityDisclosureUrl": "https://freeforcharity.github.io/FFC-EX-ritualaztecainc.org/vulnerability-disclosure-policy"
   },
   "profileEndpoints": {
-    "siteProfile": "https://freeforcharity.github.io/site-profile.json",
-    "securityTxt": "https://freeforcharity.github.io/security.txt",
-    "sitemap": "https://freeforcharity.github.io/sitemap.xml",
-    "robots": "https://freeforcharity.github.io/robots.txt"
+    "siteProfile": "https://freeforcharity.github.io/FFC-EX-ritualaztecainc.org/site-profile.json",
+    "securityTxt": "https://freeforcharity.github.io/FFC-EX-ritualaztecainc.org/security.txt",
+    "sitemap": "https://freeforcharity.github.io/FFC-EX-ritualaztecainc.org/sitemap.xml",
+    "robots": "https://freeforcharity.github.io/FFC-EX-ritualaztecainc.org/robots.txt"
   },
   "trust": {
     "generatedBy": "Free For Charity template factory",
