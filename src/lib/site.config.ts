@@ -301,9 +301,10 @@ export const siteConfig: SiteConfig = {
     },
   ],
   guidestar: {
-    sealUrl: '',
-    profileUrl: '',
-    directProfileUrl: '',
+    sealUrl: 'https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/16766185/svg',
+    profileUrl:
+      'https://app.candid.org/profile/16766185/ritual-azteca-inc/?pkId=e0adf022-4e46-48f4-baa3-8488ece7c3f4&isActive=true',
+    directProfileUrl: 'https://www.guidestar.org/Profile/42-4285263',
   },
   supportedBy: {
     name: 'Free For Charity',
@@ -326,10 +327,6 @@ export const siteConfig: SiteConfig = {
     eventsFacebookPageUrl: 'https://www.facebook.com/freeforcharity',
     microsoftFormUrl: 'https://forms.office.com/r/vePxGq6JqG',
   },
-
-  // Footer-standard fields still awaiting the charity; each renders a visible
-  // 'awaiting information' placeholder until it is filled in.
-  pending: ['guidestar'],
 }
 
 /**

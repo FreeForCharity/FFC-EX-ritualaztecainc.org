@@ -9,7 +9,7 @@ import member1 from './team/xochipilli-alex-jose-medrano.json'
 import member2 from './team/elizabeth-teyuca.json'
 import member3 from './team/chalchihuitzili-salvador-melgoza.json'
 import member4 from './team/ruben-jr-gonzalez.json'
-import member5 from './team/quetzal.json'
+import member5 from './team/quetzal-victor-manuel-lopez.json'
 
 export type TeamMember = {
   /** Full name; the first + last initials seed the avatar monogram. */
