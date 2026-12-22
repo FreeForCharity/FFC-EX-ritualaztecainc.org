@@ -4,7 +4,7 @@ import React from 'react'
 import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
 import Link from 'next/link'
 import { FiMail, FiPhone, FiMapPin, FiArrowRight, FiLink2 } from 'react-icons/fi'
-import { FaFacebookF, FaLinkedinIn, FaGithub } from 'react-icons/fa'
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaGithub } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
 import type { IconType } from 'react-icons'
 import { SaleShareOptOut } from '@/components/sale-share-opt-out'
@@ -27,6 +27,7 @@ const PENDING_NOTE_CLASS = 'text-[15px] text-gray-300'
 // sensible placeholder instead of a misleading GitHub mark.
 const socialIconByLabel: Record<string, IconType> = {
   Facebook: FaFacebookF,
+  Instagram: FaInstagram,
   'X (Twitter)': FaXTwitter,
   Twitter: FaXTwitter,
   X: FaXTwitter,

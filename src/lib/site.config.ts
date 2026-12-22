@@ -290,9 +290,14 @@ export const siteConfig: SiteConfig = {
   ],
   themeColor: '#1D6358',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [{ label: 'Facebook', href: 'https://www.facebook.com/RitualAztecaInc' }],
+  social: [
+    { label: 'Facebook', href: 'https://www.facebook.com/RitualAztecaInc' },
+    { label: 'Instagram', href: 'https://www.instagram.com/ritual_azteca/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/ritual-azteca-inc/' },
+  ],
+  nonprofitStatus: 'https://schema.org/Nonprofit501c3',
   ein: '42-4285263',
-  phone: { display: '2135437834', tel: '2135437834' },
+  phone: { display: '(213) 543-7834', tel: '2135437834' },
   addresses: [
     {
       label: 'Main Address',
@@ -314,7 +319,7 @@ export const siteConfig: SiteConfig = {
     legalContactEmail: 'clarkemoyer@freeforcharity.org',
     cookieContactEmail: 'clarkemoyer@freeforcharity.org',
   },
-  taxStatusLabel: '',
+  taxStatusLabel: 'a US 501c3 Non Profit',
   sections: {
     showEndowment: true,
     showPrograms: true,
