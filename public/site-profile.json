@@ -6,7 +6,7 @@
   "organization": {
     "name": "Ritual Azteca Inc",
     "ein": "42-4285263",
-    "nonprofitStatus": null
+    "nonprofitStatus": "https://schema.org/Nonprofit501c3"
   },
   "supportedBy": {
     "name": "Free For Charity",
