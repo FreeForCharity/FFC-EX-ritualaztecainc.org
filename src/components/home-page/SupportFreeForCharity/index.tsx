@@ -52,21 +52,21 @@ const Index = () => {
         </h2>
 
         <div className="flex items-center flex-col lg:flex-row gap-[40px] lg:gap-[20px]">
-          {/* Left side: Description and pointing hands image */}
+          {/* Left side: Description and photo */}
           <div className="flex flex-col w-full lg:w-[50%]">
             <p className="mb-[20px] font-[400] text-[25px] leading-[150%] tracking-[0] text-center lg:text-left lato-font">
               {isSupportingOrgSite()
                 ? 'By donating you help drive our mission and allow us to support more charities with our Domain, Website, and other services.'
                 : `By donating you help drive ${siteConfig.name}'s mission.`}
             </p>
-            {/* Pointing hands image - flipped horizontally to point toward the form on the right */}
+            {/* Shown whole and unflipped, so the photographer credit stays readable */}
             <div className="w-full flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[400px] aspect-[578/386]">
+              <div className="relative w-full max-w-[400px] aspect-[800/1209]">
                 <Image
                   src={assetPath('/Images/support-free-for-charity.webp')}
-                  alt="support free for charity image"
+                  alt="A dancer holding a sleeping baby in a wrap as dancers and a musician move behind her. Photo by Sasha Olivas"
                   fill
-                  className="object-contain scale-x-[-1]"
+                  className="object-contain"
                   loading="lazy"
                 />
               </div>
