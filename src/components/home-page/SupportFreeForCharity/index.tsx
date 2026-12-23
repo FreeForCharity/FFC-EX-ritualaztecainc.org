@@ -35,6 +35,9 @@ const Index = () => {
   // no contact email (e.g. both pending) there is no link to offer at all.
   const hasDonateLink = /^https:/i.test(donateLink) || siteConfig.contactEmail.trim() !== ''
   const donationPending = isPending('donationUrl')
+  // A legal claim: only for a label stating 501(c)(3) status, never a "pre-" one.
+  const taxLabel = siteConfig.taxStatusLabel
+  const recognized501c3 = /501\s*\(?c\)?\s*\(?3/i.test(taxLabel) && !/\bpre\b/i.test(taxLabel)
   const donationFormProps: ExtendedIframeProps = {
     title: 'Donation form powered by Zeffy',
     style: donationFormStyle,
@@ -51,30 +54,20 @@ const Index = () => {
           Support {siteConfig.name}
         </h2>
 
-        <div className="flex items-center flex-col lg:flex-row gap-[40px] lg:gap-[20px]">
-          {/* Left side: Description and photo */}
-          <div className="flex flex-col w-full lg:w-[50%]">
-            <p className="mb-[20px] font-[400] text-[25px] leading-[150%] tracking-[0] text-center lg:text-left lato-font">
+        {/* Phones show the appeal and button first; wide screens put the photo on the left */}
+        <div className="flex items-center flex-col lg:flex-row gap-[40px]">
+          <div className="w-full lg:w-[50%] flex flex-col items-center gap-[20px]">
+            <p className="font-[400] text-[25px] leading-[150%] tracking-[0] text-center lato-font">
               {isSupportingOrgSite()
                 ? 'By donating you help drive our mission and allow us to support more charities with our Domain, Website, and other services.'
                 : `By donating you help drive ${siteConfig.name}'s mission.`}
             </p>
-            {/* Shown whole and unflipped, so the photographer credit stays readable */}
-            <div className="w-full flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[400px] aspect-[800/1209]">
-                <Image
-                  src={assetPath('/Images/support-free-for-charity.webp')}
-                  alt="A dancer holding a sleeping baby in a wrap as dancers and a musician move behind her. Photo by Sasha Olivas"
-                  fill
-                  className="object-contain"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Right side: the supporter's embedded Zeffy form, or a Donate link */}
-          <div className="w-full lg:w-[50%] flex flex-col items-center gap-[16px]">
+            {!isSupportingOrgSite() && (
+              <p className="text-[20px] leading-[150%] text-center lato-font">
+                Your support helps us keep our practices, public presentations and workshops open to
+                the community.
+              </p>
+            )}
             {embedUrl ? (
               <div
                 className="relative w-full max-w-[500px] h-[600px] bg-white rounded-lg shadow-lg overflow-hidden"
@@ -96,7 +89,7 @@ const Index = () => {
                   {...(/^https:/i.test(donateLink)
                     ? { target: '_blank', rel: 'noopener noreferrer' }
                     : {})}
-                  className="rounded-[27px] flex items-center justify-center px-[32px] py-[18px] text-white bg-[#1D6358] text-[20px] font-[400] lato-font"
+                  className="w-full max-w-[400px] rounded-full flex items-center justify-center text-center px-[32px] py-[20px] text-white bg-[#1D6358] text-[22px] font-[600] lato-font hover:opacity-90"
                 >
                   Donate to {siteConfig.name}
                 </a>
@@ -107,6 +100,24 @@ const Index = () => {
             {!embedUrl && donationPending && (
               <PendingNote className="text-center text-[18px] text-gray-700 lato-font" />
             )}
+            {!isSupportingOrgSite() && recognized501c3 && siteConfig.ein.trim() !== '' && (
+              <p className="text-[16px] text-gray-700 text-center lato-font">
+                {siteConfig.name} is a 501(c)(3) nonprofit. Contributions may be tax-deductible.
+              </p>
+            )}
+          </div>
+
+          {/* Shown whole and unflipped, so the photographer credit stays readable */}
+          <div className="w-full lg:w-[50%] flex justify-center lg:order-first">
+            <div className="relative w-full max-w-[400px] aspect-[800/1209] shadow-lg">
+              <Image
+                src={assetPath('/Images/support-free-for-charity.webp')}
+                alt="A dancer holding a sleeping baby in a wrap as dancers and a musician move behind her. Photo by Sasha Olivas"
+                fill
+                className="object-contain"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
       </div>

@@ -65,6 +65,16 @@ describe('SupportFreeForCharity', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
+  it.each([
+    ['a US 501c3 Non Profit', true],
+    ['a pre-501(c)(3) nonprofit', false],
+    ['   ', false],
+  ])('shows the tax note for label "%s": %s', (taxStatusLabel, shown) => {
+    asCharitySite({ taxStatusLabel })
+    const { container } = render(<Support />)
+    expect(container.textContent?.includes('tax-deductible')).toBe(shown)
+  })
+
   it('emails the charity when it has no donation page', () => {
     asCharitySite({ donationUrl: '' })
     render(<Support />)
