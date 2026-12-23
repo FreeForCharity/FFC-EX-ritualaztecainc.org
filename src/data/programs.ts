@@ -44,7 +44,7 @@ export const programs: Program[] = [
   {
     title: 'Public Cultural Presentations & Opening Blessings',
     description:
-      'We share authentic Mesoamerican music, traditional songs, and ceremonial Aztec dance with the broader Los Angeles community through free public performances and event opening blessings. Hosted at local parks, schools, and cultural gatherings, these family-friendly presentations educate audiences on the meaning behind our dances, regalia, and ancestral instruments while celebrating living indigenous heritage.',
+      'We share authentic Mesoamerican music, traditional songs, and ceremonial Aztec dance with the broader Los Angeles community through public presentations and opening blessing ceremonies. Hosted at local parks, schools, and cultural gatherings, these family-friendly presentations educate audiences on the meaning behind our dances, regalia, and ancestral instruments while celebrating living indigenous heritage. We provide the public and all in attendance the opportunity to take part in our sacred movements and to witness the rituals left behind by our ancestors.',
     link: {
       label: 'Request a Presentation or Blessing',
       href: 'https://docs.google.com/forms/d/1c8-JUcyg8A69DYIdw_d6HjXNQ_xgF4BloTtwMdqEjf0/viewform',
