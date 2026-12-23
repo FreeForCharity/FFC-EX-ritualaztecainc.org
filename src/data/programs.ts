@@ -10,6 +10,8 @@ export type Program = {
   location?: { name: string; address: string }
   schedule?: { day: string; time: string; about: string }[]
   note?: string
+  // Optional button under the card, opening in a new tab.
+  link?: { label: string; href: string }
 }
 
 // Empty in the template: the site build (701) and the refill run (708) write
@@ -43,6 +45,10 @@ export const programs: Program[] = [
     title: 'Public Cultural Presentations & Opening Blessings',
     description:
       'We share authentic Mesoamerican music, traditional songs, and ceremonial Aztec dance with the broader Los Angeles community through free public performances and event opening blessings. Hosted at local parks, schools, and cultural gatherings, these family-friendly presentations educate audiences on the meaning behind our dances, regalia, and ancestral instruments while celebrating living indigenous heritage.',
+    link: {
+      label: 'Request a Presentation or Blessing',
+      href: 'https://docs.google.com/forms/d/1c8-JUcyg8A69DYIdw_d6HjXNQ_xgF4BloTtwMdqEjf0/viewform',
+    },
   },
   {
     title: 'Traditional Arts & Regalia Workshops',

@@ -28,6 +28,16 @@ const CharityPrograms = () => {
                 {program.title}
               </h3>
               <p className="text-[1.125rem] leading-[150%] lato-font">{program.description}</p>
+              {program.link && (
+                <a
+                  href={program.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-block rounded-full bg-[#1D6358] px-6 py-3 text-center text-[1.125rem] font-[600] text-white lato-font hover:opacity-90"
+                >
+                  {program.link.label}
+                </a>
+              )}
               {program.location && (
                 <address className="mt-6 not-italic text-[1.125rem] leading-[150%] lato-font">
                   <strong>{program.location.name}</strong>
