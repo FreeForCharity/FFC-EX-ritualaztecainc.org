@@ -35,6 +35,9 @@ const Index = () => {
   // no contact email (e.g. both pending) there is no link to offer at all.
   const hasDonateLink = /^https:/i.test(donateLink) || siteConfig.contactEmail.trim() !== ''
   const donationPending = isPending('donationUrl')
+  // A legal claim: only for a label stating 501(c)(3) status, never a "pre-" one.
+  const taxLabel = siteConfig.taxStatusLabel
+  const recognized501c3 = /501\s*\(?c\)?\s*\(?3/i.test(taxLabel) && !/\bpre\b/i.test(taxLabel)
   const donationFormProps: ExtendedIframeProps = {
     title: 'Donation form powered by Zeffy',
     style: donationFormStyle,
@@ -97,13 +100,11 @@ const Index = () => {
             {!embedUrl && donationPending && (
               <PendingNote className="text-center text-[18px] text-gray-700 lato-font" />
             )}
-            {!isSupportingOrgSite() &&
-              siteConfig.taxStatusLabel !== '' &&
-              siteConfig.ein.trim() !== '' && (
-                <p className="text-[16px] text-gray-700 text-center lato-font">
-                  {siteConfig.name} is a 501(c)(3) nonprofit. Contributions may be tax-deductible.
-                </p>
-              )}
+            {!isSupportingOrgSite() && recognized501c3 && siteConfig.ein.trim() !== '' && (
+              <p className="text-[16px] text-gray-700 text-center lato-font">
+                {siteConfig.name} is a 501(c)(3) nonprofit. Contributions may be tax-deductible.
+              </p>
+            )}
           </div>
 
           {/* Shown whole and unflipped, so the photographer credit stays readable */}
