@@ -28,7 +28,7 @@ export const programs: Program[] = [
         day: 'Tuesday',
         time: '7:00 PM - 9:00 PM',
         about:
-          'Tuesday is an upbeat, full-on ofrenda/prayer wherein we open the circle in our traditional ways, offer our dances, songs, the smoke of sacred incense, and the music of our venerable Huehuetl, and close the circle in the same way we opened with the intention of gratitude.',
+          'Tuesday is an upbeat full-on ofrenda/prayer wherein we open the circle in our traditional ways, offer our dances, songs, the smoke of sacred incense, and the music of our venerable Huehuetl, and close the circle in the same way we opened with the intention of gratitude.',
       },
       {
         day: 'Thursday',
