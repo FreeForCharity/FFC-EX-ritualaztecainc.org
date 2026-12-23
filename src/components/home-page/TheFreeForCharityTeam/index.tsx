@@ -7,7 +7,7 @@ import { siteConfig } from '@/lib/site.config'
 
 // Team members are sourced from src/data/team/*.json (aggregated in
 // src/data/team.ts). To change the team, edit those JSON files — no need to
-// touch this component. Each card renders an initials monogram (no photos) and
+// touch this component. Each card shows a photo or an initials monogram, and
 // links to the member's LinkedIn when one is provided. The first three members
 // render in the top row and the remaining members in a second row.
 /**
@@ -50,6 +50,7 @@ const index = () => {
               name={member.name}
               role={member.role}
               linkedinUrl={member.linkedinUrl}
+              photo={member.photo}
             />
           ))}
         </div>
@@ -61,6 +62,7 @@ const index = () => {
                 name={member.name}
                 role={member.role}
                 linkedinUrl={member.linkedinUrl}
+                photo={member.photo}
               />
             ))}
           </div>

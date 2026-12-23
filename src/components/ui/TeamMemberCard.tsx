@@ -1,4 +1,6 @@
 import React from 'react'
+import Image from 'next/image'
+import { assetPath } from '@/lib/assetPath'
 
 interface TeamMemberCardProps {
   name: string
@@ -10,6 +12,8 @@ interface TeamMemberCardProps {
    * as "no link" so this component can never emit an unsafe external href.
    */
   linkedinUrl?: string
+  /** Optional portrait path under public/. Replaces the initials monogram. */
+  photo?: string
 }
 
 /**
@@ -49,19 +53,23 @@ export function safeLinkedInUrl(url: string | undefined): string | undefined {
   return parsed.href
 }
 
-export default function TeamMemberCard({ name, role, linkedinUrl }: TeamMemberCardProps) {
+export default function TeamMemberCard({ name, role, linkedinUrl, photo }: TeamMemberCardProps) {
   const safeUrl = safeLinkedInUrl(linkedinUrl)
 
   const content = (
     <div className="flex flex-col items-center max-w-[388px] w-full mx-auto">
-      {/* Initials monogram on the site brand color (no photos) */}
+      {/* Photo if supplied, otherwise an initials monogram on the brand color */}
       <div
         aria-hidden="true"
         className="relative w-[300px] h-[300px] mb-6 rounded-full overflow-hidden ring-4 ring-white shadow-xl bg-primary text-paper flex items-center justify-center"
       >
-        <span className="text-[96px] font-[400] leading-none lato-font select-none">
-          {memberInitials(name)}
-        </span>
+        {photo ? (
+          <Image src={assetPath(photo)} alt="" width={600} height={600} loading="lazy" />
+        ) : (
+          <span className="text-[96px] font-[400] leading-none lato-font select-none">
+            {memberInitials(name)}
+          </span>
+        )}
       </div>
 
       {/* Text Content */}
