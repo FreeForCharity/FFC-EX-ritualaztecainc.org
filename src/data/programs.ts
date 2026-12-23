@@ -6,6 +6,10 @@
 export type Program = {
   title: string
   description: string
+  // Optional class details, shown under the description.
+  location?: { name: string; address: string }
+  schedule?: { day: string; time: string; about: string }[]
+  note?: string
 }
 
 // Empty in the template: the site build (701) and the refill run (708) write
@@ -15,6 +19,25 @@ export const programs: Program[] = [
     title: 'Danza Azteca Practices / Ensayos',
     description:
       "These are weekly classes where members of the community gather to practice music, songs, and dances. The classes are open to all ages and from any background. The space is safe, has ample parking, convenient restrooms, and is indoors. We teach attendees the forms in which our ancestors would pray so that these customs and traditions aren't lost.",
+    location: {
+      name: 'The Los Angeles River Center & Gardens',
+      address: '570 W Ave 26, Los Angeles, CA 90065',
+    },
+    schedule: [
+      {
+        day: 'Tuesday',
+        time: '7:00 PM - 9:00 PM',
+        about:
+          'Tuesday is an upbeat, full-on ofrenda/prayer wherein we open the circle in our traditional ways, offer our dances, songs, the smoke of sacred incense, and the music of our venerable Huehuetl, and close the circle in the same way we opened with the intention of gratitude.',
+      },
+      {
+        day: 'Thursday',
+        time: '7:00 PM - 8:30 PM',
+        about:
+          'Thursday is a step by step class, wherein we cover one song for the duration of the class, going over each movement several times until those in attendance are familiar with the step before we move on to the next step of the dance.',
+      },
+    ],
+    note: 'Both classes are open to the public and we encourage all members of the community to participate.',
   },
   {
     title: 'Public Cultural Presentations & Opening Blessings',

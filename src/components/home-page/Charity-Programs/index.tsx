@@ -20,12 +20,36 @@ const CharityPrograms = () => {
           {configuredPrograms.map((program) => (
             <li
               key={program.title}
-              className="rounded-lg border border-[#1D6358]/30 bg-white p-8 shadow-sm"
+              className={`rounded-lg border border-[#1D6358]/30 bg-white p-8 shadow-sm ${
+                program.schedule ? 'md:col-span-3' : ''
+              }`}
             >
               <h3 className="mb-4 text-[1.625rem] font-[600] leading-[120%] lato-font">
                 {program.title}
               </h3>
               <p className="text-[1.125rem] leading-[150%] lato-font">{program.description}</p>
+              {program.location && (
+                <address className="mt-6 not-italic text-[1.125rem] leading-[150%] lato-font">
+                  <strong>{program.location.name}</strong>
+                  <br />
+                  {program.location.address}
+                </address>
+              )}
+              {program.schedule && (
+                <dl className="mt-6 grid gap-6 md:grid-cols-2 text-[1.125rem] leading-[150%] lato-font">
+                  {program.schedule.map((session) => (
+                    <div key={session.day}>
+                      <dt className="font-[600]">
+                        {session.day}, {session.time}
+                      </dt>
+                      <dd className="mt-2">{session.about}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {program.note && (
+                <p className="mt-6 text-[1.125rem] leading-[150%] lato-font">{program.note}</p>
+              )}
             </li>
           ))}
         </ul>
