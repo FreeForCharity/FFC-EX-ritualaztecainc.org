@@ -36,7 +36,7 @@ describe('Charity-Programs', () => {
 
   it('links to the request form in a new tab', () => {
     render(<CharityPrograms />)
-    const link = screen.getByRole('link', { name: 'Request a visit' })
+    const link = screen.getByRole('link', { name: 'Request a visit (opens in new tab)' })
     expect(link).toHaveAttribute('href', 'https://example.com/form')
     expect(link).toHaveAttribute('target', '_blank')
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')

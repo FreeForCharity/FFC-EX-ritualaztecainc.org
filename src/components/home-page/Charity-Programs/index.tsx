@@ -36,6 +36,7 @@ const CharityPrograms = () => {
                   className="mt-6 inline-block rounded-full bg-[#1D6358] px-6 py-3 text-center text-[1.125rem] font-[600] text-white lato-font hover:opacity-90"
                 >
                   {program.link.label}
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               )}
               {program.location && (
