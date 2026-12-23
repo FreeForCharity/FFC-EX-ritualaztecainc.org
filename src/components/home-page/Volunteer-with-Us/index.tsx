@@ -39,9 +39,9 @@ const index = () => {
 
         <Image
           src={assetPath('/Images/Volunteer-with-Us.webp')}
-          alt="Aztec dancers in feathered headdresses posing with community members in a park"
+          alt="Aztec dancers in feathered headdresses dancing on grass under papel picado banners"
           width={1083}
-          height={607}
+          height={762}
           className="mx-auto mt-[40px]"
           loading="lazy"
         ></Image>
