@@ -39,7 +39,7 @@ const index = () => {
 
         <Image
           src={assetPath('/Images/Volunteer-with-Us.webp')}
-          alt="Volunteer-with-Us"
+          alt="Aztec dancers in feathered headdresses posing with community members in a park"
           width={1083}
           height={607}
           className="mx-auto mt-[40px]"
