@@ -13,7 +13,11 @@ jest.mock('@/data/programs', () => ({
       schedule: [{ day: 'Tuesday', time: '7:00 PM - 9:00 PM', about: 'Session description' }],
       note: 'Open to the public',
     },
-    { title: 'Workshops', description: 'Workshop description' },
+    {
+      title: 'Workshops',
+      description: 'Workshop description',
+      link: { label: 'Request a visit', href: 'https://example.com/form' },
+    },
   ],
 }))
 
@@ -28,6 +32,14 @@ describe('Charity-Programs', () => {
     expect(screen.getByText('Tuesday, 7:00 PM - 9:00 PM', { exact: false })).toBeInTheDocument()
     expect(screen.getByText('Session description')).toBeInTheDocument()
     expect(screen.getByText('Open to the public')).toBeInTheDocument()
+  })
+
+  it('links to the request form in a new tab', () => {
+    render(<CharityPrograms />)
+    const link = screen.getByRole('link', { name: 'Request a visit (opens in new tab)' })
+    expect(link).toHaveAttribute('href', 'https://example.com/form')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
   it('gives only the card with a schedule the full row', () => {
