@@ -33,7 +33,7 @@ describe('TheFreeForCharityTeam', () => {
     expect(container.querySelector('#team')).not.toBeNull()
   })
 
-  itWhenVisible('renders a card per member with initials monograms and no photos', () => {
+  itWhenVisible('renders a card per member, with a photo only where one is supplied', () => {
     const { container } = render(<Team />)
     // One card per configured member, each exposing its name as a heading.
     // Counted from the data rather than from the template's sample roster: a
@@ -41,8 +41,10 @@ describe('TheFreeForCharityTeam', () => {
     // queryAll, not getAll: a pending roster has no configured member yet.
     const names = screen.queryAllByRole('heading', { level: 3 })
     expect(names.map((n) => n.textContent)).toEqual(configuredTeam.map((m) => m.name))
-    // No portrait images anywhere in the team section.
-    expect(container.querySelectorAll('img').length).toBe(0)
+    // Members without a photo keep their initials monogram.
+    expect(container.querySelectorAll('img').length).toBe(
+      configuredTeam.filter((m) => m.photo).length
+    )
   })
 })
 
