@@ -45,6 +45,14 @@ describe('memberInitials', () => {
 })
 
 describe('TeamMemberCard', () => {
+  it('shows a supplied photo in place of the initials', () => {
+    const { container } = render(
+      <TeamMemberCard name="Jane Doe" role="Chair" photo="/Images/team/jane.webp" />
+    )
+    expect(container.querySelector('img')).not.toBeNull()
+    expect(screen.queryByText('JD')).toBeNull()
+  })
+
   const baseProps = {
     name: 'Jane Doe',
     role: 'Executive Director',

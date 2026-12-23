@@ -2,8 +2,8 @@
 // This file imports team member data from JSON files in ./team/ directory
 // To edit team members, edit the JSON files directly in src/data/team/.
 // Each member needs: name and role. linkedinUrl is optional — when present the
-// member's card links to it. There are no photos: cards render an initials
-// monogram, so a forking charity never has to source or host portrait images.
+// member's card links to it. photo is optional (a path under public/); without
+// it the card renders an initials monogram.
 
 import member1 from './team/xochipilli-alex-jose-medrano.json'
 import member2 from './team/elizabeth-teyuca.json'
@@ -22,6 +22,8 @@ export type TeamMember = {
    * ignores any other host or scheme, so the card shows without a link.
    */
   linkedinUrl?: string
+  /** Optional portrait path under public/, e.g. "/Images/team/name.webp". */
+  photo?: string
 }
 
 export const team: TeamMember[] = [member1, member2, member3, member4, member5]
