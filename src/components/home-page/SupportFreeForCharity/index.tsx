@@ -97,11 +97,13 @@ const Index = () => {
             {!embedUrl && donationPending && (
               <PendingNote className="text-center text-[18px] text-gray-700 lato-font" />
             )}
-            {!isSupportingOrgSite() && siteConfig.ein.trim() !== '' && (
-              <p className="text-[16px] text-gray-700 text-center lato-font">
-                {siteConfig.name} is a 501(c)(3) nonprofit. Contributions may be tax-deductible.
-              </p>
-            )}
+            {!isSupportingOrgSite() &&
+              siteConfig.taxStatusLabel !== '' &&
+              siteConfig.ein.trim() !== '' && (
+                <p className="text-[16px] text-gray-700 text-center lato-font">
+                  {siteConfig.name} is a 501(c)(3) nonprofit. Contributions may be tax-deductible.
+                </p>
+              )}
           </div>
 
           {/* Shown whole and unflipped, so the photographer credit stays readable */}
