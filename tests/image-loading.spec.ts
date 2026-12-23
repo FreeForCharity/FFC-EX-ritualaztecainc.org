@@ -86,3 +86,15 @@ test.describe('Image Loading', () => {
     expect(naturalHeight).toBeGreaterThan(0)
   })
 })
+
+test.describe('Hero image circle', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('stays as wide as it is tall on a phone', async ({ page }) => {
+    await page.goto('/')
+    const circle = page.locator('#hero .aspect-square.rounded-full')
+    const box = await circle.boundingBox()
+    expect(box).not.toBeNull()
+    expect(Math.abs(box!.width - box!.height)).toBeLessThanOrEqual(1)
+  })
+})
