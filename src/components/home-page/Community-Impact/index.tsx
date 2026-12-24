@@ -51,8 +51,8 @@ const CommunityImpact = () => {
             >
               {gathering.photos?.map((photo) => (
                 <Image
-                  key={photo.src}
-                  src={assetPath(photo.src)}
+                  key={photo.file}
+                  src={assetPath(`/Images/gatherings/${photo.file}`)}
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
