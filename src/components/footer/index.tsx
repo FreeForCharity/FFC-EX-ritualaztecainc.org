@@ -244,7 +244,7 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Column 3: Contact Us */}
-        <div className="space-y-6 px-4 sm:px-0">
+        <div id="contact" className="space-y-6 px-4 sm:px-0 scroll-mt-[120px]">
           <h2 className="text-[28px] text-white">Contact Us</h2>
 
           <div className="space-y-4 text-sm">

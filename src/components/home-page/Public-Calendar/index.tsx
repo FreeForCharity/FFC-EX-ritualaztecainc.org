@@ -4,7 +4,6 @@ import { isSupportingOrgSite, siteConfig } from '@/lib/site.config'
 
 const PublicCalendar = () => {
   if (!calendarEmbedUrl || isSupportingOrgSite()) return null
-  const email = siteConfig.contactEmail.trim()
 
   return (
     <div id="calendar" className="py-[50px]">
@@ -15,13 +14,10 @@ const PublicCalendar = () => {
         <p className="mb-[30px] text-[20px] leading-[150%] text-center lato-font">
           Join us for our weekly practices, community presentations, and open ceremonies. Click any
           event below for full details, and please reach out via our{' '}
-          {email ? (
-            <a href={`mailto:${email}`} className="underline">
-              contact page
-            </a>
-          ) : (
-            'contact page'
-          )}{' '}
+          {/* The contact details are in the footer. */}
+          <a href="#contact" className="underline">
+            contact page
+          </a>{' '}
           before attending your first practice.
         </p>
         <iframe
