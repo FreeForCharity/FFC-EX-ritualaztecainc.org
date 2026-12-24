@@ -11,6 +11,7 @@ import Testimonials from '@/components/home-page/Testimonials'
 import TheFreeForCharityTeam from '@/components/home-page/TheFreeForCharityTeam'
 import FrequentlyAskedQuestions from '@/components/home-page/FrequentlyAskedQuestions'
 import Events from '@/components/home-page/Events'
+import PublicCalendar from '@/components/home-page/Public-Calendar'
 
 const index = () => {
   return (
@@ -18,6 +19,7 @@ const index = () => {
       <Hero />
       <Mission />
       <CharityPrograms />
+      <PublicCalendar />
       <Results2023 />
       <Testimonials />
       <VolunteerwithUs />
