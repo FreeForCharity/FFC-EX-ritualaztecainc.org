@@ -28,6 +28,33 @@ export type Gathering = {
 
 const allGatherings: Gathering[] = [
   {
+    title: 'Día de los Muertos celebration',
+    location: 'Santa Monica, CA',
+    date: '2026-11-05',
+    caption:
+      'Ritual Azteca Inc joined the campus community for the Día de los Muertos celebration hosted by the Santa Monica College Student Equity Center, Latino Center Adelante Program, and Basic Needs Program, leading a small procession to the student-made altar in the main quad where we offered traditional prayers for the photos displayed, shared traditional songs and dances, and invited those present to participate by teaching them the permission dance, El Permiso.',
+    photos: [
+      {
+        file: 'smc-muertos-group-2026.webp',
+        alt: 'The dance group around the altar of photos and marigolds in the main quad',
+        width: 1200,
+        height: 900,
+      },
+      {
+        file: 'smc-muertos-remarks-2026.webp',
+        alt: 'Dancers in regalia standing behind speakers at the Santa Monica College podium',
+        width: 1200,
+        height: 675,
+      },
+      {
+        file: 'smc-muertos-community-2026.webp',
+        alt: 'Dancers and community members with painted faces gathered around the altar',
+        width: 1200,
+        height: 900,
+      },
+    ],
+  },
+  {
     title: 'Boyle Heights Youth Fest',
     location: 'Boyle Heights, CA',
     date: '2026-06-06',
