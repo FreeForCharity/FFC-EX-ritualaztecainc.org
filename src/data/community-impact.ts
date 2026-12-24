@@ -20,6 +20,8 @@ export type Gathering = {
   caption: string
   /** ISO date (YYYY-MM-DD). Cards are listed newest first; undated ones go last. */
   date?: string
+  /** Optional videos in public/Images/gatherings/; `name` covers the .mp4 and its .webp poster. */
+  videos?: { name: string; label: string }[]
   /** Optional photos in public/Images/gatherings/, shown uncropped above the text. */
   photos?: { file: string; alt: string; width: number; height: number; credit?: string }[]
 }
@@ -54,9 +56,29 @@ const allGatherings: Gathering[] = [
     ],
   },
   {
-    title: 'Cultural Presentations',
-    location: 'Santa Monica College',
-    caption: 'We have presented twice at Santa Monica College.',
+    title: 'Latine Heritage Kick-Off',
+    location: 'Santa Monica, CA',
+    date: '2026-09-17',
+    caption:
+      'Ritual Azteca Inc stood alongside guest speakers to celebrate with students and faculty at the Latine Heritage Month Kick-Off hosted by the Santa Monica College Student Equity Center and the Latino Center Adelante Program at Santa Monica College, sharing traditional songs and dances and inviting the students present to join a community dance where they were taught the dance dedicated to Tonatiuh, our father sun.',
+    photos: [
+      {
+        file: 'smc-kickoff-2026.webp',
+        alt: 'A speaker at the Santa Monica College podium with dancers in regalia behind her',
+        width: 1200,
+        height: 1600,
+      },
+    ],
+    videos: [
+      {
+        name: 'smc-community-dance-2026',
+        label: 'Video: students and dancers in the community dance',
+      },
+      {
+        name: 'smc-kickoff-remarks-2026',
+        label: 'Video: the group standing with guest speakers at the podium',
+      },
+    ],
   },
   {
     title: 'Día de los Muertos Festival',

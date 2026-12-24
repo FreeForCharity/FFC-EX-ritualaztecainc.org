@@ -66,6 +66,24 @@ const CommunityImpact = () => {
                   )}
                 </figure>
               ))}
+              {gathering.videos?.map((video) => (
+                <video
+                  key={video.name}
+                  controls
+                  playsInline
+                  preload="none"
+                  width={540}
+                  height={960}
+                  poster={assetPath(`/Images/gatherings/${video.name}.webp`)}
+                  aria-label={video.label}
+                  className="w-full h-auto bg-black"
+                >
+                  <source
+                    src={assetPath(`/Images/gatherings/${video.name}.mp4`)}
+                    type="video/mp4"
+                  />
+                </video>
+              ))}
               <div className="p-8">
                 <h3 className="mb-2 text-[1.5rem] leading-[120%] cinzel-font">{gathering.title}</h3>
                 <p className="mb-4 font-[600] text-primary lato-font">

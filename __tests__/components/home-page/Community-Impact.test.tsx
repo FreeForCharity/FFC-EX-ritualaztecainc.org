@@ -28,6 +28,16 @@ describe('Community-Impact', () => {
     expect(gatherings[0].date).toBe('2026-11-01')
   })
 
+  it('offers each video with a poster and does not load it up front', () => {
+    render(<CommunityImpact />)
+    for (const { name, label } of gatherings.flatMap((g) => g.videos ?? [])) {
+      const video = screen.getByLabelText(label)
+      expect(video).toHaveAttribute('preload', 'none')
+      expect(video.getAttribute('poster')).toContain(`${name}.webp`)
+      expect(video.querySelector('source')?.getAttribute('src')).toContain(`${name}.mp4`)
+    }
+  })
+
   it("renders nothing on the supporting organization's own site", () => {
     asSupporterSite()
     const { container } = render(<CommunityImpact />)
