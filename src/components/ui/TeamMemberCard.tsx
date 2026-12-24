@@ -63,6 +63,8 @@ export default function TeamMemberCard({
   photo,
 }: TeamMemberCardProps) {
   const safeUrl = safeLinkedInUrl(linkedinUrl)
+  // "Nahuatl name - Name" stacks on two lines, Nahuatl name first.
+  const nameLines = name.split(' - ')
 
   const content = (
     <div className="flex flex-col items-center max-w-[388px] w-full mx-auto">
@@ -82,7 +84,13 @@ export default function TeamMemberCard({
 
       {/* Text Content */}
       <div className="text-center space-y-2">
-        <h3 className="text-[32px] font-[400] cinzel-font">{name}</h3>
+        <h3 className="text-[length:min(7vw,32px)] font-[400] cinzel-font">
+          {nameLines.map((line) => (
+            <React.Fragment key={line}>
+              <span className="block">{line}</span>{' '}
+            </React.Fragment>
+          ))}
+        </h3>
         {nahuatlTitle ? (
           <>
             <p className="text-[25px] font-[600] text-primary cinzel-font">{nahuatlTitle}</p>
