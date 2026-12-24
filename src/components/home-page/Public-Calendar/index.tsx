@@ -1,0 +1,38 @@
+import React from 'react'
+import { calendarEmbedUrl } from '@/data/calendar'
+import { isSupportingOrgSite, siteConfig } from '@/lib/site.config'
+
+const PublicCalendar = () => {
+  if (!calendarEmbedUrl || isSupportingOrgSite()) return null
+  const email = siteConfig.contactEmail.trim()
+
+  return (
+    <div id="calendar" className="py-[50px]">
+      <div className="w-[90%] mx-auto max-w-[1000px]">
+        <h2 className="mb-[20px] text-[30px] md:text-[48px] font-[400] leading-[120%] text-center faustina-font">
+          Our Public Calendar
+        </h2>
+        <p className="mb-[30px] text-[20px] leading-[150%] text-center lato-font">
+          Join us for our weekly practices, community presentations, and open ceremonies. Click any
+          event below for full details, and please reach out via our{' '}
+          {email ? (
+            <a href={`mailto:${email}`} className="underline">
+              contact page
+            </a>
+          ) : (
+            'contact page'
+          )}{' '}
+          before attending your first practice.
+        </p>
+        <iframe
+          src={calendarEmbedUrl}
+          title={`${siteConfig.name} public calendar`}
+          loading="lazy"
+          className="w-full h-[600px] border-0"
+        />
+      </div>
+    </div>
+  )
+}
+
+export default PublicCalendar
