@@ -1,10 +1,10 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { assetPath } from '@/lib/assetPath'
 import type { Gathering } from '@/data/community-impact'
+import { useDialogLightDismiss } from '@/lib/useDialogLightDismiss'
 
 type Props = { gathering: Gathering; date?: string }
 
@@ -20,47 +20,17 @@ const GatheringMedia = ({ gathering, date }: Props) => {
   ]
   const [index, setIndex] = useState<number | null>(null)
   const open = index !== null
-  const dialogRef = useRef<HTMLDivElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const lightDismiss = useDialogLightDismiss(dialogRef)
+  const step = (by: number) =>
+    setIndex((i) => (i === null ? i : (i + by + items.length) % items.length))
 
+  // Native modal dialog: the browser makes the page behind inert, handles
+  // Escape and returns focus to the cover when it closes.
   useEffect(() => {
-    if (!open) return
-    const opener = document.activeElement as HTMLElement | null
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      const onVideo = (event.target as HTMLElement).tagName === 'VIDEO'
-      const step = (by: number) =>
-        setIndex((i) => (i === null ? i : (i + by + items.length) % items.length))
-      if (event.key === 'Escape') setIndex(null)
-      else if (event.key === 'ArrowRight' && !onVideo) step(1)
-      else if (event.key === 'ArrowLeft' && !onVideo) step(-1)
-      else if (event.key === 'Tab') {
-        // Keep keyboard focus inside the gallery while it is open.
-        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>('button, video')
-        if (!focusable?.length) return
-        const first = focusable[0]
-        const last = focusable[focusable.length - 1]
-        const inside = dialogRef.current?.contains(document.activeElement)
-        if (event.shiftKey && (document.activeElement === first || !inside)) {
-          event.preventDefault()
-          last.focus()
-        } else if (!event.shiftKey && (document.activeElement === last || !inside)) {
-          event.preventDefault()
-          first.focus()
-        }
-      }
-    }
-
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = overflow
-      opener?.focus()
-    }
-  }, [open, items.length])
+    const dialog = dialogRef.current
+    if (open && dialog && !dialog.open) dialog.showModal()
+  }, [open])
 
   const cover = photos[0]
   if (!cover) return null
@@ -121,88 +91,82 @@ const GatheringMedia = ({ gathering, date }: Props) => {
         </figcaption>
       )}
 
-      {index !== null &&
-        current &&
-        createPortal(
-          <div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${gathering.title} gallery`}
-            onClick={(event) => event.target === event.currentTarget && setIndex(null)}
-            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/90 p-4"
-          >
-            <div className="flex max-h-full w-full max-w-[900px] flex-col gap-3 overflow-y-auto text-center text-white">
-              <button
-                ref={closeRef}
-                type="button"
-                onClick={() => setIndex(null)}
-                aria-label="Close gallery"
-                className={`${arrow} self-end`}
-              >
-                ×
-              </button>
-              <p className="text-[1.25rem] cinzel-font">{gathering.title}</p>
-              {date && <p className="text-[0.875rem] lato-font">{date}</p>}
-              {current.photo ? (
-                <>
-                  <Image
-                    key={current.photo.file}
-                    src={assetPath(`/Images/gatherings/${current.photo.file}`)}
-                    alt={current.photo.alt}
-                    width={current.photo.width}
-                    height={current.photo.height}
-                    className="mx-auto h-auto max-h-[60vh] w-auto max-w-full"
+      {index !== null && current && (
+        <dialog
+          ref={dialogRef}
+          {...{ closedby: 'any' }}
+          onClose={() => setIndex(null)}
+          {...lightDismiss}
+          onKeyDown={(event) => {
+            // Arrow keys on a video seek it, so leave those alone.
+            if ((event.target as HTMLElement).tagName === 'VIDEO') return
+            if (event.key === 'ArrowRight') step(1)
+            if (event.key === 'ArrowLeft') step(-1)
+          }}
+          aria-label={`${gathering.title} gallery`}
+          className="m-auto max-h-[95vh] w-[calc(100%-2rem)] max-w-[900px] overflow-y-auto rounded-lg bg-black p-0 backdrop:bg-black/80"
+        >
+          <div className="flex flex-col gap-3 p-4 text-center text-white">
+            <button
+              type="button"
+              onClick={() => dialogRef.current?.close()}
+              aria-label="Close gallery"
+              className={`${arrow} self-end`}
+            >
+              ×
+            </button>
+            <p className="text-[1.25rem] cinzel-font">{gathering.title}</p>
+            {date && <p className="text-[0.875rem] lato-font">{date}</p>}
+            {current.photo ? (
+              <>
+                <Image
+                  key={current.photo.file}
+                  src={assetPath(`/Images/gatherings/${current.photo.file}`)}
+                  alt={current.photo.alt}
+                  width={current.photo.width}
+                  height={current.photo.height}
+                  className="mx-auto h-auto max-h-[60vh] w-auto max-w-full"
+                />
+                <p className="text-[0.875rem] lato-font">{current.photo.alt}</p>
+                {current.photo.credit && (
+                  <p className="text-[0.875rem] lato-font">{current.photo.credit}</p>
+                )}
+              </>
+            ) : (
+              <>
+                <video
+                  key={current.video.name}
+                  controls
+                  playsInline
+                  preload="none"
+                  width={540}
+                  height={960}
+                  poster={assetPath(`/Images/gatherings/${current.video.name}.webp`)}
+                  aria-label={current.video.label}
+                  className="mx-auto h-auto max-h-[60vh] w-auto max-w-full bg-black"
+                >
+                  <source
+                    src={assetPath(`/Images/gatherings/${current.video.name}.mp4`)}
+                    type="video/mp4"
                   />
-                  <p className="text-[0.875rem] lato-font">{current.photo.alt}</p>
-                  {current.photo.credit && (
-                    <p className="text-[0.875rem] lato-font">{current.photo.credit}</p>
-                  )}
-                </>
-              ) : (
-                <>
-                  <video
-                    key={current.video.name}
-                    controls
-                    playsInline
-                    preload="none"
-                    width={540}
-                    height={960}
-                    poster={assetPath(`/Images/gatherings/${current.video.name}.webp`)}
-                    aria-label={current.video.label}
-                    className="mx-auto h-auto max-h-[60vh] w-auto max-w-full bg-black"
-                  >
-                    <source
-                      src={assetPath(`/Images/gatherings/${current.video.name}.mp4`)}
-                      type="video/mp4"
-                    />
-                  </video>
-                  <p className="text-[0.875rem] lato-font">{current.video.label}</p>
-                </>
-              )}
-              <div className="flex items-center justify-center gap-6">
-                <button
-                  type="button"
-                  onClick={() => setIndex((index - 1 + items.length) % items.length)}
-                  className={arrow}
-                >
-                  Previous
-                </button>
-                <span aria-live="polite" className="lato-font">
-                  {index + 1} / {items.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setIndex((index + 1) % items.length)}
-                  className={arrow}
-                >
-                  Next
-                </button>
-              </div>
+                </video>
+                <p className="text-[0.875rem] lato-font">{current.video.label}</p>
+              </>
+            )}
+            <div className="flex items-center justify-center gap-6">
+              <button type="button" onClick={() => step(-1)} className={arrow}>
+                Previous
+              </button>
+              <span aria-live="polite" className="lato-font">
+                {index + 1} / {items.length}
+              </span>
+              <button type="button" onClick={() => step(1)} className={arrow}>
+                Next
+              </button>
             </div>
-          </div>,
-          document.body
-        )}
+          </div>
+        </dialog>
+      )}
     </figure>
   )
 }

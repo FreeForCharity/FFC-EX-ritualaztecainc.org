@@ -29,27 +29,16 @@ describe('Community-Impact', () => {
     expect(gatherings[0].date).toBe('2026-11-05')
   })
 
-  it('opens a gallery, steps through it with the keyboard and closes it', () => {
+  it('opens a gallery, steps through it and closes it', () => {
     render(<CommunityImpact />)
-    const opener = screen.getByRole('button', { name: /View gallery for .*Santa Monica: 3 photos/ })
-    opener.focus()
-    fireEvent.click(opener)
-    expect(screen.getByRole('dialog')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Close gallery' })).toHaveFocus()
+    fireEvent.click(screen.getByRole('button', { name: /Santa Monica, CA: 3 photos/ }))
+    expect(screen.getByRole('dialog')).toHaveAttribute('open')
     expect(screen.getByText('1 / 3')).toBeInTheDocument()
-    fireEvent.keyDown(document, { key: 'ArrowLeft' })
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowLeft' })
     expect(screen.getByText('3 / 3')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     expect(screen.getByText('1 / 3')).toBeInTheDocument()
-    fireEvent.keyDown(document, { key: 'Escape' })
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    expect(opener).toHaveFocus()
-  })
-
-  it('closes the gallery on a click outside its content', () => {
-    render(<CommunityImpact />)
-    fireEvent.click(screen.getAllByRole('button', { name: /View gallery/ })[0])
-    fireEvent.click(screen.getByRole('dialog'))
+    fireEvent.click(screen.getByRole('button', { name: 'Close gallery' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
