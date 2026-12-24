@@ -33,6 +33,14 @@ describe('fonts module exports', () => {
     expect(fonts.map((f) => f.display)).toEqual(['swap', 'swap'])
   })
 
+  it('keeps each variable weight range in the normal style', () => {
+    const faces = fonts.map((f) => f.src!.map(({ weight, style }) => ({ weight, style })))
+    expect(faces).toEqual([
+      [{ weight: '400 900', style: 'normal' }],
+      [{ weight: '200 800', style: 'normal' }],
+    ])
+  })
+
   it('loads each variable family from one committed font file with its license', () => {
     for (const font of fonts) {
       expect(font.src).toHaveLength(1)
