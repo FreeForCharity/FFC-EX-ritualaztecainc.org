@@ -4,7 +4,7 @@
 export const impactMetrics = [
   { value: 'Free', label: 'Weekly Classes' },
   { value: '2x Weekly', label: 'Public Practices & Classes' },
-  { value: '4', label: 'Community Hosts' },
+  { value: '5', label: 'Community Hosts' },
 ]
 
 export const communityHosts = [
@@ -12,6 +12,7 @@ export const communityHosts = [
   'El Sereno Community Arts',
   'Frogtown Arts',
   'Boyle Heights Youth Fest',
+  'Mujeres de la Tierra',
 ]
 
 export type Gathering = {
@@ -27,6 +28,27 @@ export type Gathering = {
 }
 
 const allGatherings: Gathering[] = [
+  {
+    title: 'Día de los Muertos community festival',
+    location: 'Cypress Park, CA',
+    date: '2026-10-20',
+    caption:
+      'Ritual Azteca Inc participated in the Día de los Muertos community festival hosted by Mujeres de la Tierra at the Los Angeles River Center and Gardens, dancing alongside the group Xipe Totec to share traditional songs and dances in support of the local community.',
+    photos: [
+      {
+        file: 'river-center-arch-2026.webp',
+        alt: 'The dance group in front of the lit archway of the Los Angeles River Center and Gardens',
+        width: 1200,
+        height: 900,
+      },
+      {
+        file: 'river-center-courtyard-2026.webp',
+        alt: 'Dancers in regalia posing in the courtyard at night',
+        width: 1200,
+        height: 900,
+      },
+    ],
+  },
   {
     title: 'Día de los Muertos celebration',
     location: 'Santa Monica, CA',
