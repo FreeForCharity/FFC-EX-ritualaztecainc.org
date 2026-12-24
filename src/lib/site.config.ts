@@ -261,7 +261,7 @@ export const siteConfig: SiteConfig = {
   volunteerUrl:
     'https://www.idealist.org/en/nonprofit/ef77a74d78044c49842e3b0a9d5000b1-ritual-azteca-inc-los-angeles',
   description:
-    'Ritual Azteca Inc empowers the Los Angeles community by providing open, family-friendly access to public presentations, opening blessings, and educational workshops. We preserve cultural heritage and strengthen identity by welcoming participants of all levels to join us in honoring our ancestral roots and passing these sacred traditions to the next generation.',
+    'Ritual Azteca Inc empowers the Los Angeles community through open, family-friendly access to traditional Mesoamerican arts, cultural education, and ceremonial gatherings. We preserve living heritage and strengthen cultural identity by welcoming participants of all levels to honor ancestral roots and carry these sacred traditions forward to the next generation.',
   shortDescription:
     'Ritual Azteca Inc’s purpose is to preserve, teach, and practice indigenous Mesoamerican culture through traditional Aztec dance, music, and art.',
   // Bare origin only (drift-check enforced). The template deploys to the

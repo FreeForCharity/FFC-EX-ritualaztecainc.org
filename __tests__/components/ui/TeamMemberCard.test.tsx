@@ -62,6 +62,15 @@ describe('TeamMemberCard', () => {
     expect(title.compareDocumentPosition(role) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
+  it('stacks a Nahuatl name above the other name', () => {
+    render(<TeamMemberCard name="Quetzal - Jane Doe" role="Chair" />)
+    const first = screen.getByText('Quetzal')
+    const second = screen.getByText('Jane Doe')
+    expect(first).toHaveClass('block')
+    expect(second).toHaveClass('block')
+    expect(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   const baseProps = {
     name: 'Jane Doe',
     role: 'Executive Director',

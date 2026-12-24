@@ -32,8 +32,8 @@ const CharityHeroBackground = () => {
 
       <div className="hero-container flex flex-col lg:flex-row gap-[40px] lg:gap-[0px] items-center justify-between relative z-10 text-white pt-[130px] w-[90%] mx-auto max-w-[1280px] lg:px-[20px]">
         <div className="w-full lg:w-[565px]">
-          <h1 className="text-[50px] lg:text-[60px] font-[500] text-[#FFFFFF] leading-[120%] mb-[20px] faustina-font">
-            Welcome to <br /> {siteConfig.name}
+          <h1 className="text-[length:min(8.5vw,50px)] lg:text-[54px] font-[500] text-[#FFFFFF] leading-[120%] mb-[20px] faustina-font">
+            Welcome to <br /> <span className="whitespace-nowrap">{siteConfig.name}</span>
           </h1>
           <p className="text-[24px] font-[400] leading-[120%] text-[#FFFFFF] mb-[20px] lato-font">
             {strapline}

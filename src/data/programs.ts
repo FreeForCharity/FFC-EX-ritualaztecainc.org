@@ -44,7 +44,7 @@ export const programs: Program[] = [
   {
     title: 'Teotequitl & Tepehualli',
     description:
-      'We share authentic Mesoamerican music, traditional songs, and ceremonial Aztec dance with the broader Los Angeles community through public presentations and opening blessing ceremonies. Hosted at local parks, schools, and cultural gatherings, these family-friendly presentations educate audiences on the meaning behind our dances, regalia, and ancestral instruments while celebrating living indigenous heritage. We provide the public and all in attendance the opportunity to take part in our sacred movements and to witness the rituals left behind by our ancestors.',
+      'We bring authentic Mesoamerican music, traditional songs, and ceremonial Aztec dance to parks, schools, and community gatherings across Southern California. Designed for audiences of all ages, each presentation shares the stories and meaning behind our dances, regalia, and ancestral instruments. Attendees are invited not only to witness these time-honored rituals, but also to step into the circle and take part in the movements themselves.',
     link: {
       label: 'Request a Presentation or Blessing',
       href: 'https://docs.google.com/forms/d/1c8-JUcyg8A69DYIdw_d6HjXNQ_xgF4BloTtwMdqEjf0/viewform',

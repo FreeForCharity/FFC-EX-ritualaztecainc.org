@@ -40,7 +40,9 @@ describe('TheFreeForCharityTeam', () => {
     // provisioned charity may list a single board member.
     // queryAll, not getAll: a pending roster has no configured member yet.
     const names = screen.queryAllByRole('heading', { level: 3 })
-    expect(names.map((n) => n.textContent)).toEqual(configuredTeam.map((m) => m.name))
+    expect(names.map((n) => n.textContent?.trim())).toEqual(
+      configuredTeam.map((m) => m.name.replace(' - ', ' '))
+    )
     // Members without a photo keep their initials monogram.
     expect(container.querySelectorAll('img').length).toBe(
       configuredTeam.filter((m) => m.photo).length
