@@ -24,7 +24,7 @@ const CharityPrograms = () => {
                 program.schedule ? 'md:col-span-3' : ''
               }`}
             >
-              <h3 className="mb-4 text-[1.625rem] font-[600] leading-[120%] lato-font">
+              <h3 className="mb-4 text-[1.625rem] font-[600] leading-[120%] cinzel-font">
                 {program.title}
               </h3>
               <p className="text-[1.125rem] leading-[150%] lato-font">{program.description}</p>

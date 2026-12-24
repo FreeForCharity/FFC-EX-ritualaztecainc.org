@@ -82,10 +82,10 @@ export default function TeamMemberCard({
 
       {/* Text Content */}
       <div className="text-center space-y-2">
-        <h3 className="text-[32px] font-[400] lato-font">{name}</h3>
+        <h3 className="text-[32px] font-[400] cinzel-font">{name}</h3>
         {nahuatlTitle ? (
           <>
-            <p className="text-[25px] font-[600] text-primary lato-font">{nahuatlTitle}</p>
+            <p className="text-[25px] font-[600] text-primary cinzel-font">{nahuatlTitle}</p>
             <p className="text-[18px] font-[400] text-gray-600 lato-font">{role}</p>
           </>
         ) : (
