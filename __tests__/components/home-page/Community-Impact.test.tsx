@@ -18,6 +18,13 @@ describe('Community-Impact', () => {
     )
   })
 
+  it('shows the date and photos, newest gathering first', () => {
+    render(<CommunityImpact />)
+    expect(screen.getByText('October 17, 2026')).toHaveAttribute('datetime', '2026-10-17')
+    expect(screen.getAllByRole('img')).toHaveLength(2)
+    expect(gatherings[0].date).toBe('2026-10-17')
+  })
+
   it("renders nothing on the supporting organization's own site", () => {
     asSupporterSite()
     const { container } = render(<CommunityImpact />)

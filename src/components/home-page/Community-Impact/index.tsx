@@ -4,6 +4,15 @@ import { assetPath } from '@/lib/assetPath'
 import { isSupportingOrgSite } from '@/lib/site.config'
 import { communityHosts, gatherings, impactMetrics } from '@/data/community-impact'
 
+// UTC on both sides, so the day never shifts with the builder's time zone.
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+
 const CommunityImpact = () => {
   if (isSupportingOrgSite()) return null
 
@@ -34,25 +43,34 @@ const CommunityImpact = () => {
           {communityHosts.join(' · ')}
         </p>
 
-        <ul className="mt-[40px] grid gap-8 md:grid-cols-3">
+        <ul className="mt-[40px] grid items-start gap-8 md:grid-cols-3">
           {gatherings.map((gathering) => (
             <li
               key={gathering.title}
               className="overflow-hidden rounded-lg border border-[#1D6358]/30 bg-white shadow-sm"
             >
-              {gathering.photo && (
+              {gathering.photos?.map((photo) => (
                 <Image
-                  src={assetPath(gathering.photo.src)}
-                  alt={gathering.photo.alt}
-                  width={gathering.photo.width}
-                  height={gathering.photo.height}
+                  key={photo.src}
+                  src={assetPath(photo.src)}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
                   loading="lazy"
-                  className="w-full aspect-[4/3] object-cover"
+                  className="w-full h-auto"
                 />
-              )}
+              ))}
               <div className="p-8">
                 <h3 className="mb-2 text-[1.5rem] leading-[120%] cinzel-font">{gathering.title}</h3>
-                <p className="mb-4 font-[600] text-primary lato-font">{gathering.location}</p>
+                <p className="mb-4 font-[600] text-primary lato-font">
+                  {gathering.location}
+                  {gathering.date && (
+                    <>
+                      {' · '}
+                      <time dateTime={gathering.date}>{formatDate(gathering.date)}</time>
+                    </>
+                  )}
+                </p>
                 <p className="text-[1.125rem] leading-[150%] lato-font">{gathering.caption}</p>
               </div>
             </li>
