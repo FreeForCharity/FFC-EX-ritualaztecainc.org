@@ -17,8 +17,7 @@ const PublicCalendar = () => {
           <br />
           Click any event below for full details.
           <br />
-          Please reach out through our{' '}
-          {/* The contact details are in the footer. */}
+          Please reach out through our {/* The contact details are in the footer. */}
           <a href="#contact" className="underline">
             contact page
           </a>{' '}
