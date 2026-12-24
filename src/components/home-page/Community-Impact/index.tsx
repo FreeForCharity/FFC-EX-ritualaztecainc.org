@@ -1,0 +1,67 @@
+import React from 'react'
+import Image from 'next/image'
+import { assetPath } from '@/lib/assetPath'
+import { isSupportingOrgSite } from '@/lib/site.config'
+import { communityHosts, gatherings, impactMetrics } from '@/data/community-impact'
+
+const CommunityImpact = () => {
+  if (isSupportingOrgSite()) return null
+
+  return (
+    <section id="impact" aria-labelledby="community-impact-heading" className="py-[52px]">
+      <div className="w-[90%] mx-auto max-w-[1280px]">
+        <h2
+          id="community-impact-heading"
+          className="font-[400] text-[2.5rem] lg:text-[3rem] leading-[120%] text-center mb-[40px]"
+        >
+          Community Impact &amp; Past Gatherings
+        </h2>
+
+        <ul className="grid grid-cols-3 gap-4 text-center">
+          {impactMetrics.map((metric) => (
+            <li key={metric.label}>
+              <p className="text-[1.5rem] md:text-[2.5rem] font-[700] text-primary cinzel-font">
+                {metric.value}
+              </p>
+              <p className="text-[0.875rem] md:text-[1.125rem] leading-[140%] lato-font">
+                {metric.label}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-[40px] border-y border-[#1D6358]/30 py-4 text-center text-[1.125rem] leading-[150%] lato-font">
+          {communityHosts.join(' · ')}
+        </p>
+
+        <ul className="mt-[40px] grid gap-8 md:grid-cols-3">
+          {gatherings.map((gathering) => (
+            <li
+              key={gathering.title}
+              className="overflow-hidden rounded-lg border border-[#1D6358]/30 bg-white shadow-sm"
+            >
+              {gathering.photo && (
+                <Image
+                  src={assetPath(gathering.photo.src)}
+                  alt={gathering.photo.alt}
+                  width={gathering.photo.width}
+                  height={gathering.photo.height}
+                  loading="lazy"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+              )}
+              <div className="p-8">
+                <h3 className="mb-2 text-[1.5rem] leading-[120%] cinzel-font">{gathering.title}</h3>
+                <p className="mb-4 font-[600] text-primary lato-font">{gathering.location}</p>
+                <p className="text-[1.125rem] leading-[150%] lato-font">{gathering.caption}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="w-[95%] mt-[80px] mx-auto border border-[#1D6358]"></div>
+    </section>
+  )
+}
+
+export default CommunityImpact
