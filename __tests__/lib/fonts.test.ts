@@ -15,7 +15,7 @@ jest.mock('next/font/local', () => ({
   }),
 }))
 
-import { openSans, lato, faustina } from '../../src/lib/fonts'
+import { cinzel, plusJakartaSans } from '../../src/lib/fonts'
 
 const ROOT = join(__dirname, '..', '..')
 const SRC_DIR = join(ROOT, 'src')
@@ -25,106 +25,24 @@ const FONTS_MODULE_DIR = join(SRC_DIR, 'lib')
 type LocalSrc = { path: string; weight: string; style: string }
 type MockFont = { variable?: string; src?: LocalSrc[]; display?: string }
 
-const allFonts = { openSans, lato, faustina } as const
-type FontName = keyof typeof allFonts
-
-const srcOf = (font: unknown) => (font as MockFont).src ?? []
+const fonts = [cinzel, plusJakartaSans] as unknown as MockFont[]
 
 describe('fonts module exports', () => {
-  it('exports exactly the three expected font instances', () => {
-    expect(Object.keys(allFonts).sort()).toEqual(['faustina', 'lato', 'openSans'].sort())
-    for (const font of Object.values(allFonts)) {
-      expect(font).toBeDefined()
-      expect(typeof font).toBe('object')
-    }
+  it('exposes the two CSS variables with swap display', () => {
+    expect(fonts.map((f) => f.variable)).toEqual(['--font-cinzel', '--font-jakarta'])
+    expect(fonts.map((f) => f.display)).toEqual(['swap', 'swap'])
   })
 
-  it('exposes a CSS variable name on every font matching --font-<kebab-name>', () => {
-    const expected: Record<FontName, string> = {
-      openSans: '--font-open-sans',
-      lato: '--font-lato',
-      faustina: '--font-faustina',
-    }
-    for (const [name, font] of Object.entries(allFonts)) {
-      expect({ name, variable: (font as MockFont).variable }).toEqual({
-        name,
-        variable: expected[name as FontName],
-      })
-    }
-  })
-
-  it('uses swap display for every font', () => {
-    for (const [name, font] of Object.entries(allFonts)) {
-      expect({ name, display: (font as MockFont).display }).toEqual({ name, display: 'swap' })
-    }
-  })
-
-  // A `weight` is either one weight ('400', a static file) or a range
-  // ('300 800', a variable file covering every weight in between).
-  const covers = (weight: string, w: string) => {
-    const [lo, hi = lo] = weight.split(' ').map(Number)
-    return Number(w) >= lo && Number(w) <= hi
-  }
-
-  it('covers every normal-style weight the Google definition had', () => {
-    const expectedWeights: Record<FontName, string[]> = {
-      openSans: ['400', '500', '600', '700', '800'],
-      lato: ['400', '700'],
-      faustina: ['400', '500', '600', '700'],
-    }
-    for (const [name, font] of Object.entries(allFonts)) {
-      const src = srcOf(font)
-      const missing = expectedWeights[name as FontName].filter(
-        (w) => !src.some((s) => covers(s.weight, w))
+  it('loads each variable family from one committed font file with its license', () => {
+    for (const font of fonts) {
+      expect(font.src).toHaveLength(1)
+      const abs = resolve(FONTS_MODULE_DIR, font.src![0].path)
+      expect(existsSync(abs)).toBe(true)
+      // woff2 or TrueType magic number, not an LFS pointer or stub.
+      expect(['774f4632', '00010000']).toContain(readFileSync(abs).subarray(0, 4).toString('hex'))
+      expect(readFileSync(join(abs, '..', 'OFL.txt'), 'utf8')).toContain(
+        'SIL Open Font License, Version 1.1'
       )
-      expect({ name, missing }).toEqual({ name, missing: [] })
-      expect({ name, styles: [...new Set(src.map((s) => s.style))] }).toEqual({
-        name,
-        styles: ['normal'],
-      })
-    }
-  })
-
-  it('loads the variable families from ONE file each, as the Google loader did', () => {
-    // A file per weight added seven preloaded requests and cost Lighthouse
-    // performance (FreeForCharity/FFC-IN-FFC_Single_Page_Template#479).
-    expect(srcOf(openSans).map((s) => s.weight)).toEqual(['300 800'])
-    expect(srcOf(faustina).map((s) => s.weight)).toEqual(['300 800'])
-    expect(Object.values(allFonts).flatMap(srcOf)).toHaveLength(4)
-  })
-
-  it('points every source at a committed latin woff2 file that exists', () => {
-    for (const [name, font] of Object.entries(allFonts)) {
-      const src = srcOf(font)
-      expect(src.length).toBeGreaterThan(0)
-      for (const { path, weight } of src) {
-        const abs = resolve(FONTS_MODULE_DIR, path)
-        const expectedSuffix = weight.includes(' ')
-          ? '-latin-wght-normal.woff2'
-          : `-latin-${weight}-normal.woff2`
-        expect({ name, path, suffix: path.endsWith(expectedSuffix) }).toEqual({
-          name,
-          path,
-          suffix: true,
-        })
-        expect({ name, path, exists: existsSync(abs) }).toEqual({ name, path, exists: true })
-        // woff2 magic number: the file is a real font, not an LFS pointer or stub.
-        expect(readFileSync(abs).subarray(0, 4).toString('latin1')).toBe('wOF2')
-      }
-    }
-  })
-
-  it('ships the OFL license alongside every self-hosted family', () => {
-    const familyDirs = new Set(
-      Object.values(allFonts).flatMap((f) =>
-        srcOf(f).map((s) => resolve(FONTS_MODULE_DIR, s.path, '..'))
-      )
-    )
-    expect(familyDirs.size).toBe(3)
-    for (const dir of familyDirs) {
-      const license = join(dir, 'OFL.txt')
-      expect({ dir, exists: existsSync(license) }).toEqual({ dir, exists: true })
-      expect(readFileSync(license, 'utf8')).toContain('SIL Open Font License, Version 1.1')
     }
   })
 })

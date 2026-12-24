@@ -6,7 +6,7 @@ import CookieConsent from './../components/cookie-consent'
 import GoogleTagManager from './../components/google-tag-manager'
 import { siteConfig, siteUrl, twitterSite, cardDescription } from '@/lib/site.config'
 import { assetPath } from '@/lib/assetPath'
-import { openSans, lato, faustina } from '@/lib/fonts'
+import { cinzel, plusJakartaSans } from '@/lib/fonts'
 import { AT_POLYFILL_JS } from '@/lib/at-polyfill'
 import { CONSENT_MODE_BOOTSTRAP } from '@/lib/consent-mode'
 import { OG_IMAGE } from '@/lib/page-metadata'
@@ -127,7 +127,7 @@ export default function RootLayout({
         <GoogleTagManager />
       </head>
       <body
-        className={['antialiased', openSans.variable, lato.variable, faustina.variable].join(' ')}
+        className={['antialiased', cinzel.variable, plusJakartaSans.variable].join(' ')}
         suppressHydrationWarning={true}
       >
         {/* The GTM <noscript> iframe is DELIBERATELY NOT MOUNTED.
