@@ -76,6 +76,22 @@ describe('nav links respect section visibility', () => {
     expect(screen.queryAllByText('Mission').length).toBeGreaterThan(0)
   })
 
+  it('Header links the calendar and community impact sections on a charity site only', () => {
+    asCharitySite()
+    const { unmount } = render(<Header />)
+    expect(screen.getByRole('link', { name: 'Calendar' })).toHaveAttribute('href', '/#calendar')
+    expect(screen.getByRole('link', { name: 'Community Impact' })).toHaveAttribute(
+      'href',
+      '/#impact'
+    )
+    unmount()
+
+    asSupporterSite()
+    render(<Header />)
+    expect(screen.queryAllByText('Calendar')).toHaveLength(0)
+    expect(screen.queryAllByText('Community Impact')).toHaveLength(0)
+  })
+
   it('Footer drops Programs and FAQ on a charity site even with the flags on', () => {
     asCharitySite()
     siteConfig.sections.showPrograms = true
