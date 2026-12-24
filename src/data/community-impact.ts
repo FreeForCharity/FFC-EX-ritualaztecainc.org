@@ -1,0 +1,184 @@
+// Content for the "Community Impact & Past Gatherings" section. State only what
+// the charity has confirmed: grant reviewers and event organizers read it.
+
+export const impactMetrics = [
+  { value: 'Free', label: 'Weekly Classes' },
+  { value: '2x Weekly', label: 'Public Practices & Classes' },
+  { value: '5', label: 'Community Hosts' },
+]
+
+export const communityHosts = [
+  'Santa Monica College',
+  'El Sereno Community Arts',
+  'Frogtown Arts',
+  'Boyle Heights Youth Fest',
+  'Mujeres de la Tierra',
+]
+
+export type Gathering = {
+  title: string
+  location: string
+  caption: string
+  /** ISO date (YYYY-MM-DD). Cards are listed newest first; undated ones go last. */
+  date?: string
+  /** Optional videos in public/Images/gatherings/; `name` covers the .mp4 and its .webp poster. */
+  videos?: { name: string; label: string }[]
+  /** Optional photos in public/Images/gatherings/, shown uncropped above the text. */
+  photos?: { file: string; alt: string; width: number; height: number; credit?: string }[]
+}
+
+const allGatherings: Gathering[] = [
+  {
+    title: 'Día de los Muertos community festival',
+    location: 'Cypress Park, CA',
+    date: '2026-10-20',
+    caption:
+      'Ritual Azteca Inc participated in the Día de los Muertos community festival hosted by Mujeres de la Tierra at the Los Angeles River Center and Gardens, dancing alongside the group Xipe Totec to share traditional songs and dances in support of the local community.',
+    photos: [
+      {
+        file: 'river-center-arch-2026.webp',
+        alt: 'The dance group in front of the lit archway of the Los Angeles River Center and Gardens',
+        width: 1200,
+        height: 900,
+      },
+      {
+        file: 'river-center-courtyard-2026.webp',
+        alt: 'Dancers in regalia posing in the courtyard at night',
+        width: 1200,
+        height: 900,
+      },
+    ],
+  },
+  {
+    title: 'Día de los Muertos celebration',
+    location: 'Santa Monica, CA',
+    date: '2026-11-05',
+    caption:
+      'Ritual Azteca Inc joined the campus community for the Día de los Muertos celebration hosted by the Santa Monica College Student Equity Center, Latino Center Adelante Program, and Basic Needs Program, leading a small procession to the student-made altar in the main quad where we offered traditional prayers for the photos displayed, shared traditional songs and dances, and invited those present to participate by teaching them the permission dance, El Permiso.',
+    photos: [
+      {
+        file: 'smc-muertos-group-2026.webp',
+        alt: 'The dance group around the altar of photos and marigolds in the main quad',
+        width: 1200,
+        height: 900,
+      },
+      {
+        file: 'smc-muertos-remarks-2026.webp',
+        alt: 'Dancers in regalia standing behind speakers at the Santa Monica College podium',
+        width: 1200,
+        height: 675,
+      },
+      {
+        file: 'smc-muertos-community-2026.webp',
+        alt: 'Dancers and community members with painted faces gathered around the altar',
+        width: 1200,
+        height: 900,
+      },
+    ],
+  },
+  {
+    title: 'Boyle Heights Youth Fest',
+    location: 'Boyle Heights, CA',
+    date: '2026-06-06',
+    caption:
+      'Ritual Azteca Inc led the opening blessing ceremony at the Boyle Heights Youth Fest—a festival completely organized by local Boyle Heights youth—joining community organizations to uplift neighborhood families through culture, live music, resource booths, and fun activities for children of all ages.',
+    photos: [
+      {
+        file: 'boyle-heights-dancers-2026.webp',
+        alt: 'Dancers in feathered regalia standing with a huehuetl drum on a closed street',
+        width: 1180,
+        height: 1572,
+      },
+      {
+        file: 'boyle-heights-group-2026.webp',
+        alt: 'The dance group gathered with its drums under the trees',
+        width: 1179,
+        height: 884,
+      },
+      {
+        file: 'boyle-heights-street-2026.webp',
+        alt: 'Dancers in regalia dancing down a street during the youth festival',
+        width: 1200,
+        height: 793,
+        credit: 'Photo: Boyle Heights Beat',
+      },
+    ],
+  },
+  {
+    title: 'Latine Heritage Kick-Off',
+    location: 'Santa Monica, CA',
+    date: '2026-09-17',
+    caption:
+      'Ritual Azteca Inc stood alongside guest speakers to celebrate with students and faculty at the Latine Heritage Month Kick-Off hosted by the Santa Monica College Student Equity Center and the Latino Center Adelante Program at Santa Monica College, sharing traditional songs and dances and inviting the students present to join a community dance where they were taught the dance dedicated to Tonatiuh, our father sun.',
+    photos: [
+      {
+        file: 'smc-kickoff-2026.webp',
+        alt: 'A speaker at the Santa Monica College podium with dancers in regalia behind her',
+        width: 1050,
+        height: 1400,
+      },
+    ],
+    videos: [
+      {
+        name: 'smc-community-dance-2026',
+        label: 'Video: students and dancers in the community dance',
+      },
+      {
+        name: 'smc-kickoff-remarks-2026',
+        label: 'Video: the group standing with guest speakers at the podium',
+      },
+    ],
+  },
+  {
+    title: 'Día de los Muertos Festival',
+    location: 'El Sereno, CA',
+    date: '2026-10-17',
+    caption:
+      'Ritual Azteca Inc. performed the opening blessing ceremony at the free Día de los Muertos Festival hosted by El Sereno Community Arts, joining local schools, businesses, and organizations whose resource booths gave the public event an authentic tianguis atmosphere.',
+    photos: [
+      {
+        file: 'el-sereno-blessing-2026.webp',
+        alt: 'A dancer in feathered regalia raising a smoking incense burner during a blessing',
+        width: 1169,
+        height: 1106,
+      },
+      {
+        file: 'el-sereno-group-2026.webp',
+        alt: 'Dancers in regalia and community members posing together on the festival grounds',
+        width: 1200,
+        height: 900,
+      },
+    ],
+  },
+  {
+    title: 'Día de los Muertos',
+    location: 'Elysian Valley, CA',
+    date: '2026-11-01',
+    caption:
+      'Ritual Azteca Inc joined local artists and families at the Día de los Muertos celebration hosted by Frogtown Arts, sharing traditional Danza Azteca alongside a community altar where members of the community were invited to place pictures of loved ones who have passed away.',
+    photos: [
+      {
+        file: 'frogtown-group-2026.webp',
+        alt: 'The dance group posing at night under string lights and papel picado',
+        width: 1600,
+        height: 1025,
+      },
+      {
+        file: 'frogtown-altar-2026.webp',
+        alt: 'A dancer in a feathered headdress facing the candlelit community altar',
+        width: 1200,
+        height: 1600,
+      },
+      {
+        file: 'frogtown-dance-2026.webp',
+        alt: 'A dancer performing beside the altar of marigolds and candles',
+        width: 720,
+        height: 960,
+      },
+    ],
+  },
+]
+
+export const gatherings: Gathering[] = [...allGatherings].sort((a, b) =>
+  (b.date ?? '').localeCompare(a.date ?? '')
+)
