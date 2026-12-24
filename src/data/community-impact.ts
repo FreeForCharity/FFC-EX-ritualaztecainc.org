@@ -65,8 +65,8 @@ const allGatherings: Gathering[] = [
       {
         file: 'smc-kickoff-2026.webp',
         alt: 'A speaker at the Santa Monica College podium with dancers in regalia behind her',
-        width: 1200,
-        height: 1600,
+        width: 1050,
+        height: 1400,
       },
     ],
     videos: [
