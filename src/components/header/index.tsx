@@ -101,7 +101,7 @@ const Header: React.FC = () => {
                   <Image
                     src={assetPath('/Images/logo.webp')}
                     alt={siteConfig.name}
-                    width={686}
+                    width={760}
                     height={234}
                     priority
                     className={`w-auto max-w-none object-contain transition-all duration-300 ${
