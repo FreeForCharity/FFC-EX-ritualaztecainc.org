@@ -31,27 +31,26 @@ body {
   --container: var(--ffc-container);
 
   /* Fonts (provided via next/font and CSS variables on <body>) */
-  --font-serif-display: var(--font-faustina);
-  --font-serif: var(--font-faustina);
-  --font-sans: var(--font-lato);
+  --font-serif-display: var(--font-cinzel);
+  --font-serif: var(--font-cinzel);
+  --font-sans: var(--font-jakarta);
 }
 
 body {
-  font-family: var(--font-faustina), serif !important;
+  font-family: var(--font-jakarta), sans-serif !important;
   background: var(--color-paper);
   color: var(--color-ink);
 }
-#header {
-  font-family: var(--font-open-sans), sans-serif !important;
-}
-.aria-font {
-  font-family: var(--font-open-sans), sans-serif !important;
-}
-.lato-font {
-  font-family: var(--font-lato), sans-serif !important;
-}
+/* Older per-component font classes all resolve to the body face. */
+#header,
+.aria-font,
+.lato-font,
 .faustina-font {
-  font-family: var(--font-faustina), serif !important;
+  font-family: var(--font-jakarta), sans-serif !important;
+}
+/* Main headings. `:root` makes this outrank the single classes above. */
+:root :is(h1, h2) {
+  font-family: var(--font-cinzel), serif !important;
 }
 
 /* Screen reader only utility class for accessibility */
