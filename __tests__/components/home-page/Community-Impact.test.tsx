@@ -20,11 +20,12 @@ describe('Community-Impact', () => {
 
   it('shows the date and photos, newest gathering first', () => {
     render(<CommunityImpact />)
-    expect(screen.getByText('October 17, 2026')).toHaveAttribute('datetime', '2026-10-17')
+    expect(screen.getByText('November 1, 2026')).toHaveAttribute('datetime', '2026-11-01')
+    expect(screen.getByText('Photo: Boyle Heights Beat')).toBeInTheDocument()
     expect(screen.getAllByRole('img')).toHaveLength(
       gatherings.flatMap((g) => g.photos ?? []).length
     )
-    expect(gatherings[0].date).toBe('2026-10-17')
+    expect(gatherings[0].date).toBe('2026-11-01')
   })
 
   it("renders nothing on the supporting organization's own site", () => {

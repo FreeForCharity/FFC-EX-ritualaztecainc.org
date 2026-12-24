@@ -21,7 +21,7 @@ export type Gathering = {
   /** ISO date (YYYY-MM-DD). Cards are listed newest first; undated ones go last. */
   date?: string
   /** Optional photos in public/Images/gatherings/, shown uncropped above the text. */
-  photos?: { file: string; alt: string; width: number; height: number }[]
+  photos?: { file: string; alt: string; width: number; height: number; credit?: string }[]
 }
 
 const allGatherings: Gathering[] = [
@@ -43,6 +43,13 @@ const allGatherings: Gathering[] = [
         alt: 'The dance group gathered with its drums under the trees',
         width: 1179,
         height: 884,
+      },
+      {
+        file: 'boyle-heights-street-2026.webp',
+        alt: 'Dancers in regalia dancing down a street during the youth festival',
+        width: 1200,
+        height: 793,
+        credit: 'Photo: Boyle Heights Beat',
       },
     ],
   },
@@ -73,10 +80,31 @@ const allGatherings: Gathering[] = [
     ],
   },
   {
-    title: 'Día de los Muertos Community Altar',
-    location: 'Frogtown Arts',
+    title: 'Día de los Muertos',
+    location: 'Elysian Valley, CA',
+    date: '2026-11-01',
     caption:
-      'We took part in the Día de los Muertos community altar event hosted by Frogtown Arts.',
+      'Ritual Azteca Inc joined local artists and families at the Día de los Muertos celebration hosted by Frogtown Arts, sharing traditional Danza Azteca alongside a community altar where members of the community were invited to place pictures of loved ones who have passed away.',
+    photos: [
+      {
+        file: 'frogtown-group-2026.webp',
+        alt: 'The dance group posing at night under string lights and papel picado',
+        width: 1600,
+        height: 1025,
+      },
+      {
+        file: 'frogtown-altar-2026.webp',
+        alt: 'A dancer in a feathered headdress facing the candlelit community altar',
+        width: 1200,
+        height: 1600,
+      },
+      {
+        file: 'frogtown-dance-2026.webp',
+        alt: 'A dancer performing beside the altar of marigolds and candles',
+        width: 720,
+        height: 960,
+      },
+    ],
   },
 ]
 

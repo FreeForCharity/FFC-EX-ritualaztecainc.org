@@ -50,15 +50,21 @@ const CommunityImpact = () => {
               className="overflow-hidden rounded-lg border border-[#1D6358]/30 bg-white shadow-sm"
             >
               {gathering.photos?.map((photo) => (
-                <Image
-                  key={photo.file}
-                  src={assetPath(`/Images/gatherings/${photo.file}`)}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  loading="lazy"
-                  className="w-full h-auto"
-                />
+                <figure key={photo.file}>
+                  <Image
+                    src={assetPath(`/Images/gatherings/${photo.file}`)}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                    className="w-full h-auto"
+                  />
+                  {photo.credit && (
+                    <figcaption className="px-4 py-1 text-right text-[0.875rem] text-gray-600 lato-font">
+                      {photo.credit}
+                    </figcaption>
+                  )}
+                </figure>
               ))}
               <div className="p-8">
                 <h3 className="mb-2 text-[1.5rem] leading-[120%] cinzel-font">{gathering.title}</h3>
