@@ -12,7 +12,7 @@ const index = () => {
           <h2 className="font-[400] text-[40px] lg:text-[48px] leading-[100%] tracking-[0] text-center w-full lg:w-[906px] mx-auto mb-[50px] faustina-font">
             Totlanequiliz
           </h2>
-          <p className="font-[500] text-[25px] leading-[150%] tracking-[0] text-center lato-font">
+          <p className="font-[500] text-[25px] leading-[150%] tracking-[0] text-center cinzel-font">
             {siteConfig.description}
           </p>
         </div>

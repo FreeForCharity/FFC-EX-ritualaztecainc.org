@@ -49,8 +49,13 @@ body {
   font-family: var(--font-jakarta), sans-serif !important;
 }
 /* Main headings. `:root` makes this outrank the single classes above. */
-:root :is(h1, h2) {
+:root :is(h1, h2),
+:root .cinzel-font {
   font-family: var(--font-cinzel), serif !important;
+}
+/* All headings are bold. */
+:root :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700 !important;
 }
 
 /* Screen reader only utility class for accessibility */

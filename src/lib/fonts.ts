@@ -1,7 +1,7 @@
 import localFont from 'next/font/local'
 
 // Two families are loaded:
-//   - Cinzel             -> main headings (h1, h2)
+//   - Cinzel             -> main headings (h1, h2) and .cinzel-font
 //   - Plus Jakarta Sans  -> subheadings, body text and UI
 // Both are variable fonts SELF-HOSTED from their official repositories
 // (NDISCOVER/Cinzel and tokotype/PlusJakartaSans), one file each, with the OFL
