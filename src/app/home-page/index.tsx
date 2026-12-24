@@ -20,8 +20,8 @@ const index = () => {
       <Hero />
       <Mission />
       <CharityPrograms />
-      <CommunityImpact />
       <PublicCalendar />
+      <CommunityImpact />
       <Results2023 />
       <Testimonials />
       <VolunteerwithUs />
