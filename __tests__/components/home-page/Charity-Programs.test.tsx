@@ -27,6 +27,7 @@ describe('Charity-Programs', () => {
 
   it('renders the location, schedule and note', () => {
     render(<CharityPrograms />)
+    expect(screen.getByRole('heading', { level: 2, name: 'Totlatecpan' })).toBeInTheDocument()
     expect(screen.getByText('Example Hall')).toBeInTheDocument()
     expect(screen.getByText(/1 Example St/)).toBeInTheDocument()
     expect(screen.getByText('Tuesday, 7:00 PM - 9:00 PM', { exact: false })).toBeInTheDocument()
