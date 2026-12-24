@@ -1,8 +1,7 @@
 import React from 'react'
-import Image from 'next/image'
-import { assetPath } from '@/lib/assetPath'
 import { isSupportingOrgSite } from '@/lib/site.config'
 import { communityHosts, gatherings, impactMetrics } from '@/data/community-impact'
+import GatheringMedia from './gathering-media'
 
 // UTC on both sides, so the day never shifts with the builder's time zone.
 const formatDate = (iso: string) =>
@@ -43,47 +42,16 @@ const CommunityImpact = () => {
           {communityHosts.join(' · ')}
         </p>
 
-        <ul className="mt-[40px] grid items-start gap-8 md:grid-cols-3">
+        <ul className="mt-[40px] grid gap-8 md:grid-cols-3">
           {gatherings.map((gathering) => (
             <li
               key={gathering.title}
               className="overflow-hidden rounded-lg border border-[#1D6358]/30 bg-white shadow-sm"
             >
-              {gathering.photos?.map((photo) => (
-                <figure key={photo.file}>
-                  <Image
-                    src={assetPath(`/Images/gatherings/${photo.file}`)}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    loading="lazy"
-                    className="w-full h-auto"
-                  />
-                  {photo.credit && (
-                    <figcaption className="px-4 py-1 text-right text-[0.875rem] text-gray-600 lato-font">
-                      {photo.credit}
-                    </figcaption>
-                  )}
-                </figure>
-              ))}
-              {gathering.videos?.map((video) => (
-                <video
-                  key={video.name}
-                  controls
-                  playsInline
-                  preload="none"
-                  width={540}
-                  height={960}
-                  poster={assetPath(`/Images/gatherings/${video.name}.webp`)}
-                  aria-label={video.label}
-                  className="w-full h-auto bg-black"
-                >
-                  <source
-                    src={assetPath(`/Images/gatherings/${video.name}.mp4`)}
-                    type="video/mp4"
-                  />
-                </video>
-              ))}
+              <GatheringMedia
+                gathering={gathering}
+                date={gathering.date && formatDate(gathering.date)}
+              />
               <div className="p-8">
                 <h3 className="mb-2 text-[1.5rem] leading-[120%] cinzel-font">{gathering.title}</h3>
                 <p className="mb-4 font-[600] text-primary lato-font">

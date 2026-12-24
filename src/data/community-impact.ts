@@ -23,7 +23,7 @@ export type Gathering = {
   date?: string
   /** Optional videos in public/Images/gatherings/; `name` covers the .mp4 and its .webp poster. */
   videos?: { name: string; label: string }[]
-  /** Optional photos in public/Images/gatherings/, shown uncropped above the text. */
+  /** Optional photos in public/Images/gatherings/, the first is the card's cover. */
   photos?: { file: string; alt: string; width: number; height: number; credit?: string }[]
 }
 
@@ -36,14 +36,14 @@ const allGatherings: Gathering[] = [
       'Ritual Azteca Inc participated in the Día de los Muertos community festival hosted by Mujeres de la Tierra at the Los Angeles River Center and Gardens, dancing alongside the group Xipe Totec to share traditional songs and dances in support of the local community.',
     photos: [
       {
-        file: 'river-center-arch-2026.webp',
-        alt: 'The dance group in front of the lit archway of the Los Angeles River Center and Gardens',
+        file: 'river-center-courtyard-2026.webp',
+        alt: 'Dancers in regalia posing in the courtyard at night',
         width: 1200,
         height: 900,
       },
       {
-        file: 'river-center-courtyard-2026.webp',
-        alt: 'Dancers in regalia posing in the courtyard at night',
+        file: 'river-center-arch-2026.webp',
+        alt: 'The dance group in front of the lit archway of the Los Angeles River Center and Gardens',
         width: 1200,
         height: 900,
       },
@@ -57,8 +57,8 @@ const allGatherings: Gathering[] = [
       'Ritual Azteca Inc joined the campus community for the Día de los Muertos celebration hosted by the Santa Monica College Student Equity Center, Latino Center Adelante Program, and Basic Needs Program, leading a small procession to the student-made altar in the main quad where we offered traditional prayers for the photos displayed, shared traditional songs and dances, and invited those present to participate by teaching them the permission dance, El Permiso.',
     photos: [
       {
-        file: 'smc-muertos-group-2026.webp',
-        alt: 'The dance group around the altar of photos and marigolds in the main quad',
+        file: 'smc-muertos-community-2026.webp',
+        alt: 'Dancers and community members with painted faces gathered around the altar',
         width: 1200,
         height: 900,
       },
@@ -69,8 +69,8 @@ const allGatherings: Gathering[] = [
         height: 675,
       },
       {
-        file: 'smc-muertos-community-2026.webp',
-        alt: 'Dancers and community members with painted faces gathered around the altar',
+        file: 'smc-muertos-group-2026.webp',
+        alt: 'The dance group around the altar of photos and marigolds in the main quad',
         width: 1200,
         height: 900,
       },
@@ -84,6 +84,13 @@ const allGatherings: Gathering[] = [
       'Ritual Azteca Inc led the opening blessing ceremony at the Boyle Heights Youth Fest—a festival completely organized by local Boyle Heights youth—joining community organizations to uplift neighborhood families through culture, live music, resource booths, and fun activities for children of all ages.',
     photos: [
       {
+        file: 'boyle-heights-street-2026.webp',
+        alt: 'Dancers in regalia dancing down a street during the youth festival',
+        width: 1200,
+        height: 793,
+        credit: 'Photo: Boyle Heights Beat',
+      },
+      {
         file: 'boyle-heights-dancers-2026.webp',
         alt: 'Dancers in feathered regalia standing with a huehuetl drum on a closed street',
         width: 1180,
@@ -94,13 +101,6 @@ const allGatherings: Gathering[] = [
         alt: 'The dance group gathered with its drums under the trees',
         width: 1179,
         height: 884,
-      },
-      {
-        file: 'boyle-heights-street-2026.webp',
-        alt: 'Dancers in regalia dancing down a street during the youth festival',
-        width: 1200,
-        height: 793,
-        credit: 'Photo: Boyle Heights Beat',
       },
     ],
   },
@@ -158,10 +158,10 @@ const allGatherings: Gathering[] = [
       'Ritual Azteca Inc joined local artists and families at the Día de los Muertos celebration hosted by Frogtown Arts, sharing traditional Danza Azteca alongside a community altar where members of the community were invited to place pictures of loved ones who have passed away.',
     photos: [
       {
-        file: 'frogtown-group-2026.webp',
-        alt: 'The dance group posing at night under string lights and papel picado',
-        width: 1600,
-        height: 1025,
+        file: 'frogtown-dance-2026.webp',
+        alt: 'A dancer performing beside the altar of marigolds and candles',
+        width: 720,
+        height: 960,
       },
       {
         file: 'frogtown-altar-2026.webp',
@@ -170,10 +170,10 @@ const allGatherings: Gathering[] = [
         height: 1600,
       },
       {
-        file: 'frogtown-dance-2026.webp',
-        alt: 'A dancer performing beside the altar of marigolds and candles',
-        width: 720,
-        height: 960,
+        file: 'frogtown-group-2026.webp',
+        alt: 'The dance group posing at night under string lights and papel picado',
+        width: 1600,
+        height: 1025,
       },
     ],
   },
