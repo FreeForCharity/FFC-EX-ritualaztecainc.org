@@ -12,13 +12,17 @@ const PublicCalendar = () => {
           Xiuhpohualli
         </h2>
         <p className="mb-[30px] text-[20px] leading-[150%] text-center lato-font">
-          Join us for our weekly practices, community presentations, and open ceremonies. Click any
-          event below for full details, and please reach out via our{' '}
-          {/* The contact details are in the footer. */}
+          Join us for our weekly practices, public presentations, and ceremonies hosted by groups
+          within our conformidad that are open to the public.
+          <br />
+          Click any event below for full details.
+          <br />
+          Please reach out through our {/* The contact details are in the footer. */}
           <a href="#contact" className="underline">
-            contact page
+            contacts
           </a>{' '}
-          before attending your first practice.
+          or social media before attending your first practice or ceremony so we can share our
+          etiquette and protocol with you.
         </p>
         <iframe
           src={calendarEmbedUrl}
