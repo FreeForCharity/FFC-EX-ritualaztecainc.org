@@ -74,7 +74,7 @@ describe("Mission (a charity's own site)", () => {
   it("states the charity's own mission, not the supporting organization's", () => {
     const { container } = render(<Mission />)
     expect(container.querySelector('#mission')).not.toBeNull()
-    expect(screen.getByRole('heading', { name: 'Our Mission' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Totlanequiliz' })).toBeInTheDocument()
     expect(screen.getByText(CHARITY.description as string)).toBeInTheDocument()
     expect(container.textContent).not.toMatch(/simple mission with broad implications/)
     expect(container.textContent).not.toMatch(/charity for charities/)

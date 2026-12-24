@@ -9,7 +9,7 @@ const PublicCalendar = () => {
     <div id="calendar" className="py-[50px]">
       <div className="w-[90%] mx-auto max-w-[1000px]">
         <h2 className="mb-[20px] text-[30px] md:text-[48px] font-[400] leading-[120%] text-center faustina-font">
-          Xiuhpohualli Schedule
+          Xiuhpohualli
         </h2>
         <p className="mb-[30px] text-[20px] leading-[150%] text-center lato-font">
           Join us for our weekly practices, community presentations, and open ceremonies. Click any

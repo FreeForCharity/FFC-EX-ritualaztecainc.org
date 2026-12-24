@@ -53,6 +53,15 @@ describe('TeamMemberCard', () => {
     expect(screen.queryByText('JD')).toBeNull()
   })
 
+  it('stacks the Nahuatl title above a muted English role', () => {
+    render(<TeamMemberCard name="Jane Doe" role="Secretary" nahuatlTitle="Tlahcuilo" />)
+    const title = screen.getByText('Tlahcuilo')
+    const role = screen.getByText('Secretary')
+    expect(title).toHaveClass('text-primary')
+    expect(role).toHaveClass('text-gray-600')
+    expect(title.compareDocumentPosition(role) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   const baseProps = {
     name: 'Jane Doe',
     role: 'Executive Director',

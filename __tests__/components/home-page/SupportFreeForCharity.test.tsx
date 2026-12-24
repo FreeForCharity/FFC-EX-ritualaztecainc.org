@@ -14,7 +14,9 @@ describe('SupportFreeForCharity', () => {
 
   it('renders the section heading', () => {
     render(<Support />)
-    expect(screen.getByRole('heading', { name: `Support ${siteConfig.name}` })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: `Xicpalehui ${siteConfig.name}` })
+    ).toBeInTheDocument()
   })
 
   it('mounts under the #donate section landmark id', () => {
@@ -31,7 +33,7 @@ describe('SupportFreeForCharity', () => {
   it("asks for support for a charity's own mission, not the supporter's services", () => {
     asCharitySite()
     const { container } = render(<Support />)
-    expect(screen.getByRole('heading', { name: `Support ${CHARITY.name}` })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: `Xicpalehui ${CHARITY.name}` })).toBeInTheDocument()
     expect(container.textContent).toContain(`${CHARITY.name}'s mission`)
     expect(container.textContent).not.toMatch(/Domain, Website, and other services/)
   })

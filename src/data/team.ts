@@ -16,6 +16,8 @@ export type TeamMember = {
   name: string
   /** Role or title, e.g. "Founder", "Program Lead", "Treasurer". */
   role: string
+  /** Optional Nahuatl title, shown above the role. */
+  nahuatlTitle?: string
   /**
    * Optional LinkedIn profile URL. Must be `https://` on linkedin.com (or a
    * subdomain) to render as a link — TeamMemberCard's `safeLinkedInUrl()`
