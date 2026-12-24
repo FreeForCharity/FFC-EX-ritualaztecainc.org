@@ -51,7 +51,7 @@ const Index = () => {
     <div id="donate">
       <div className="w-[90%] mx-auto py-[27px] mb-[60px] px-[20px] max-w-[1280px]">
         <h2 className="font-[400] text-[40px] lg:text-[48px] leading-[100%] tracking-[0] text-center mx-auto mb-[60px] faustina-font">
-          Support {siteConfig.name}
+          Xicpalehui {siteConfig.name}
         </h2>
 
         {/* Phones show the appeal and button first; wide screens put the photo on the left */}

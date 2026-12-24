@@ -12,7 +12,7 @@ import {
 describe('Volunteer-with-Us', () => {
   it('renders the section heading', () => {
     render(<Volunteer />)
-    expect(screen.getByRole('heading', { name: /Volunteer with Us/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Totlan Xitequiti/i })).toBeInTheDocument()
   })
 
   it('mounts under the #volunteer section landmark id', () => {

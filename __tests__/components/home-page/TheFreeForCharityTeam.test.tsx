@@ -66,31 +66,8 @@ describe('TheFreeForCharityTeam with an empty roster', () => {
   })
 })
 
-// The heading prefixes "The", so a name that already starts with the article
-// must not render "The The ... Team".
 describe('teamHeading', () => {
-  it('prefixes the article to a name without one', () => {
-    expect(teamHeading('Example Pantry')).toBe('The Example Pantry Team')
-    // Only the whole word counts as the article.
-    expect(teamHeading('Theatre Guild')).toBe('The Theatre Guild Team')
-  })
-
-  it('does not double an article the name already has, in any case', () => {
-    expect(teamHeading('The Brain Injury Research Foundation (TheBIRF)')).toBe(
-      'The Brain Injury Research Foundation (TheBIRF) Team'
-    )
-    expect(teamHeading('the example society')).toBe('the example society Team')
-    expect(teamHeading('  THE Example Society ')).toBe('THE Example Society Team')
-  })
-
-  it('renders the heading once for a charity whose name starts with "The"', () => {
-    asCharitySite({ name: 'The Example Society', pending: ['team'] })
-    try {
-      render(<Team />)
-      expect(screen.getByRole('heading', { name: 'The Example Society Team' })).toBeInTheDocument()
-      expect(screen.queryByText(/The The/)).not.toBeInTheDocument()
-    } finally {
-      restoreSiteConfig()
-    }
+  it('names the section after the organization', () => {
+    expect(teamHeading('  Example Pantry ')).toBe('Example Pantry Calpolli')
   })
 })

@@ -5,6 +5,8 @@ import { assetPath } from '@/lib/assetPath'
 interface TeamMemberCardProps {
   name: string
   role: string
+  /** Optional Nahuatl title, shown prominently above the English role. */
+  nahuatlTitle?: string
   /**
    * Optional LinkedIn profile URL. When it is a safe `https://` LinkedIn URL,
    * the whole card becomes a link to it (new tab, safe rel). Anything else
@@ -53,7 +55,13 @@ export function safeLinkedInUrl(url: string | undefined): string | undefined {
   return parsed.href
 }
 
-export default function TeamMemberCard({ name, role, linkedinUrl, photo }: TeamMemberCardProps) {
+export default function TeamMemberCard({
+  name,
+  role,
+  nahuatlTitle,
+  linkedinUrl,
+  photo,
+}: TeamMemberCardProps) {
   const safeUrl = safeLinkedInUrl(linkedinUrl)
 
   const content = (
@@ -75,7 +83,14 @@ export default function TeamMemberCard({ name, role, linkedinUrl, photo }: TeamM
       {/* Text Content */}
       <div className="text-center space-y-2">
         <h3 className="text-[32px] font-[400] lato-font">{name}</h3>
-        <p className="text-[25px] font-[400] lato-font">{role}</p>
+        {nahuatlTitle ? (
+          <>
+            <p className="text-[25px] font-[600] text-primary lato-font">{nahuatlTitle}</p>
+            <p className="text-[18px] font-[400] text-gray-600 lato-font">{role}</p>
+          </>
+        ) : (
+          <p className="text-[25px] font-[400] lato-font">{role}</p>
+        )}
       </div>
     </div>
   )

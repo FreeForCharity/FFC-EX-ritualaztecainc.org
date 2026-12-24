@@ -10,15 +10,9 @@ import { siteConfig } from '@/lib/site.config'
 // touch this component. Each card shows a photo or an initials monogram, and
 // links to the member's LinkedIn when one is provided. The first three members
 // render in the top row and the remaining members in a second row.
-/**
- * The section heading, "The <name> Team". A name that already starts with the
- * article keeps its own ("The Brain Injury Research Foundation Team", not
- * "The The Brain Injury ... Team"). Case-insensitive, and only the whole word:
- * "Theatre Guild" still becomes "The Theatre Guild Team".
- */
+/** The section heading, "<name> Calpolli". */
 export function teamHeading(name: string): string {
-  const trimmed = name.trim()
-  return /^the\s/i.test(trimmed) ? `${trimmed} Team` : `The ${trimmed} Team`
+  return `${name.trim()} Calpolli`
 }
 
 const index = () => {
@@ -49,6 +43,7 @@ const index = () => {
               key={member.name}
               name={member.name}
               role={member.role}
+              nahuatlTitle={member.nahuatlTitle}
               linkedinUrl={member.linkedinUrl}
               photo={member.photo}
             />
@@ -61,6 +56,7 @@ const index = () => {
                 key={member.name}
                 name={member.name}
                 role={member.role}
+                nahuatlTitle={member.nahuatlTitle}
                 linkedinUrl={member.linkedinUrl}
                 photo={member.photo}
               />
