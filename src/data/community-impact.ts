@@ -3,7 +3,7 @@
 
 export const impactMetrics = [
   { value: '2x Weekly', label: 'Free Classes' },
-  { value: '5', label: 'Community Hosts' },
+  { value: '6', label: 'Community Hosts' },
 ]
 
 export const communityHosts = [
@@ -12,6 +12,7 @@ export const communityHosts = [
   'Frogtown Arts',
   'Boyle Heights Youth Fest',
   'Mujeres de la Tierra',
+  'City of Rosemead',
 ]
 
 export type Gathering = {
@@ -173,6 +174,27 @@ const allGatherings: Gathering[] = [
         alt: 'A dancer performing beside the altar of marigolds and candles',
         width: 720,
         height: 960,
+      },
+    ],
+  },
+  {
+    title: 'Fall Fiesta',
+    location: 'Rosemead, CA',
+    date: '2026-10-03',
+    caption:
+      'Ritual Azteca Inc presented at the Fall Fiesta hosted by the City of Rosemead, offering a short opening blessing ceremony and sharing traditional culture in support of a neighboring community.',
+    photos: [
+      {
+        file: 'rosemead-group-2026.webp',
+        alt: 'Five dancers in feathered regalia posing on the grass beside a City of Rosemead trailer',
+        width: 1050,
+        height: 1400,
+      },
+      {
+        file: 'rosemead-dancers-2026.webp',
+        alt: 'Dancers in regalia getting ready outside their tent, seen from a low angle',
+        width: 1200,
+        height: 900,
       },
     ],
   },
