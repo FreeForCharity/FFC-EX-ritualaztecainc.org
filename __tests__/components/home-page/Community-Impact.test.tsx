@@ -21,7 +21,9 @@ describe('Community-Impact', () => {
   it('shows the date and photos, newest gathering first', () => {
     render(<CommunityImpact />)
     expect(screen.getByText('October 17, 2026')).toHaveAttribute('datetime', '2026-10-17')
-    expect(screen.getAllByRole('img')).toHaveLength(2)
+    expect(screen.getAllByRole('img')).toHaveLength(
+      gatherings.flatMap((g) => g.photos ?? []).length
+    )
     expect(gatherings[0].date).toBe('2026-10-17')
   })
 

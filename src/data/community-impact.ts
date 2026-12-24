@@ -4,10 +4,15 @@
 export const impactMetrics = [
   { value: 'Free', label: 'Weekly Classes' },
   { value: '2x Weekly', label: 'Public Practices & Classes' },
-  { value: '3', label: 'Community Hosts' },
+  { value: '4', label: 'Community Hosts' },
 ]
 
-export const communityHosts = ['Santa Monica College', 'El Sereno Community Arts', 'Frogtown Arts']
+export const communityHosts = [
+  'Santa Monica College',
+  'El Sereno Community Arts',
+  'Frogtown Arts',
+  'Boyle Heights Youth Fest',
+]
 
 export type Gathering = {
   title: string
@@ -20,6 +25,27 @@ export type Gathering = {
 }
 
 const allGatherings: Gathering[] = [
+  {
+    title: 'Boyle Heights Youth Fest',
+    location: 'Boyle Heights, CA',
+    date: '2026-06-06',
+    caption:
+      'Ritual Azteca Inc led the opening blessing ceremony at the Boyle Heights Youth Fest—a festival completely organized by local Boyle Heights youth—joining community organizations to uplift neighborhood families through culture, live music, resource booths, and fun activities for children of all ages.',
+    photos: [
+      {
+        file: 'boyle-heights-dancers-2026.webp',
+        alt: 'Dancers in feathered regalia standing with a huehuetl drum on a closed street',
+        width: 1180,
+        height: 1572,
+      },
+      {
+        file: 'boyle-heights-group-2026.webp',
+        alt: 'The dance group gathered with its drums under the trees',
+        width: 1179,
+        height: 884,
+      },
+    ],
+  },
   {
     title: 'Cultural Presentations',
     location: 'Santa Monica College',
