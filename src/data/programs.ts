@@ -20,7 +20,7 @@ export const programs: Program[] = [
   {
     title: 'Macehualiztli Nemachtilli',
     description:
-      "These are weekly classes where members of the community gather to practice music, songs, and dances. The classes are open to all ages and from any background. The space is safe, has ample parking, convenient restrooms, and is indoors. We teach attendees the forms in which our ancestors would pray so that these customs and traditions aren't lost.",
+      "These are free weekly classes where members of the community gather to practice music, songs, and dances. The classes are open to all ages and from any background. The space is safe, has ample parking, convenient restrooms, and is indoors. We teach attendees the forms in which our ancestors would pray so that these customs and traditions aren't lost.",
     location: {
       name: 'The Los Angeles River Center & Gardens',
       address: '570 W Ave 26, Los Angeles, CA 90065',
