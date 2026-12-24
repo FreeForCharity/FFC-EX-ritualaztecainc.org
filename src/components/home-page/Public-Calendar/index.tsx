@@ -19,7 +19,7 @@ const PublicCalendar = () => {
           <br />
           Please reach out through our {/* The contact details are in the footer. */}
           <a href="#contact" className="underline">
-            contact page
+            contacts
           </a>{' '}
           or social media before attending your first practice or ceremony so we can share our
           etiquette and protocol with you.
