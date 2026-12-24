@@ -26,7 +26,7 @@ const CommunityImpact = () => {
           Community Impact &amp; Past Gatherings
         </h2>
 
-        <ul className="grid grid-cols-3 gap-4 text-center">
+        <ul className="grid grid-cols-2 gap-4 text-center">
           {impactMetrics.map((metric) => (
             <li key={metric.label}>
               <p className="text-[1.5rem] md:text-[2.5rem] font-[700] text-primary cinzel-font">

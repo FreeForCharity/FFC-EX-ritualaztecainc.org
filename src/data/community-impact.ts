@@ -2,8 +2,7 @@
 // the charity has confirmed: grant reviewers and event organizers read it.
 
 export const impactMetrics = [
-  { value: 'Free', label: 'Weekly Classes' },
-  { value: '2x Weekly', label: 'Public Practices & Classes' },
+  { value: '2x Weekly', label: 'Free Classes' },
   { value: '5', label: 'Community Hosts' },
 ]
 
