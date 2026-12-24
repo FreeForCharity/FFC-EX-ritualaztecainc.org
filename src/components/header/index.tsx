@@ -7,7 +7,8 @@ import { FiMenu } from 'react-icons/fi'
 import { LiaSearchSolid } from 'react-icons/lia'
 import { RxCross2 } from 'react-icons/rx'
 import { assetPath } from '@/lib/assetPath'
-import { siteConfig } from '@/lib/site.config'
+import { isSupportingOrgSite, siteConfig } from '@/lib/site.config'
+import { calendarEmbedUrl } from '@/data/calendar'
 import {
   faqSectionVisible,
   anyProgramsSectionVisible,
@@ -32,6 +33,8 @@ const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'Home', path: '/#hero' },
   { label: 'Mission', path: '/#mission' },
   { label: 'Programs', path: '/#programs' },
+  { label: 'Calendar', path: '/#calendar' },
+  { label: 'Community Impact', path: '/#impact' },
   { label: 'Volunteer', path: '/#volunteer' },
   { label: 'Donate', path: '/#donate' },
   { label: 'FAQ', path: '/#faq' },
@@ -57,6 +60,9 @@ const Header: React.FC = () => {
   // uses the stable module-level SCROLL_SPY_SECTIONS instead.
   const menuItems: MenuItem[] = ALL_MENU_ITEMS.filter((item) => {
     if (item.path === '/#programs') return anyProgramsSectionVisible()
+    // Both sections are the charity's own and self-hide on the supporting org's site.
+    if (item.path === '/#calendar') return Boolean(calendarEmbedUrl) && !isSupportingOrgSite()
+    if (item.path === '/#impact') return !isSupportingOrgSite()
     if (item.path === '/#faq') return faqSectionVisible()
     if (item.path === '/#team') return teamSectionVisible()
     return true
@@ -125,7 +131,7 @@ const Header: React.FC = () => {
                           <Link
                             href={item.path}
                             onClick={handleLinkClick}
-                            className={`flex items-center px-3 py-2 text-[14px] transition-colors duration-200 ${
+                            className={`flex items-center whitespace-nowrap px-3 py-2 text-[14px] transition-colors duration-200 ${
                               isActive(item.path)
                                 ? 'text-blue-600'
                                 : 'text-gray-600 hover:text-gray-500'
