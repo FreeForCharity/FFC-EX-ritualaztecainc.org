@@ -79,10 +79,13 @@ describe('nav links respect section visibility', () => {
   it('Header links the calendar and community impact sections on a charity site only', () => {
     asCharitySite()
     const { unmount } = render(<Header />)
-    expect(screen.getByRole('link', { name: 'Calendar' })).toHaveAttribute('href', '/#calendar')
+    expect(screen.getByRole('link', { name: 'Calendar' })).toHaveAttribute(
+      'href',
+      '/programs#calendar'
+    )
     expect(screen.getByRole('link', { name: 'Community Impact' })).toHaveAttribute(
       'href',
-      '/#impact'
+      '/community-impact#impact'
     )
     unmount()
 

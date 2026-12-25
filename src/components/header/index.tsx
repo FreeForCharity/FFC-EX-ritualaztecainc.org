@@ -2,11 +2,13 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import { FiMenu } from 'react-icons/fi'
 import { LiaSearchSolid } from 'react-icons/lia'
 import { RxCross2 } from 'react-icons/rx'
 import { assetPath } from '@/lib/assetPath'
+import { sectionHref } from '@/lib/section-links'
 import { isSupportingOrgSite, siteConfig } from '@/lib/site.config'
 import { calendarEmbedUrl } from '@/data/calendar'
 import {
@@ -40,7 +42,7 @@ const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'FAQ', path: '/#faq' },
   { label: 'Team', path: '/#team' },
 ]
-const SCROLL_SPY_SECTIONS = ALL_MENU_ITEMS.map((item) => item.path.replace('/#', '')).filter(
+const SCROLL_SPY_SECTIONS = ALL_MENU_ITEMS.map((item) => item.path.split('#')[1]).filter(
   (section) => section !== 'hero'
 )
 // The header shrinks once the page has scrolled this far.
@@ -58,7 +60,7 @@ const Header: React.FC = () => {
   // guard the Team section uses).
   // Built directly each render so it reflects the current config; the scroll-spy
   // uses the stable module-level SCROLL_SPY_SECTIONS instead.
-  const menuItems: MenuItem[] = ALL_MENU_ITEMS.filter((item) => {
+  const visibleItems = ALL_MENU_ITEMS.filter((item) => {
     if (item.path === '/#programs') return anyProgramsSectionVisible()
     // Both sections are the charity's own and self-hide on the supporting org's site.
     if (item.path === '/#calendar') return Boolean(calendarEmbedUrl) && !isSupportingOrgSite()
@@ -67,6 +69,13 @@ const Header: React.FC = () => {
     if (item.path === '/#team') return teamSectionVisible()
     return true
   })
+  // ALL_MENU_ITEMS names sections; section-links says which page each is on.
+  const menuItems: MenuItem[] = visibleItems.map((item) => ({
+    label: item.label,
+    path: sectionHref(item.path.split('#')[1]),
+  }))
+  // "/about/" and "/index.html" are the same pages as "/about" and "/".
+  const route = (usePathname() ?? '/').replace(/index\.html$/, '').replace(/(.)\/$/, '$1')
 
   const handleSearchToggle = () => setIsSearchOpen(!isSearchOpen)
   const handleLinkClick = () => {
@@ -79,7 +88,8 @@ const Header: React.FC = () => {
   const handleSectionClick = (event: React.MouseEvent, path: string) => {
     setIsMobileMenuOpen(false)
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    const id = path.replace('/#', '')
+    const [page, id] = path.split('#')
+    if (page !== route) return
     const section = document.getElementById(id)
     if (!section) return
     event.preventDefault()
@@ -89,8 +99,10 @@ const Header: React.FC = () => {
   }
 
   const isActive = (path: string) => {
-    const sectionId = path.replace('/#', '')
-    if (sectionId === 'hero') return activeSection === ''
+    const [page, sectionId] = path.split('#')
+    if (page !== route) return false
+    // Home stays lit until a section with its own entry on this page is reached.
+    if (sectionId === 'hero') return !menuItems.some((m) => m.path === `/#${activeSection}`)
     return activeSection === sectionId
   }
 

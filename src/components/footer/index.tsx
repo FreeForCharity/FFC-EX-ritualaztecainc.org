@@ -16,6 +16,7 @@ import {
   anyProgramsSectionVisible,
   teamSectionVisible,
 } from '@/lib/section-visibility'
+import { sectionHref } from '@/lib/section-links'
 import PendingNote from '@/components/ui/PendingNote'
 
 // Footer-standard placeholder styling on the black footer background.
@@ -140,17 +141,19 @@ const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm lato-font">
               {[
                 { name: 'Home', href: '/#hero' },
-                { name: 'Mission', href: '/#mission' },
+                { name: 'Mission', href: sectionHref('mission') },
                 // Programs / Events / FAQ self-hide (section-visibility.ts /
                 // eventsSectionVisible); drop the dead quick-link too.
-                ...(anyProgramsSectionVisible() ? [{ name: 'Programs', href: '/#programs' }] : []),
+                ...(anyProgramsSectionVisible()
+                  ? [{ name: 'Programs', href: sectionHref('programs') }]
+                  : []),
                 ...(showEventsLink ? [{ name: 'Events', href: '/#events' }] : []),
                 // The sections behind these anchors always render; a pending
                 // donation / volunteer URL also shows its placeholder here.
                 { name: 'Donate', href: '/#donate', pending: isPending('donationUrl') },
                 { name: 'Volunteer', href: '/#volunteer', pending: isPending('volunteerUrl') },
                 ...(faqSectionVisible() ? [{ name: 'FAQ', href: '/#faq' }] : []),
-                ...(teamSectionVisible() ? [{ name: 'Team', href: '/#team' }] : []),
+                ...(teamSectionVisible() ? [{ name: 'Team', href: sectionHref('team') }] : []),
                 // FFC footer standard: every supported charity site links back
                 // to the supporting org's hub. Always rendered — keep this
                 // entry when customizing a fork.

@@ -34,7 +34,7 @@ describe('Hero', () => {
     asSupporterSite()
     render(<Hero />)
     expect(screen.getByText(/Connecting Students, Professionals/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Our Programs' })).toHaveAttribute('href', '#programs')
+    expect(screen.getByRole('link', { name: 'Our Programs' })).toHaveAttribute('href', '/#programs')
   })
 
   it("welcomes visitors to a charity's own site in the charity's own words", () => {
