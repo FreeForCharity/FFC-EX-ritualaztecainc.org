@@ -54,7 +54,8 @@ describe('Community-Impact', () => {
     expect(kickoff.videos![0].name).toBe(kickoff.coverVideo)
     for (const { name, label } of kickoff.videos!) {
       // Step past any photo between the videos.
-      while (!screen.queryByLabelText(label)) {
+      const total = kickoff.photos!.length + kickoff.videos!.length
+      for (let step = 0; step < total && !screen.queryByLabelText(label); step++) {
         fireEvent.click(screen.getByRole('button', { name: 'Next' }))
       }
       const video = screen.getByLabelText(label)
