@@ -1,7 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
 import { configuredPrograms } from '@/data/programs'
-import { calendarEmbedUrl } from '@/data/calendar'
 import { isSupportingOrgSite } from '@/lib/site.config'
 import { anyProgramsSectionVisible } from '@/lib/section-visibility'
 import { sectionHref } from '@/lib/section-links'
@@ -30,13 +29,6 @@ const QuickLinks = () => {
               {booking.label}
               <span className="sr-only"> (opens in new tab)</span>
             </a>
-          </li>
-        )}
-        {calendarEmbedUrl && (
-          <li className="grid">
-            <Link href={sectionHref('calendar')} className={BUTTON}>
-              View the Calendar
-            </Link>
           </li>
         )}
         <li className="grid">
