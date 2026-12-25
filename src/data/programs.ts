@@ -45,7 +45,7 @@ export const programs: Program[] = [
     note: 'Both classes are open to the public and we encourage all members of the community to participate.',
   },
   {
-    title: 'Teotequitl & Tepehualli',
+    title: 'Teotequitl & Teochihualiztli',
     translation: 'Public Cultural Presentations & Opening Blessings',
     description:
       'We bring authentic Mesoamerican music, traditional songs, and ceremonial Aztec dance to parks, schools, and community gatherings across Southern California. Designed for audiences of all ages, each presentation shares the stories and meaning behind our dances, regalia, and ancestral instruments. Attendees are invited not only to witness these time-honored rituals, but also to step into the circle and take part in the movements themselves.',
