@@ -30,6 +30,11 @@ describe('Hero', () => {
     expect(container.querySelector('#hero')).not.toBeNull()
   })
 
+  it('links to the mission on the About page', () => {
+    render(<Hero />)
+    expect(screen.getByRole('link', { name: 'Mission' })).toHaveAttribute('href', '/about#mission')
+  })
+
   it("keeps the supporting organization's strapline and Programs link on its own site", () => {
     asSupporterSite()
     render(<Hero />)

@@ -5,13 +5,10 @@ test.use({ viewport: { width: 390, height: 844 } })
 
 const entries = [
   ['Home', 'hero'],
-  ['Mission', 'mission'],
+  ['About Us', 'mission'],
   ['Programs', 'programs'],
   ['Calendar', 'calendar'],
   ['Community Impact', 'impact'],
-  ['Volunteer', 'volunteer'],
-  ['Donate', 'donate'],
-  ['Team', 'team'],
 ] as const
 
 const jump = async (page: Page, label: string, id: string) => {

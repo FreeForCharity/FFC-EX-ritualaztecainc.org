@@ -11,11 +11,7 @@ import { assetPath } from '@/lib/assetPath'
 import { sectionHref } from '@/lib/section-links'
 import { isSupportingOrgSite, siteConfig } from '@/lib/site.config'
 import { calendarEmbedUrl } from '@/data/calendar'
-import {
-  faqSectionVisible,
-  anyProgramsSectionVisible,
-  teamSectionVisible,
-} from '@/lib/section-visibility'
+import { faqSectionVisible, anyProgramsSectionVisible } from '@/lib/section-visibility'
 import { useScrolledPast } from '@/hooks/useScrolledPast'
 import { useScrollSpy } from '@/hooks/useScrollSpy'
 
@@ -33,14 +29,11 @@ const SCROLL_OFFSET = 100
 // scroll-spy effect depends on it).
 const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'Home', path: '/#hero' },
-  { label: 'Mission', path: '/#mission' },
+  { label: 'About Us', path: '/#mission' },
   { label: 'Programs', path: '/#programs' },
   { label: 'Calendar', path: '/#calendar' },
   { label: 'Community Impact', path: '/#impact' },
-  { label: 'Volunteer', path: '/#volunteer' },
-  { label: 'Donate', path: '/#donate' },
   { label: 'FAQ', path: '/#faq' },
-  { label: 'Team', path: '/#team' },
 ]
 const SCROLL_SPY_SECTIONS = ALL_MENU_ITEMS.map((item) => item.path.split('#')[1]).filter(
   (section) => section !== 'hero'
@@ -55,9 +48,7 @@ const Header: React.FC = () => {
   const activeSection = useScrollSpy(SCROLL_SPY_SECTIONS, SCROLL_OFFSET, 'hero')
 
   // Drop nav entries whose section self-hides so we never link to a missing
-  // #anchor (Programs / FAQ / Team -> src/lib/section-visibility.ts; Team shows while at
-  // least one member has a populated name, or while the team is pending — the same
-  // guard the Team section uses).
+  // #anchor (Programs / FAQ -> src/lib/section-visibility.ts).
   // Built directly each render so it reflects the current config; the scroll-spy
   // uses the stable module-level SCROLL_SPY_SECTIONS instead.
   const visibleItems = ALL_MENU_ITEMS.filter((item) => {
@@ -66,7 +57,6 @@ const Header: React.FC = () => {
     if (item.path === '/#calendar') return Boolean(calendarEmbedUrl) && !isSupportingOrgSite()
     if (item.path === '/#impact') return !isSupportingOrgSite()
     if (item.path === '/#faq') return faqSectionVisible()
-    if (item.path === '/#team') return teamSectionVisible()
     return true
   })
   // ALL_MENU_ITEMS names sections; section-links says which page each is on.

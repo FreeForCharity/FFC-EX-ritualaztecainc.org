@@ -6,6 +6,9 @@ import { assetPath } from '@/lib/assetPath'
 import { cardDescription, isSupportingOrgSite, siteConfig } from '@/lib/site.config'
 import { anyProgramsSectionVisible } from '@/lib/section-visibility'
 
+const BUTTON =
+  'flex h-[54px] items-center justify-center rounded-[27px] bg-[#FFFFFF] px-[8px] text-[#113563] text-[20px] font-[400] leading-[100%] whitespace-nowrap lato-font'
+
 const CharityHeroBackground = () => {
   // The strapline is the supporting organization's own positioning; any other
   // site leads with its own description instead.
@@ -40,24 +43,19 @@ const CharityHeroBackground = () => {
           <p className="text-[24px] font-[400] leading-[120%] text-[#FFFFFF] mb-[20px] lato-font">
             {strapline}
           </p>
-          <a
-            href="#volunteer"
-            className="top-[378px] w-[300px] lg:w-[351px] h-[54px] opacity-100 rounded-[27px] px-[32px] py-[18px] flex items-center justify-center gap-[10px] bg-[#FFFFFF] text-[#113563] text-[20px] font-[400] leading-[100%] mb-[10px] whitespace-nowrap lato-font"
-          >
-            Volunteer
-          </a>
-          <div className="flex gap-[5px]">
-            <a
-              href="#donate"
-              className="top-[442px] w-[130px] lg:w-[173px] h-[54px] opacity-100 rounded-[27px] px-[32px] py-[18px] flex items-center justify-center gap-[10px] bg-[#FFFFFF] text-[#113563] text-[20px] font-[400] leading-[100%] whitespace-nowrap lato-font"
-            >
+          {/* Four equal buttons, two to a row. */}
+          <div className="grid w-full max-w-[351px] grid-cols-2 gap-[9px]">
+            <a href="#volunteer" className={BUTTON}>
+              Volunteer
+            </a>
+            <Link href={sectionHref('mission')} className={BUTTON}>
+              Mission
+            </Link>
+            <a href="#donate" className={BUTTON}>
               Donate
             </a>
             {anyProgramsSectionVisible() && (
-              <Link
-                href={sectionHref('programs')}
-                className="top-[442px] w-[173px] h-[54px] opacity-100 rounded-[27px] px-[32px] py-[18px] flex items-center justify-center gap-[10px] bg-[#FFFFFF] text-[#113563] text-[20px] font-[400] leading-[100%] whitespace-nowrap lato-font"
-              >
+              <Link href={sectionHref('programs')} className={BUTTON}>
                 Our Programs
               </Link>
             )}
