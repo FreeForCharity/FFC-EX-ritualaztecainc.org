@@ -62,6 +62,12 @@ const CharityHeroBackground = () => {
               </Link>
             )}
           </div>
+          <Link
+            href={sectionHref('mission')}
+            className="mt-[10px] w-[300px] lg:w-[351px] h-[54px] rounded-[27px] px-[32px] py-[18px] flex items-center justify-center bg-[#FFFFFF] text-[#113563] text-[20px] font-[400] leading-[100%] whitespace-nowrap lato-font"
+          >
+            Mission
+          </Link>
         </div>
 
         {/* Fixed right side image section */}
