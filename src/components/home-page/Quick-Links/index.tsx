@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { configuredPrograms } from '@/data/programs'
 import { calendarEmbedUrl } from '@/data/calendar'
 import { isSupportingOrgSite } from '@/lib/site.config'
+import { anyProgramsSectionVisible } from '@/lib/section-visibility'
 import { sectionHref } from '@/lib/section-links'
 
 const BUTTON =
@@ -16,11 +17,13 @@ const QuickLinks = () => {
   return (
     <nav aria-label="Get involved" className="w-[90%] mx-auto mb-[60px] max-w-[900px]">
       <ul className="grid gap-4 sm:grid-cols-2">
-        <li className="grid">
-          <Link href={sectionHref('programs')} className={BUTTON}>
-            Join a Class
-          </Link>
-        </li>
+        {anyProgramsSectionVisible() && (
+          <li className="grid">
+            <Link href={sectionHref('programs')} className={BUTTON}>
+              Join a Class
+            </Link>
+          </li>
+        )}
         {booking && (
           <li className="grid">
             <a href={booking.href} target="_blank" rel="noopener noreferrer" className={BUTTON}>
