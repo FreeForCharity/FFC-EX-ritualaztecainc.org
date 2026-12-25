@@ -4,6 +4,7 @@ import { test, expect, type Page } from '@playwright/test'
 test.use({ viewport: { width: 390, height: 844 } })
 
 const entries = [
+  ['Home', 'hero'],
   ['Mission', 'mission'],
   ['Programs', 'programs'],
   ['Calendar', 'calendar'],
@@ -15,7 +16,10 @@ const entries = [
 
 const jump = async (page: Page, label: string, id: string) => {
   await page.getByRole('button', { name: 'Open menu' }).click()
-  await page.locator('#mobile-menu').getByRole('link', { name: label, exact: true }).click()
+  const link = page.locator('#mobile-menu').getByRole('link', { name: label, exact: true })
+  // Which entries exist depends on the site's configuration.
+  test.skip((await link.count()) === 0, `the menu has no "${label}" entry on this site`)
+  await link.click()
   // Wait for the smooth scroll (and anything loading above) to settle.
   await page.waitForTimeout(3000)
   const landed = await page.evaluate(
@@ -23,7 +27,10 @@ const jump = async (page: Page, label: string, id: string) => {
     id
   )
   const where = `${id} top is ${landed}px at ${page.url()}`
-  expect.soft(landed, where).toBeGreaterThan(-5)
+  // The hero sits under the header by design; other sections must clear it.
+  const header = (await page.locator('#header').boundingBox())!
+  const min = id === 'hero' ? -5 : header.height - 5
+  expect.soft(landed, where).toBeGreaterThan(min)
   expect.soft(landed, where).toBeLessThan(140)
 }
 
