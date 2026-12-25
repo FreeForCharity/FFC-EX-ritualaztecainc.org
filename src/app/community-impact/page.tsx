@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function CommunityImpactPage() {
   return (
-    <div className="pt-[80px]">
+    <div className="subpage-community-impact pt-[80px]">
       <BreadcrumbSchema name={PAGE_NAME} path={CANONICAL_PATH} />
       <h1 className="sr-only">{PAGE_NAME}</h1>
       <CommunityImpact />
