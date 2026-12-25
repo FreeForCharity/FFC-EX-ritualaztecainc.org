@@ -53,11 +53,14 @@ describe('Community-Impact', () => {
     // The cover video comes first, so the gallery opens on it.
     expect(kickoff.videos![0].name).toBe(kickoff.coverVideo)
     for (const { name, label } of kickoff.videos!) {
+      // Step past any photo between the videos.
+      while (!screen.queryByLabelText(label)) {
+        fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+      }
       const video = screen.getByLabelText(label)
       expect(video).toHaveAttribute('preload', 'none')
       expect(video.getAttribute('poster')).toContain(`${name}.webp`)
       expect(video.querySelector('source')?.getAttribute('src')).toContain(`${name}.mp4`)
-      fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     }
   })
 
