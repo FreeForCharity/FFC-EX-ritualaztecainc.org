@@ -1,5 +1,6 @@
 import React from 'react'
 import Hero from '@/components/home-page/Hero'
+import PublicCalendar from '@/components/home-page/Public-Calendar'
 import QuickLinks from '@/components/home-page/Quick-Links'
 import Mission from '@/components/home-page/Mission'
 import SupportFreeForCharity from '@/components/home-page/SupportFreeForCharity'
@@ -16,6 +17,7 @@ const index = () => {
     <div>
       <Hero />
       <Mission />
+      <PublicCalendar />
       <QuickLinks />
       <Results2023 />
       <Testimonials />

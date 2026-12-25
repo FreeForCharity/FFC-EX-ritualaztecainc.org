@@ -53,7 +53,7 @@ describe('nav links respect section visibility', () => {
     expect(screen.queryAllByText('Team')).toHaveLength(0)
     expect(screen.queryAllByText('Programs')).toHaveLength(0)
     // A section that does not self-hide keeps its link.
-    expect(screen.queryAllByText('Mission').length).toBeGreaterThan(0)
+    expect(screen.queryAllByText('About Us').length).toBeGreaterThan(0)
   })
 
   it('Header keeps the Programs and FAQ links on the supporting organization site', () => {
@@ -73,7 +73,7 @@ describe('nav links respect section visibility', () => {
     render(<Header />)
     expect(screen.queryAllByText('Programs')).toHaveLength(0)
     expect(screen.queryAllByText('FAQ')).toHaveLength(0)
-    expect(screen.queryAllByText('Mission').length).toBeGreaterThan(0)
+    expect(screen.queryAllByText('About Us').length).toBeGreaterThan(0)
   })
 
   it('Header links the calendar and community impact sections on a charity site only', () => {

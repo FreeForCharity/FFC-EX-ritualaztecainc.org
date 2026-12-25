@@ -29,12 +29,10 @@ test.describe('Header scroll behaviour', () => {
   })
 
   test('highlights the menu link for the section under the header', async ({ page }) => {
+    await page.goto('/programs')
     const nav = page.getByRole('navigation', { name: 'Primary navigation' })
-    const home = nav.getByRole('link', { name: 'Home', exact: true })
-    const donate = nav.getByRole('link', { name: 'Donate', exact: true })
-    const volunteer = nav.getByRole('link', { name: 'Volunteer', exact: true })
-
-    await expect(home).toHaveClass(/text-blue-600/)
+    const programs = nav.getByRole('link', { name: 'Programs', exact: true })
+    const calendar = nav.getByRole('link', { name: 'Calendar', exact: true })
 
     const scrollToSection = (id: string) =>
       page.evaluate((sectionId) => {
@@ -45,39 +43,27 @@ test.describe('Header scroll behaviour', () => {
       }, id)
 
     await expect(async () => {
-      await scrollToSection('volunteer')
-      await expect(volunteer).toHaveClass(/text-blue-600/, { timeout: 1000 })
+      await scrollToSection('calendar')
+      await expect(calendar).toHaveClass(/text-blue-600/, { timeout: 1000 })
     }).toPass({ timeout: 15_000 })
-    await expect(home).not.toHaveClass(/text-blue-600/)
+    await expect(programs).not.toHaveClass(/text-blue-600/)
 
-    await scrollToSection('donate')
-    await expect(donate).toHaveClass(/text-blue-600/)
-    await expect(volunteer).not.toHaveClass(/text-blue-600/)
-
-    await page.evaluate(() => window.scrollTo(0, 0))
-    await expect(home).toHaveClass(/text-blue-600/)
-    await expect(volunteer).not.toHaveClass(/text-blue-600/)
+    await scrollToSection('programs')
+    await expect(programs).toHaveClass(/text-blue-600/)
+    await expect(calendar).not.toHaveClass(/text-blue-600/)
   })
 
-  test('keeps highlighting after moving from another page to the home page', async ({ page }) => {
-    // Header links on the policy pages are client-side links back to /#section.
+  test('keeps highlighting after moving from another page', async ({ page }) => {
+    // Header links on the policy pages are client-side links to the other pages.
     await page.goto('/privacy-policy/')
     const nav = page.getByRole('navigation', { name: 'Primary navigation' })
-    await nav.getByRole('link', { name: 'Mission', exact: true }).click()
+    const about = nav.getByRole('link', { name: 'About Us', exact: true })
+    await about.click()
     await expect(page).toHaveURL(/\/about\/?#mission$/)
-    await expect(nav.getByRole('link', { name: 'Mission', exact: true })).toHaveClass(
-      /text-blue-600/
-    )
+    await expect(about).toHaveClass(/text-blue-600/)
 
-    await nav.getByRole('link', { name: 'Volunteer', exact: true }).click()
-    await expect(page).toHaveURL(/\/#volunteer$/)
-    await page.evaluate(() => {
-      const el = document.getElementById('volunteer')
-      if (!el) throw new Error('#volunteer missing')
-      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 80)
-    })
-    await expect(nav.getByRole('link', { name: 'Volunteer', exact: true })).toHaveClass(
-      /text-blue-600/
-    )
+    await nav.getByRole('link', { name: 'Home', exact: true }).click()
+    await expect(nav.getByRole('link', { name: 'Home', exact: true })).toHaveClass(/text-blue-600/)
+    await expect(about).not.toHaveClass(/text-blue-600/)
   })
 })
