@@ -10,9 +10,12 @@ const index = () => {
   return (
     <div id="volunteer" className="bg-[#1D6358] py-[40px]">
       <div className="w-[90%] mx-auto lg:px-[20px]">
-        <h2 className="mt-[2px] mb-[42px] pb-[10px] text-[30px] md:text-[48px] font-[400] leading-[46px] text-center text-white faustina-font">
+        <h2 className="mt-[2px] mb-[8px] text-[30px] md:text-[48px] font-[400] leading-[46px] text-center text-white faustina-font">
           Totlan Xitequiti
         </h2>
+        <p className="mb-[42px] text-center text-[18px] text-white/80 lato-font">
+          Volunteer with Us
+        </p>
         <p className="mb-[13px] w-[85%] mx-auto font-[500] text-[20px] leading-[30px] text-center text-white lato-font">
           Your time and skills can create a lasting impact. Whether you&apos;re assisting with
           outreach, providing technical expertise, or supporting our programs, your contributions

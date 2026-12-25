@@ -29,9 +29,12 @@ const index = () => {
 
   return (
     <div id="team" className="py-[50px]">
-      <h2 className="font-[400] text-[40px] lg:text-[48px]  tracking-[0] text-center mx-auto mb-[50px] faustina-font">
+      <h2 className="font-[400] text-[40px] lg:text-[48px]  tracking-[0] text-center mx-auto mb-[8px] faustina-font">
         {teamHeading(siteConfig.name)}
       </h2>
+      <p className="mb-[50px] text-center text-[18px] text-gray-600 lato-font">
+        The {siteConfig.name} Team
+      </p>
 
       {configuredTeam.length === 0 && (
         <PendingNote className="text-center text-[20px] text-gray-700 lato-font" />
