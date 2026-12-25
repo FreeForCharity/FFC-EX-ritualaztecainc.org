@@ -8,7 +8,7 @@ export function sectionHref(id: string): string {
   if (id === 'mission' || id === 'team') return `/about#${id}`
   // The supporting organization's own programs block stays on its home page.
   if (id === 'programs' && programsSectionVisible()) return '/#programs'
-  if (id === 'programs' || id === 'calendar') return `/programs#${id}`
+  if (id === 'programs') return '/programs#programs'
   if (id === 'impact') return '/community-impact#impact'
   return `/#${id}`
 }

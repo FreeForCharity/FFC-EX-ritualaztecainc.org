@@ -29,9 +29,8 @@ test.describe('Header scroll behaviour', () => {
   })
 
   test('highlights the menu link for the section under the header', async ({ page }) => {
-    await page.goto('/programs')
     const nav = page.getByRole('navigation', { name: 'Primary navigation' })
-    const programs = nav.getByRole('link', { name: 'Programs', exact: true })
+    const home = nav.getByRole('link', { name: 'Home', exact: true })
     const calendar = nav.getByRole('link', { name: 'Calendar', exact: true })
 
     const scrollToSection = (id: string) =>
@@ -46,10 +45,10 @@ test.describe('Header scroll behaviour', () => {
       await scrollToSection('calendar')
       await expect(calendar).toHaveClass(/text-blue-600/, { timeout: 1000 })
     }).toPass({ timeout: 15_000 })
-    await expect(programs).not.toHaveClass(/text-blue-600/)
+    await expect(home).not.toHaveClass(/text-blue-600/)
 
-    await scrollToSection('programs')
-    await expect(programs).toHaveClass(/text-blue-600/)
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await expect(home).toHaveClass(/text-blue-600/)
     await expect(calendar).not.toHaveClass(/text-blue-600/)
   })
 
