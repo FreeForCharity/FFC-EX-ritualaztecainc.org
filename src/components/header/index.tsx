@@ -35,9 +35,18 @@ const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'Community Impact', path: '/#impact' },
   { label: 'FAQ', path: '/#faq' },
 ]
-const SCROLL_SPY_SECTIONS = ALL_MENU_ITEMS.map((item) => item.path.split('#')[1]).filter(
-  (section) => section !== 'hero'
-)
+// The drop-down on the Spanish page (src/app/es), which has its own sections.
+const SPANISH_MENU_ITEMS: MenuItem[] = [
+  { label: 'Inicio', path: '/es#inicio' },
+  { label: 'Clases', path: '/es#clases' },
+  { label: 'Presentaciones', path: '/es#presentaciones' },
+  { label: 'Calendario', path: '/es#calendario' },
+  { label: 'Participe', path: '/es#participe' },
+  { label: 'Contacto', path: '/es#contacto' },
+]
+const SCROLL_SPY_SECTIONS = [...ALL_MENU_ITEMS, ...SPANISH_MENU_ITEMS]
+  .map((item) => item.path.split('#')[1])
+  .filter((section) => section !== 'hero' && section !== 'inicio')
 // The header shrinks once the page has scrolled this far.
 const SHRINK_AFTER = 50
 
@@ -59,13 +68,16 @@ const Header: React.FC = () => {
     if (item.path === '/#faq') return faqSectionVisible()
     return true
   })
-  // ALL_MENU_ITEMS names sections; section-links says which page each is on.
-  const menuItems: MenuItem[] = visibleItems.map((item) => ({
-    label: item.label,
-    path: sectionHref(item.path.split('#')[1]),
-  }))
   // "/about/" and "/index.html" are the same pages as "/about" and "/".
   const route = (usePathname() ?? '/').replace(/index\.html$/, '').replace(/(.)\/$/, '$1')
+  const isSpanish = route === '/es'
+  // ALL_MENU_ITEMS names sections; section-links says which page each is on.
+  const menuItems: MenuItem[] = isSpanish
+    ? SPANISH_MENU_ITEMS.filter((item) => item.path !== '/es#calendario' || calendarEmbedUrl)
+    : visibleItems.map((item) => ({
+        label: item.label,
+        path: sectionHref(item.path.split('#')[1]),
+      }))
 
   const handleSearchToggle = () => setIsSearchOpen(!isSearchOpen)
   const handleLinkClick = () => {
@@ -92,7 +104,9 @@ const Header: React.FC = () => {
     const [page, sectionId] = path.split('#')
     if (page !== route) return false
     // Home stays lit until a section with its own entry on this page is reached.
-    if (sectionId === 'hero') return !menuItems.some((m) => m.path === `/#${activeSection}`)
+    if (sectionId === 'hero' || sectionId === 'inicio') {
+      return !menuItems.some((m) => m.path === `${page}#${activeSection}`)
+    }
     return activeSection === sectionId
   }
 
@@ -120,7 +134,7 @@ const Header: React.FC = () => {
               <div
                 className={`transition-all duration-300 ${isScrolled ? 'w-[110px]' : 'w-[150px]'}`}
               >
-                <Link href="/" onClick={handleLinkClick} className="block">
+                <Link href={isSpanish ? '/es' : '/'} onClick={handleLinkClick} className="block">
                   <Image
                     src={assetPath('/Images/logo.webp')}
                     alt={siteConfig.name}
@@ -139,6 +153,7 @@ const Header: React.FC = () => {
                 <div className="flex items-center justify-end sm:pl-[50px] md:pl-[70px] w-full">
                   {/* Desktop Menu */}
                   <nav
+                    lang={isSpanish ? 'es' : undefined}
                     aria-label="Primary navigation"
                     className="hidden lg:block transition-all duration-300"
                   >
@@ -160,6 +175,16 @@ const Header: React.FC = () => {
                       ))}
                     </ul>
                   </nav>
+
+                  {/* Language switch: always in view, named in the language it leads to */}
+                  <Link
+                    href={isSpanish ? '/' : '/es'}
+                    lang={isSpanish ? 'en' : 'es'}
+                    onClick={handleLinkClick}
+                    className="ml-auto lg:ml-2 mr-1 whitespace-nowrap rounded-full border-2 border-[#1D6358] px-3 py-1 text-[14px] font-[600] text-[#1D6358] hover:bg-[#1D6358] hover:text-white"
+                  >
+                    {isSpanish ? 'English' : 'Español'}
+                  </Link>
 
                   {/* Search Icon */}
                   <div className="hidden lg:flex items-center">
@@ -222,7 +247,7 @@ const Header: React.FC = () => {
             <div
               className={`max-w-[700px] mx-auto px-6 py-4 bg-white border-t-[3px] border-[#2EA3F2] shadow-[0_2px_5px_rgba(0,0,0,0.1)] max-h-[80vh] overflow-auto`}
             >
-              <ul className="space-y-2">
+              <ul lang={isSpanish ? 'es' : undefined} className="space-y-2">
                 {menuItems.map((item, index) => (
                   <li key={index}>
                     <Link

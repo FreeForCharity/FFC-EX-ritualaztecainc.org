@@ -28,6 +28,7 @@ export const routes: readonly SitemapEntry[] = [
   { path: '/about', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/programs', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/community-impact', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/es', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/cookie-policy', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/terms-of-service', changeFrequency: 'yearly', priority: 0.2 },
