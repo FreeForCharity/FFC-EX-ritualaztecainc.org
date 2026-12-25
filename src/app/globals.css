@@ -19,6 +19,18 @@ body {
   scroll-behavior: smooth !important;
 }
 
+/* Keep menu targets clear of the fixed header (55px once scrolled). */
+#mission,
+#programs,
+#calendar,
+#impact,
+#volunteer,
+#donate,
+#faq,
+#team {
+  scroll-margin-top: 55px;
+}
+
 @theme inline {
   /* Tailwind design tokens mapped to brand variables */
   --color-primary: var(--ffc-primary);

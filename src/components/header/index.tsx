@@ -73,6 +73,21 @@ const Header: React.FC = () => {
     setIsMobileMenuOpen(false)
   }
 
+  // The router ignores a link to the #section already in the address bar, so a
+  // second tap would go nowhere. When the section is on this page, scroll to it
+  // ourselves; otherwise (policy pages) let the link navigate.
+  const handleSectionClick = (event: React.MouseEvent, path: string) => {
+    setIsMobileMenuOpen(false)
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const id = path.replace('/#', '')
+    const section = document.getElementById(id)
+    if (!section) return
+    event.preventDefault()
+    window.history.pushState(null, '', `#${id}`)
+    // No behavior option: the CSS scroll-behavior (and reduced motion) applies.
+    section.scrollIntoView()
+  }
+
   const isActive = (path: string) => {
     const sectionId = path.replace('/#', '')
     if (sectionId === 'hero') return activeSection === ''
@@ -130,7 +145,7 @@ const Header: React.FC = () => {
                         <li key={index} className="relative py-6">
                           <Link
                             href={item.path}
-                            onClick={handleLinkClick}
+                            onClick={(event) => handleSectionClick(event, item.path)}
                             className={`flex items-center whitespace-nowrap px-3 py-2 text-[14px] transition-colors duration-200 ${
                               isActive(item.path)
                                 ? 'text-blue-600'
@@ -210,7 +225,7 @@ const Header: React.FC = () => {
                   <li key={index}>
                     <Link
                       href={item.path}
-                      onClick={handleLinkClick}
+                      onClick={(event) => handleSectionClick(event, item.path)}
                       className={`block px-4 py-2 rounded-lg text-sm font-[600] ${
                         isActive(item.path)
                           ? 'bg-blue-50 text-blue-600'
