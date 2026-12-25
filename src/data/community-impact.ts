@@ -23,7 +23,9 @@ export type Gathering = {
   date?: string
   /** Optional videos in public/Images/gatherings/; `name` covers the .mp4 and its .webp poster. */
   videos?: { name: string; label: string }[]
-  /** Optional photos in public/Images/gatherings/, the first is the card's cover. */
+  /** Name of a video whose poster is the card's cover; it also opens the gallery. */
+  coverVideo?: string
+  /** Optional photos in public/Images/gatherings/, the first is the card's cover unless `coverVideo` is set. */
   photos?: { file: string; alt: string; width: number; height: number; credit?: string }[]
 }
 
@@ -36,14 +38,14 @@ const allGatherings: Gathering[] = [
       'Ritual Azteca Inc participated in the Día de los Muertos community festival hosted by Mujeres de la Tierra at the Los Angeles River Center and Gardens, dancing alongside the group Xipe Totec to share traditional songs and dances in support of the local community.',
     photos: [
       {
-        file: 'river-center-courtyard-2026.webp',
-        alt: 'Dancers in regalia posing in the courtyard at night',
+        file: 'river-center-arch-2026.webp',
+        alt: 'The dance group in front of the lit archway of the Los Angeles River Center and Gardens',
         width: 1200,
         height: 900,
       },
       {
-        file: 'river-center-arch-2026.webp',
-        alt: 'The dance group in front of the lit archway of the Los Angeles River Center and Gardens',
+        file: 'river-center-courtyard-2026.webp',
+        alt: 'Dancers in regalia posing in the courtyard at night',
         width: 1200,
         height: 900,
       },
@@ -118,6 +120,7 @@ const allGatherings: Gathering[] = [
         height: 1400,
       },
     ],
+    coverVideo: 'smc-community-dance-2026',
     videos: [
       {
         name: 'smc-community-dance-2026',
@@ -158,16 +161,16 @@ const allGatherings: Gathering[] = [
       'Ritual Azteca Inc joined local artists and families at the Día de los Muertos celebration hosted by Frogtown Arts, sharing traditional Danza Azteca alongside a community altar where members of the community were invited to place pictures of loved ones who have passed away.',
     photos: [
       {
-        file: 'frogtown-dance-2026.webp',
-        alt: 'A dancer performing beside the altar of marigolds and candles',
-        width: 720,
-        height: 960,
-      },
-      {
         file: 'frogtown-altar-2026.webp',
         alt: 'A dancer in a feathered headdress facing the candlelit community altar',
         width: 1200,
         height: 1600,
+      },
+      {
+        file: 'frogtown-dance-2026.webp',
+        alt: 'A dancer performing beside the altar of marigolds and candles',
+        width: 720,
+        height: 960,
       },
       {
         file: 'frogtown-group-2026.webp',
