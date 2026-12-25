@@ -5,6 +5,8 @@
 
 export type Program = {
   title: string
+  /** English translation shown in small text under a Nahuatl title. */
+  translation?: string
   description: string
   // Optional class details, shown under the description.
   location?: { name: string; address: string }
@@ -19,6 +21,7 @@ export type Program = {
 export const programs: Program[] = [
   {
     title: 'Macehualiztli Nemachtilli',
+    translation: 'Danza Azteca Practices',
     description:
       "These are free weekly classes where members of the community gather to practice music, songs, and dances. The classes are open to all ages and from any background. The space is safe, has ample parking, convenient restrooms, and is indoors. We teach attendees the forms in which our ancestors would pray so that these customs and traditions aren't lost.",
     location: {
@@ -43,6 +46,7 @@ export const programs: Program[] = [
   },
   {
     title: 'Teotequitl & Tepehualli',
+    translation: 'Public Cultural Presentations & Opening Blessings',
     description:
       'We bring authentic Mesoamerican music, traditional songs, and ceremonial Aztec dance to parks, schools, and community gatherings across Southern California. Designed for audiences of all ages, each presentation shares the stories and meaning behind our dances, regalia, and ancestral instruments. Attendees are invited not only to witness these time-honored rituals, but also to step into the circle and take part in the movements themselves.',
     link: {
@@ -52,6 +56,7 @@ export const programs: Program[] = [
   },
   {
     title: 'Tlamachtilli',
+    translation: 'Traditional Arts & Regalia Workshops',
     description:
       'We host hands-on educational workshops where community members and youth learn the craftsmanship and cultural significance behind traditional Aztec regalia, featherwork, and percussion instruments such as the huehuetl. Participants explore ancestral artistry in a welcoming, hands-on environment designed to keep indigenous creative traditions alive for future generations.',
   },

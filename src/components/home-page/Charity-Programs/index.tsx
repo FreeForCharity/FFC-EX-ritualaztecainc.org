@@ -12,10 +12,11 @@ const CharityPrograms = () => {
       <div className="w-[90%] mx-auto max-w-[1280px]">
         <h2
           id="charity-programs-heading"
-          className="font-[400] text-[2.5rem] lg:text-[3rem] leading-[100%] tracking-[0] text-center mb-[50px] faustina-font"
+          className="font-[400] text-[2.5rem] lg:text-[3rem] leading-[100%] tracking-[0] text-center mb-[8px] faustina-font"
         >
           Totlatecpan
         </h2>
+        <p className="mb-[50px] text-center text-[18px] text-gray-600 lato-font">Our Programs</p>
         <ul className="grid gap-8 md:grid-cols-3">
           {configuredPrograms.map((program) => (
             <li
@@ -24,9 +25,13 @@ const CharityPrograms = () => {
                 program.schedule ? 'md:col-span-3' : ''
               }`}
             >
-              <h3 className="mb-4 text-[1.625rem] font-[600] leading-[120%] cinzel-font">
+              <h3 className="mb-1 text-[1.625rem] font-[600] leading-[120%] cinzel-font">
                 {program.title}
               </h3>
+              {program.translation && (
+                <p className="text-[1rem] text-gray-600 lato-font">{program.translation}</p>
+              )}
+              <div className="mb-4" />
               <p className="text-[1.125rem] leading-[150%] lato-font">{program.description}</p>
               {program.link && (
                 <a

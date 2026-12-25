@@ -15,6 +15,7 @@ jest.mock('@/data/programs', () => ({
     },
     {
       title: 'Workshops',
+      translation: 'English name',
       description: 'Workshop description',
       link: { label: 'Request a visit', href: 'https://example.com/form' },
     },
@@ -33,6 +34,13 @@ describe('Charity-Programs', () => {
     expect(screen.getByText('Tuesday, 7:00 PM - 9:00 PM', { exact: false })).toBeInTheDocument()
     expect(screen.getByText('Session description')).toBeInTheDocument()
     expect(screen.getByText('Open to the public')).toBeInTheDocument()
+  })
+
+  it('shows a translation only for programs that have one', () => {
+    render(<CharityPrograms />)
+    const [practice, workshops] = screen.getAllByRole('listitem')
+    expect(workshops).toHaveTextContent('WorkshopsEnglish name')
+    expect(practice).not.toHaveTextContent('English name')
   })
 
   it('links to the request form in a new tab', () => {
