@@ -36,7 +36,7 @@ describe('pending team', () => {
     const footerTeam = screen
       .getAllByText('Team')
       .map((el) => el.closest('a'))
-      .filter((a) => a?.getAttribute('href') === '/#team')
+      .filter((a) => a?.getAttribute('href') === '/about#team')
     expect(footerTeam.length).toBeGreaterThan(0)
   })
 

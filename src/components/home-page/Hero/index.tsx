@@ -1,5 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
+import { sectionHref } from '@/lib/section-links'
 import { assetPath } from '@/lib/assetPath'
 import { cardDescription, isSupportingOrgSite, siteConfig } from '@/lib/site.config'
 import { anyProgramsSectionVisible } from '@/lib/section-visibility'
@@ -52,12 +54,12 @@ const CharityHeroBackground = () => {
               Donate
             </a>
             {anyProgramsSectionVisible() && (
-              <a
-                href="#programs"
+              <Link
+                href={sectionHref('programs')}
                 className="top-[442px] w-[173px] h-[54px] opacity-100 rounded-[27px] px-[32px] py-[18px] flex items-center justify-center gap-[10px] bg-[#FFFFFF] text-[#113563] text-[20px] font-[400] leading-[100%] whitespace-nowrap lato-font"
               >
                 Our Programs
-              </a>
+              </Link>
             )}
           </div>
         </div>

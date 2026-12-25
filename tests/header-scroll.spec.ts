@@ -31,7 +31,7 @@ test.describe('Header scroll behaviour', () => {
   test('highlights the menu link for the section under the header', async ({ page }) => {
     const nav = page.getByRole('navigation', { name: 'Primary navigation' })
     const home = nav.getByRole('link', { name: 'Home', exact: true })
-    const mission = nav.getByRole('link', { name: 'Mission', exact: true })
+    const donate = nav.getByRole('link', { name: 'Donate', exact: true })
     const volunteer = nav.getByRole('link', { name: 'Volunteer', exact: true })
 
     await expect(home).toHaveClass(/text-blue-600/)
@@ -45,14 +45,14 @@ test.describe('Header scroll behaviour', () => {
       }, id)
 
     await expect(async () => {
-      await scrollToSection('mission')
-      await expect(mission).toHaveClass(/text-blue-600/, { timeout: 1000 })
+      await scrollToSection('volunteer')
+      await expect(volunteer).toHaveClass(/text-blue-600/, { timeout: 1000 })
     }).toPass({ timeout: 15_000 })
     await expect(home).not.toHaveClass(/text-blue-600/)
 
-    await scrollToSection('volunteer')
-    await expect(volunteer).toHaveClass(/text-blue-600/)
-    await expect(mission).not.toHaveClass(/text-blue-600/)
+    await scrollToSection('donate')
+    await expect(donate).toHaveClass(/text-blue-600/)
+    await expect(volunteer).not.toHaveClass(/text-blue-600/)
 
     await page.evaluate(() => window.scrollTo(0, 0))
     await expect(home).toHaveClass(/text-blue-600/)
@@ -64,11 +64,13 @@ test.describe('Header scroll behaviour', () => {
     await page.goto('/privacy-policy/')
     const nav = page.getByRole('navigation', { name: 'Primary navigation' })
     await nav.getByRole('link', { name: 'Mission', exact: true }).click()
-    await expect(page).toHaveURL(/\/#mission$/)
+    await expect(page).toHaveURL(/\/about\/?#mission$/)
     await expect(nav.getByRole('link', { name: 'Mission', exact: true })).toHaveClass(
       /text-blue-600/
     )
 
+    await nav.getByRole('link', { name: 'Volunteer', exact: true }).click()
+    await expect(page).toHaveURL(/\/#volunteer$/)
     await page.evaluate(() => {
       const el = document.getElementById('volunteer')
       if (!el) throw new Error('#volunteer missing')
