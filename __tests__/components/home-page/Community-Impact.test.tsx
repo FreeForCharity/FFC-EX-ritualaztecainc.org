@@ -23,7 +23,11 @@ describe('Community-Impact', () => {
     expect(screen.getByText('November 5, 2026')).toHaveAttribute('datetime', '2026-11-05')
     expect(screen.getByText('Photo: Boyle Heights Beat')).toBeInTheDocument()
     expect(screen.getAllByRole('img').map((img) => img.getAttribute('alt'))).toEqual(
-      gatherings.flatMap((g) => (g.photos ? [g.photos[0].alt] : []))
+      gatherings.flatMap((g) => {
+        const video = g.videos?.find((v) => v.name === g.coverVideo)
+        if (video) return [video.label.replace(/^Video: /, '')]
+        return g.photos ? [g.photos[0].alt] : []
+      })
     )
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(gatherings[0].date).toBe('2026-11-05')
@@ -46,12 +50,14 @@ describe('Community-Impact', () => {
     render(<CommunityImpact />)
     fireEvent.click(screen.getByRole('button', { name: /1 photo · 2 videos/ }))
     const kickoff = gatherings.find((g) => g.videos)!
+    // The cover video comes first, so the gallery opens on it.
+    expect(kickoff.videos![0].name).toBe(kickoff.coverVideo)
     for (const { name, label } of kickoff.videos!) {
-      fireEvent.click(screen.getByRole('button', { name: 'Next' }))
       const video = screen.getByLabelText(label)
       expect(video).toHaveAttribute('preload', 'none')
       expect(video.getAttribute('poster')).toContain(`${name}.webp`)
       expect(video.querySelector('source')?.getAttribute('src')).toContain(`${name}.mp4`)
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }))
     }
   })
 
