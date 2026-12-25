@@ -54,7 +54,6 @@ const Header: React.FC = () => {
   const { sentinelRef, scrolledPast: isScrolled } = useScrolledPast(SHRINK_AFTER)
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const activeSection = useScrollSpy(SCROLL_SPY_SECTIONS, SCROLL_OFFSET, 'hero')
 
   // Drop nav entries whose section self-hides so we never link to a missing
   // #anchor (Programs / FAQ -> src/lib/section-visibility.ts).
@@ -71,6 +70,11 @@ const Header: React.FC = () => {
   // "/about/" and "/index.html" are the same pages as "/about" and "/".
   const route = (usePathname() ?? '/').replace(/index\.html$/, '').replace(/(.)\/$/, '$1')
   const isSpanish = route === '/es'
+  const activeSection = useScrollSpy(
+    SCROLL_SPY_SECTIONS,
+    SCROLL_OFFSET,
+    isSpanish ? 'inicio' : 'hero'
+  )
   // ALL_MENU_ITEMS names sections; section-links says which page each is on.
   const menuItems: MenuItem[] = isSpanish
     ? SPANISH_MENU_ITEMS.filter((item) => item.path !== '/es#calendario' || calendarEmbedUrl)
@@ -109,6 +113,18 @@ const Header: React.FC = () => {
     }
     return activeSection === sectionId
   }
+
+  // Always in view, search open or not, and named in the language it leads to.
+  const languageSwitch = (
+    <Link
+      href={isSpanish ? '/' : '/es'}
+      lang={isSpanish ? 'en' : 'es'}
+      onClick={handleLinkClick}
+      className="ml-auto lg:ml-2 mr-1 whitespace-nowrap rounded-full border-2 border-[#1D6358] px-3 py-1 text-[14px] font-[600] text-[#1D6358] hover:bg-[#1D6358] hover:text-white"
+    >
+      {isSpanish ? 'English' : 'Español'}
+    </Link>
+  )
 
   return (
     <>
@@ -176,15 +192,7 @@ const Header: React.FC = () => {
                     </ul>
                   </nav>
 
-                  {/* Language switch: always in view, named in the language it leads to */}
-                  <Link
-                    href={isSpanish ? '/' : '/es'}
-                    lang={isSpanish ? 'en' : 'es'}
-                    onClick={handleLinkClick}
-                    className="ml-auto lg:ml-2 mr-1 whitespace-nowrap rounded-full border-2 border-[#1D6358] px-3 py-1 text-[14px] font-[600] text-[#1D6358] hover:bg-[#1D6358] hover:text-white"
-                  >
-                    {isSpanish ? 'English' : 'Español'}
-                  </Link>
+                  {languageSwitch}
 
                   {/* Search Icon */}
                   <div className="hidden lg:flex items-center">
@@ -222,6 +230,7 @@ const Header: React.FC = () => {
                     autoFocus
                     aria-label="Search input"
                   />
+                  {languageSwitch}
                   <button
                     onClick={handleSearchToggle}
                     className="ml-2 p-2 text-gray-600"

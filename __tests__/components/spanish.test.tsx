@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import { usePathname } from 'next/navigation'
 import Header from '../../src/components/header'
@@ -13,6 +13,12 @@ describe('English/Spanish switch', () => {
   it('offers Español on English pages', () => {
     render(<Header />)
     expect(screen.getByRole('link', { name: 'Español' })).toHaveAttribute('href', '/es')
+  })
+
+  it('keeps the switch in view while search is open', () => {
+    render(<Header />)
+    fireEvent.click(screen.getByRole('button', { name: 'Search' }))
+    expect(screen.getByRole('link', { name: 'Español' })).toBeInTheDocument()
   })
 
   it('offers English, with a Spanish menu, on the Spanish page', () => {
