@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import CommunityImpact from '../../../src/components/home-page/Community-Impact'
 import { gatherings } from '@/data/community-impact'
 import { asCharitySite, asSupporterSite, restoreSiteConfig } from '../../helpers/site-identity'
@@ -18,19 +18,36 @@ describe('Community-Impact', () => {
     )
   })
 
-  it('shows the date and photos, newest gathering first', () => {
+  it('shows the date and one cover per gathering, newest first', () => {
     render(<CommunityImpact />)
     expect(screen.getByText('November 5, 2026')).toHaveAttribute('datetime', '2026-11-05')
     expect(screen.getByText('Photo: Boyle Heights Beat')).toBeInTheDocument()
-    expect(screen.getAllByRole('img')).toHaveLength(
-      gatherings.flatMap((g) => g.photos ?? []).length
+    expect(screen.getAllByRole('img').map((img) => img.getAttribute('alt'))).toEqual(
+      gatherings.flatMap((g) => (g.photos ? [g.photos[0].alt] : []))
     )
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(gatherings[0].date).toBe('2026-11-05')
   })
 
-  it('offers each video with a poster and does not load it up front', () => {
+  it('opens a gallery, steps through it and closes it', () => {
     render(<CommunityImpact />)
-    for (const { name, label } of gatherings.flatMap((g) => g.videos ?? [])) {
+    fireEvent.click(screen.getByRole('button', { name: /Santa Monica, CA: 3 photos/ }))
+    expect(screen.getByRole('dialog')).toHaveAttribute('open')
+    expect(screen.getByText('1 / 3')).toBeInTheDocument()
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'ArrowLeft' })
+    expect(screen.getByText('3 / 3')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    expect(screen.getByText('1 / 3')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Close gallery' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('offers each video in the gallery with a poster and does not load it up front', () => {
+    render(<CommunityImpact />)
+    fireEvent.click(screen.getByRole('button', { name: /1 photo · 2 videos/ }))
+    const kickoff = gatherings.find((g) => g.videos)!
+    for (const { name, label } of kickoff.videos!) {
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }))
       const video = screen.getByLabelText(label)
       expect(video).toHaveAttribute('preload', 'none')
       expect(video.getAttribute('poster')).toContain(`${name}.webp`)
