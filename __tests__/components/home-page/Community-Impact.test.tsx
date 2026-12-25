@@ -11,7 +11,7 @@ describe('Community-Impact', () => {
   it('renders the heading and a card for each gathering', () => {
     render(<CommunityImpact />)
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Community Impact & Past Gatherings' })
+      screen.getByRole('heading', { level: 2, name: 'Altepetl & Centlaliliztli' })
     ).toBeInTheDocument()
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual(
       gatherings.map((g) => g.title)

@@ -20,10 +20,13 @@ const CommunityImpact = () => {
       <div className="w-[90%] mx-auto max-w-[1280px]">
         <h2
           id="community-impact-heading"
-          className="font-[400] text-[2.5rem] lg:text-[3rem] leading-[120%] text-center mb-[40px]"
+          className="font-[400] text-[2.5rem] lg:text-[3rem] leading-[120%] text-center mb-[8px]"
         >
-          Community Impact &amp; Past Gatherings
+          Altepetl &amp; Centlaliliztli
         </h2>
+        <p className="mb-[40px] text-center text-[18px] text-gray-600 lato-font">
+          Community Impact &amp; Past Gatherings
+        </p>
 
         <ul className="grid grid-cols-2 gap-4 text-center">
           {impactMetrics.map((metric) => (
