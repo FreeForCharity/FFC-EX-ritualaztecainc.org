@@ -14,10 +14,15 @@ const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`
 const GatheringMedia = ({ gathering, date }: Props) => {
   const photos = gathering.photos ?? []
   const videos = gathering.videos ?? []
-  const items = [
+  const coverVideo = videos.find((video) => video.name === gathering.coverVideo)
+  const media = [
     ...photos.map((photo) => ({ photo, video: undefined })),
     ...videos.map((video) => ({ photo: undefined, video })),
   ]
+  // The gallery opens on whatever the cover shows.
+  const items = coverVideo
+    ? [...media].sort((x, y) => Number(y.video === coverVideo) - Number(x.video === coverVideo))
+    : media
   const [index, setIndex] = useState<number | null>(null)
   const open = index !== null
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -32,7 +37,16 @@ const GatheringMedia = ({ gathering, date }: Props) => {
     if (open && dialog && !dialog.open) dialog.showModal()
   }, [open])
 
-  const cover = photos[0]
+  // Video posters are 540x960.
+  const cover = coverVideo
+    ? {
+        file: `${coverVideo.name}.webp`,
+        alt: coverVideo.label.replace(/^Video: /, ''),
+        width: 540,
+        height: 960,
+        credit: undefined,
+      }
+    : photos[0]
   if (!cover) return null
 
   const hasGallery = items.length > 1
