@@ -39,6 +39,11 @@ body {
   scroll-margin-top: 80px;
 }
 
+/* Spanish page: its sections clear the shrunken header when jumped to. */
+.subpage-es section {
+  scroll-margin-top: 55px;
+}
+
 @theme inline {
   /* Tailwind design tokens mapped to brand variables */
   --color-primary: var(--ffc-primary);
