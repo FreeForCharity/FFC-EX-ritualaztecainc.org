@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 // Update this date when the policy changes
-const LAST_UPDATED = 'August 30, 2026'
+const LAST_UPDATED = 'December 26, 2026'
 
 export default function CookiePolicy() {
   const legal = legalContact('cookie')
@@ -111,18 +111,15 @@ export default function CookiePolicy() {
             <strong>3.2 Functional Cookies (Always Active)</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            These cookies enable essential functionality such as donation processing and application
-            forms. They are necessary for these services to work and cannot be disabled if you wish
-            to use these features.
+            These services make parts of our website work. Any cookies they set belong to the
+            company that runs the service, and our cookie banner does not control them.
           </p>
 
-          {/* Microsoft Forms */}
+          {/* Google Calendar */}
           <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h3 className="font-semibold mb-2 text-[#333]">Microsoft Forms</h3>
+            <h3 className="font-semibold mb-2 text-[#333]">Google Calendar</h3>
             <p className="text-sm mb-2 text-[#666]">
-              Used for our charity application form. Microsoft Forms may load additional third-party
-              services (including HubSpot) for form analytics and feedback collection. These
-              services are controlled by Microsoft.
+              Shows our public calendar on the home page, straight from Google.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -134,17 +131,10 @@ export default function CookiePolicy() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">Microsoft Forms</td>
-                    <td className="py-2 pr-4 text-[#666]">Charity application form processing</td>
-                    <td className="py-2 text-[#666]">When application modal opened</td>
-                  </tr>
                   <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">
-                      HubSpot (via Microsoft Forms)
-                    </td>
-                    <td className="py-2 pr-4 text-[#666]">Form analytics and feedback</td>
-                    <td className="py-2 text-[#666]">Loaded by Microsoft Forms</td>
+                    <td className="py-2 pr-4 font-mono text-[#666]">Google Calendar</td>
+                    <td className="py-2 pr-4 text-[#666]">Public calendar</td>
+                    <td className="py-2 text-[#666]">When the calendar comes into view</td>
                   </tr>
                 </tbody>
               </table>
@@ -152,23 +142,49 @@ export default function CookiePolicy() {
             <p className="text-xs mt-2 text-gray-600">
               Privacy Policy:{' '}
               <a
-                href="https://privacy.microsoft.com/"
+                href="https://policies.google.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >
-                https://privacy.microsoft.com/
+                https://policies.google.com/privacy
               </a>
             </p>
-            <p className="text-xs mt-1 text-gray-600">
-              HubSpot Privacy:{' '}
+          </div>
+
+          {/* Candid */}
+          <div className="bg-gray-50 p-4 rounded-lg mb-4">
+            <h3 className="font-semibold mb-2 text-[#333]">Candid Seal of Transparency</h3>
+            <p className="text-sm mb-2 text-[#666]">
+              Shows our Candid seal at the bottom of our pages, straight from Candid.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b">
+                    <th className="text-left py-2 pr-4 text-[#333]">Service</th>
+                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
+                    <th className="text-left py-2 text-[#333]">Load Trigger</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="py-2 pr-4 font-mono text-[#666]">Candid</td>
+                    <td className="py-2 pr-4 text-[#666]">Transparency seal</td>
+                    <td className="py-2 text-[#666]">When the bottom of a page comes into view</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs mt-2 text-gray-600">
+              Privacy Policy:{' '}
               <a
-                href="https://legal.hubspot.com/privacy-policy"
+                href="https://candid.org/privacy-policy/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >
-                https://legal.hubspot.com/privacy-policy
+                https://candid.org/privacy-policy/
               </a>
             </p>
           </div>
@@ -177,7 +193,8 @@ export default function CookiePolicy() {
           <div className="bg-gray-50 p-4 rounded-lg mb-4">
             <h3 className="font-semibold mb-2 text-[#333]">Zeffy Donation Platform</h3>
             <p className="text-sm mb-2 text-[#666]">
-              Zero-fee donation processing platform embedded on our website to accept donations.
+              Our donation form is on Zeffy&apos;s own site. This website loads nothing from Zeffy
+              until you press Donate and go there.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -192,7 +209,7 @@ export default function CookiePolicy() {
                   <tr>
                     <td className="py-2 pr-4 font-mono text-[#666]">Zeffy</td>
                     <td className="py-2 pr-4 text-[#666]">Donation form and payment processing</td>
-                    <td className="py-2 text-[#666]">Embedded on donation section</td>
+                    <td className="py-2 text-[#666]">When you press Donate</td>
                   </tr>
                 </tbody>
               </table>
@@ -237,18 +254,12 @@ export default function CookiePolicy() {
               Everywhere else, including the United States where this charity operates, analytics
               cookies are set from your first visit without requiring your prior opt-in — the banner
               is still shown, and declining turns them off — because no law there requires us to ask
-              first. Advertising data is also shared with Google in those regions for our Ad Grants
-              search ads — you can stop that with the{' '}
+              first. We run no ads, but in those regions Google&apos;s tag is also allowed to use
+              advertising cookies — you can stop that with the{' '}
               <strong>Do Not Sell or Share My Personal Information</strong> link in our footer or by
               sending a Global Privacy Control signal. Wherever you are, you can turn analytics off
               at any time using the Cookie Preferences link in our footer, and we will delete the
               cookies listed below when you do.
-            </p>
-            <p className="text-sm text-[#666]">
-              <strong>Microsoft Clarity is different.</strong> It records how visitors move through
-              pages, so it runs <strong>only if you explicitly accept</strong> analytics cookies —
-              everywhere in the world, not just in Europe. Declining, or simply not answering the
-              banner, keeps it off.
             </p>
           </div>
 
@@ -301,112 +312,22 @@ export default function CookiePolicy() {
             </p>
           </div>
 
-          {/* Microsoft Clarity */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h3 className="font-semibold mb-2 text-[#333]">Microsoft Clarity</h3>
-            <p className="text-sm mb-2 text-[#666]">
-              Microsoft Clarity is a user behavior analytics tool that helps us understand how users
-              interact with our website through session recordings and heatmaps.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_clck</td>
-                    <td className="py-2 pr-4 text-[#666]">Persists Clarity User ID</td>
-                    <td className="py-2 text-[#666]">1 year</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">_clsk</td>
-                    <td className="py-2 pr-4 text-[#666]">Session cookie</td>
-                    <td className="py-2 text-[#666]">1 day</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              Privacy Policy:{' '}
-              <a
-                href="https://privacy.microsoft.com/en-us/privacystatement"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://privacy.microsoft.com/privacystatement
-              </a>
-            </p>
-          </div>
-
           {/* 3.4 Marketing Cookies */}
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.4 Marketing Cookies (Requires Consent)</strong>
+            <strong>3.4 Advertising Cookies</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            These cookies are used to track visitors across websites. The intention is to display
-            ads that are relevant and engaging for users and thereby more valuable for publishers
-            and advertisers.
+            We run no ads and use no marketing services. The cookies below are the only advertising
+            cookies this site allows.
           </p>
 
-          {/* Meta Pixel */}
+          {/* Google advertising storage */}
           <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h3 className="font-semibold mb-2 text-[#333]">Meta Pixel (Facebook Pixel)</h3>
+            <h4 className="font-semibold mb-2 text-[#333]">Google advertising cookies</h4>
             <p className="text-sm mb-2 text-[#666]">
-              The Meta Pixel is an analytics tool that helps us measure the effectiveness of
-              advertising by understanding the actions people take on our website.
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b">
-                    <th className="text-left py-2 pr-4 text-[#333]">Cookie Name</th>
-                    <th className="text-left py-2 pr-4 text-[#333]">Purpose</th>
-                    <th className="text-left py-2 text-[#333]">Duration</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b">
-                    <td className="py-2 pr-4 font-mono text-[#666]">_fbp</td>
-                    <td className="py-2 pr-4 text-[#666]">Tracks user behavior for advertising</td>
-                    <td className="py-2 text-[#666]">3 months</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">fr</td>
-                    <td className="py-2 pr-4 text-[#666]">Enables ad delivery and targeting</td>
-                    <td className="py-2 text-[#666]">3 months</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs mt-2 text-gray-600">
-              Privacy Policy:{' '}
-              <a
-                href="https://www.facebook.com/privacy/policy/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                https://www.facebook.com/privacy/policy/
-              </a>
-            </p>
-          </div>
-
-          {/* Google Ads / Ad Grants conversion tracking */}
-          <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h4 className="font-semibold mb-2 text-[#333]">
-              Google Ads conversion tracking (Ad Grants)
-            </h4>
-            <p className="text-sm mb-2 text-[#666]">
-              This site advertises through Google Ad Grants, which gives nonprofits free search
-              advertising. Keeping that grant requires us to measure which ads lead to a donation or
-              a volunteer sign-up, so where advertising storage is permitted Google may set the
-              cookies below. They are advertising cookies, not analytics: the{' '}
+              If you arrive here from a Google ad, Google&apos;s tag may set the cookies below. In
+              the European Economic Area, the United Kingdom and Switzerland it does so only after
+              you accept. They are advertising cookies, not analytics: the{' '}
               <em>Do Not Sell or Share My Personal Information</em> link in our footer, and a
               browser sending Global Privacy Control, both stop them being set and delete the ones
               already on your device.
@@ -448,8 +369,7 @@ export default function CookiePolicy() {
               </table>
             </div>
             <p className="text-xs mt-2 text-gray-600">
-              We do <strong>not</strong> enable personalized or remarketing advertising. Ad Grants
-              accounts cannot use it, and we leave that signal switched off.
+              We do <strong>not</strong> enable personalized or remarketing advertising.
             </p>
           </div>
 
@@ -527,17 +447,6 @@ export default function CookiePolicy() {
                 Google Analytics Opt-out Browser Add-on
               </a>
             </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Meta (Facebook):</strong>{' '}
-              <a
-                href="https://www.facebook.com/settings/?tab=ads"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                Facebook Ad Settings
-              </a>
-            </li>
           </ul>
 
           {/* Section 5 */}
@@ -547,8 +456,8 @@ export default function CookiePolicy() {
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             This site reads the Global Privacy Control (GPC) signal and treats it as an opt-out of
             advertising data sharing, applied before any Google tag loads — so a browser sending GPC
-            never has advertising cookies set. We do share advertising data with Google to measure
-            our Google Ad Grants search ads, which California law may treat as
+            never has advertising cookies set. We run no ads, but elsewhere Google&apos;s tag is
+            allowed to use advertising cookies, which California law may treat as
             &ldquo;sharing&rdquo;, and that is exactly what GPC opts you out of. You can also use
             the <em>Do Not Sell or Share My Personal Information</em> link in the footer. Do Not
             Track is a separate, deprecated signal with no agreed meaning, and we do not act on it.
@@ -556,8 +465,7 @@ export default function CookiePolicy() {
             the UK and Switzerland analytics cookies are set automatically (see &quot;When we ask
             permission first&quot; in Section 3.3), and any visitor can turn them off at any time
             via the Cookie Preferences link in the footer — we delete the cookies we set when you
-            do. Microsoft Clarity and the Meta Pixel stay off everywhere unless you explicitly opt
-            in.
+            do.
           </p>
 
           {/* Section 6 */}

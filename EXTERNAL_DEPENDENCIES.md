@@ -27,7 +27,9 @@ These are services we directly integrate into our application code.
 #### 1. Google Tag Manager (GTM)
 
 - **Purpose:** Tag management system for analytics and marketing pixels
-- **GTM ID:** none yet, so no tag loads (set in `src/lib/analytics.config.ts`)
+- **GTM ID:** this site's own container, being created (set in `src/lib/analytics.config.ts`)
+- **Who runs it:** Free For Charity, in this site's own container and its own Google Analytics
+  property. If Ritual Azteca adds Google Analytics of its own, Free For Charity's comes off the site.
 - **Implementation:** `src/components/google-tag-manager/index.tsx`
 - **Load Strategy:** `lazyOnload` for better performance
 - **Data Collected:** Page views, user interactions, custom events
@@ -37,8 +39,9 @@ These are services we directly integrate into our application code.
 #### 2. Google Analytics
 
 - **Purpose:** Website traffic and user behavior analytics
-- **Implementation:** Loaded via cookie consent when user accepts analytics cookies
-- **Location:** `src/components/cookie-consent/index.tsx`
+- **Implementation:** Loaded by this site's Tag Manager container. `gaMeasurementId` stays a
+  placeholder on purpose, because filling it in as well would count every visit twice
+- **Location:** `src/components/google-tag-manager/index.tsx`
 - **Data Collected:** Page views, session duration, user demographics, device information
 - **User Control:** Requires explicit user consent via cookie banner
 - **Privacy Policy:** https://policies.google.com/privacy

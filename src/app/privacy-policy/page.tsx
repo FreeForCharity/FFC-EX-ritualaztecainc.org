@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
             <strong>Privacy Policy</strong>
           </h1>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <em>Effective Date: 08-30-2026</em>
+            <em>Effective Date: 12-26-2026</em>
           </p>
 
           {/* Section 1 */}
@@ -86,89 +86,52 @@ export default function PrivacyPolicy() {
           </p>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.2. Microsoft Forms - Application Forms</strong>
+            <strong>3.2. Forms and Donations on Other Sites</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            We use Microsoft Forms (forms.office.com) for our charity application process. When you
-            submit an application through our website:
+            Our form for requesting a presentation or blessing is a Google Form, and our donation
+            form is on Zeffy. Both open on those companies&apos; own sites. What you enter there
+            goes to us and to Google or Zeffy, under their privacy policies:
           </p>
           <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Data Collected:</strong> Information you provide in the application form
-              (name, email, organization details, etc.)
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Third-Party Processing:</strong> Microsoft Forms is a service provided by
-              Microsoft Corporation. Your form submissions are processed according to
-              Microsoft&apos;s privacy policies.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Additional Third-Party Services:</strong> Microsoft Forms may use additional
-              services (including HubSpot) for form analytics and feedback collection. These are
-              controlled by Microsoft, not {siteConfig.name}.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              <strong>Privacy Policy:</strong> Review Microsoft&apos;s privacy practices at{' '}
+              <strong>Google:</strong>{' '}
               <a
-                href="https://privacy.microsoft.com/"
+                href="https://policies.google.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#0062CC] underline"
               >
-                https://privacy.microsoft.com/
+                https://policies.google.com/privacy
+              </a>
+            </li>
+            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
+              <strong>Zeffy:</strong>{' '}
+              <a
+                href="https://support.zeffy.com/legal-data-privacy-security"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#0062CC] underline"
+              >
+                https://support.zeffy.com/legal-data-privacy-security
               </a>
             </li>
           </ul>
 
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500] mt-[1em]">
-            <strong>3.3. Embedded Content from Other Websites</strong>
+            <strong>3.3. Content Loaded from Other Websites</strong>
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            Articles on this site may include embedded content (e.g., videos, images, articles).
-            Embedded content from other websites behaves as if you have visited the other website
-            directly. These websites may:
+            Two parts of this site come straight from another company when a page shows them, as if
+            you had visited that company&apos;s site. Each company receives your IP address and
+            browser details and may set its own cookies, which our cookie banner does not control:
           </p>
           <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Collect data about you.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">Use cookies.</li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Embed additional third-party tracking.
+              <strong>Google Calendar:</strong> The public calendar on our home page.
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              Monitor your interaction with the embedded content, including tracking your
-              interaction if you have an account and are logged in to that website.
-            </li>
-          </ul>
-
-          <h3 className="text-[18px] leading-[26px] font-[700] text-[#333] mt-[20px] mb-[10px]">
-            Events Aggregation
-          </h3>
-          <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            The &quot;Upcoming Events&quot; section aggregates events from our Google Calendar,
-            Microsoft 365 calendar, and Facebook page. These sources are fetched server-side at
-            build time (every six hours via an automated workflow) and stored as a static JSON
-            snapshot in our public source repository. As a result:
-          </p>
-          <ul className="list-inside list-disc space-y-[4px] pb-[1em]">
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              No third-party cookies, scripts, or tracking pixels are loaded by the events section
-              when you view our site.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              We never send your IP address, browser fingerprint, or any other identifier to Google,
-              Microsoft, or Meta as part of displaying events.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              When you click &quot;View on Facebook/Google/Microsoft&quot; or &quot;Add to
-              calendar&quot;, you leave our site and the destination&apos;s own privacy policy
-              applies.
-            </li>
-            <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
-              If an event is deleted at the source, it is removed from our snapshot at the next
-              scheduled refresh (up to six hours). For immediate deletion of personal data shown on
-              an event, contact us at the address below.
+              <strong>Candid:</strong> The transparency seal at the bottom of our pages.
             </li>
           </ul>
 
@@ -214,7 +177,9 @@ export default function PrivacyPolicy() {
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
               <strong>Service Providers:</strong> We may share your information with third-party
               service providers to help us operate our website or administer activities on our
-              behalf, such as sending out newsletters or surveys.
+              behalf, such as sending out newsletters or surveys. The nonprofit that supports this
+              website, named at the bottom of every page, manages its Google Analytics and can see
+              those reports.{' '}
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
               <strong>Legal Obligations:</strong> We may disclose your information if required to do
@@ -285,11 +250,9 @@ export default function PrivacyPolicy() {
               until then they only count visits in an aggregate, cookie-free way. Elsewhere,
               including the United States, analytics cookies are set from your first visit and our
               basis is legitimate interests rather than consent; you can still switch them off at
-              any time. Session recording (Microsoft Clarity) and marketing (Meta Pixel) scripts
-              load only if you explicitly opt in, everywhere in the world. You can withdraw consent
-              at any time via the Cookie Preferences link in the footer; this site then deletes the
-              tracking cookies it set, Google&apos;s tags return to that cookie-free state, and the
-              opt-in scripts stop loading from your next page view.
+              any time. You can withdraw consent at any time via the Cookie Preferences link in the
+              footer; this site then deletes the tracking cookies it set, and Google&apos;s tags
+              return to that cookie-free state.
             </li>
             <li className="text-[14px] text-[#666] leading-[24px] font-[500]">
               <strong>Legitimate interests:</strong> Operating, securing, and improving this website
@@ -309,9 +272,9 @@ export default function PrivacyPolicy() {
             including the United States, where this charity operates — analytics cookies are set
             from your first page view without requiring your prior opt-in — the banner is still
             shown, so you can decline — because no law there requires us to ask first and the
-            measurement is what tells us whether the site is working. Advertising data is shared
-            with Google in those regions too, for the Ad Grants search ads described in the
-            California section below, and you can stop that at any time with the{' '}
+            measurement is what tells us whether the site is working. We run no ads, but in those
+            regions Google&apos;s tag is also allowed to use advertising cookies, as the California
+            section below explains, and you can stop that at any time with the{' '}
             <em>Do Not Sell or Share My Personal Information</em> link in the footer or by sending a
             Global Privacy Control signal. To be precise about what happens before an EEA/UK/Swiss
             visitor decides: the tags still load and send a cookie-free signal to Google, which is
@@ -355,14 +318,12 @@ export default function PrivacyPolicy() {
             next, so we tell you plainly rather than rely on that distinction.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
-            <strong>We do share advertising data with Google.</strong> This site advertises through
-            Google Ad Grants, the programme that gives nonprofits free search advertising to reach
-            people looking to donate or volunteer. Keeping that grant requires us to measure which
-            ads lead to those actions, so where advertising storage is permitted we allow Google to
-            set advertising cookies and to receive conversion data. Under the CCPA/CPRA this may
-            constitute &ldquo;sharing&rdquo; for cross-context behavioral advertising, and you have
-            the right to opt out. We do not enable personalized or remarketing advertising — Ad
-            Grants accounts cannot use it, and we leave that signal switched off.
+            <strong>We run no ads.</strong> This site has no advertising tags of its own. Outside
+            the European Economic Area, the United Kingdom and Switzerland, Google&apos;s tag is
+            still allowed to use advertising cookies, for example if you arrive from a Google ad.
+            Under the CCPA/CPRA that may constitute &ldquo;sharing&rdquo; for cross-context
+            behavioral advertising, and you have the right to opt out. Personalized and remarketing
+            advertising are switched off.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>How to opt out.</strong> Use the{' '}
@@ -377,11 +338,7 @@ export default function PrivacyPolicy() {
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>When the opt-out takes effect.</strong> For Google&apos;s tags it is immediate:
             the signal is read before any of them load, so a browser sending Global Privacy Control
-            never has advertising cookies set at all. The Meta Pixel does not understand that
-            signal, so we stop it by hand — opting out deletes the cookies it has already set and
-            prevents it loading on any later page. We are being precise rather than reassuring here:
-            a Pixel that is already running in the page you are on cannot be unloaded until you
-            navigate, and we would rather say so than imply otherwise.
+            never has advertising cookies set at all.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             One more limit, for the same reason. We record your choice in your browser&apos;s own
@@ -416,8 +373,7 @@ export default function PrivacyPolicy() {
             GPC opts you out of sale and sharing, not of basic analytics: outside the EEA, the UK
             and Switzerland analytics cookies are set automatically, and any visitor, anywhere, can
             turn them off at any time via the Cookie Preferences link in the footer — we delete the
-            cookies we set when you do. Session recording (Microsoft Clarity) and marketing (Meta
-            Pixel) scripts never load unless you explicitly opt in.
+            cookies we set when you do.
           </p>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             <strong>Exercising your rights.</strong> Submit a request to {contact}. We will verify

@@ -8,7 +8,8 @@
 //
 // To use your own accounts, replace the placeholder values below with the IDs
 // from each provider's dashboard. Leave a value as its placeholder to keep that
-// integration effectively inert.
+// integration effectively inert. When you add one, name it in the privacy policy,
+// the cookie policy and the cookie banner too: they list only what the site uses.
 export const analyticsConfig = {
   // Google Tag Manager container ID, e.g. 'GTM-ABC1234'. GTM is the umbrella
   // that can load the others, so this is the main one most sites set.
