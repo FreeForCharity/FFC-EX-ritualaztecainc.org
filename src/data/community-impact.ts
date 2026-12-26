@@ -3,7 +3,7 @@
 
 export const impactMetrics = [
   { value: '2x Weekly', label: 'Free Classes' },
-  { value: '10', label: 'Community Hosts' },
+  { value: '9', label: 'Community Hosts' },
 ]
 
 export const communityHosts = [
@@ -15,8 +15,7 @@ export const communityHosts = [
   'City of Rosemead',
   'Dance Ojai',
   'Healing in Spanglish Podcast',
-  'Creator’s Favorite LLC',
-  'Vividus Runway',
+  'Superchief Gallery',
 ]
 
 export type Gathering = {
