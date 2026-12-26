@@ -3,7 +3,7 @@
 
 export const impactMetrics = [
   { value: '2x Weekly', label: 'Free Classes' },
-  { value: '7', label: 'Community Hosts' },
+  { value: '8', label: 'Community Hosts' },
 ]
 
 export const communityHosts = [
@@ -14,6 +14,7 @@ export const communityHosts = [
   'Mujeres de la Tierra',
   'City of Rosemead',
   'Dance Ojai',
+  'Healing in Spanglish',
 ]
 
 export type Gathering = {
@@ -31,6 +32,57 @@ export type Gathering = {
 }
 
 const allGatherings: Gathering[] = [
+  {
+    title: 'Healing in Spanglish Birthday Fundraiser',
+    location: 'Boyle Heights, CA',
+    date: '2026-07-25',
+    caption:
+      'Ritual Azteca Inc was honored to participate in the birthday fundraiser for Healing in Spanglish, a podcast local to Boyle Heights, joining local artists, small businesses, and neighbors in support of community-centered wellness and cultural storytelling. Through traditional Danza Azteca and live huehuetl drumming, our calpulli helped celebrate collective healing, ancestral connection, and grassroots Eastside community care.',
+    photos: [
+      {
+        file: 'spanglish-group-2026.webp',
+        alt: 'The dance group and guests posing on the wooden steps at night',
+        width: 1200,
+        height: 800,
+      },
+      {
+        file: 'spanglish-circle-2026.webp',
+        alt: 'Dancers in regalia dancing in a courtyard under string lights',
+        width: 1200,
+        height: 960,
+      },
+      {
+        file: 'spanglish-audience-2026.webp',
+        alt: 'Guests watching the dancers perform in the courtyard',
+        width: 1200,
+        height: 1500,
+      },
+      {
+        file: 'spanglish-drum-2026.webp',
+        alt: 'A dancer in an orange feathered headdress playing a hand drum',
+        width: 1200,
+        height: 1500,
+      },
+      {
+        file: 'spanglish-trio-2026.webp',
+        alt: 'Three dancers in feathered headdresses dancing side by side',
+        width: 1200,
+        height: 960,
+      },
+      {
+        file: 'spanglish-offering-2026.webp',
+        alt: 'Dancers raising incense smoke and sounding a conch shell',
+        width: 1200,
+        height: 1500,
+      },
+      {
+        file: 'spanglish-portrait-2026.webp',
+        alt: 'The group gathered for a photo after dancing',
+        width: 1200,
+        height: 900,
+      },
+    ],
+  },
   {
     title: 'Ojai World Dance Festival',
     location: 'Ojai, CA',

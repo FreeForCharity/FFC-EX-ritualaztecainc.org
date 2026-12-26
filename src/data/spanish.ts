@@ -61,6 +61,11 @@ export const metricText: Record<string, { value?: string; label: string }> = {
 
 // Keyed by the gathering's date.
 export const gatheringText: Record<string, { title: string; caption: string }> = {
+  '2026-07-25': {
+    title: 'Recaudación de fondos de cumpleaños de Healing in Spanglish',
+    caption:
+      'Ritual Azteca Inc tuvo el honor de participar en la recaudación de fondos de cumpleaños de Healing in Spanglish, un podcast local de Boyle Heights, uniéndose a artistas locales, pequeños negocios y vecinos en apoyo al bienestar comunitario y a la narración cultural. Por medio de la danza azteca tradicional y la música en vivo del huehuetl, nuestro calpulli ayudó a celebrar la sanación colectiva, la conexión ancestral y el cuidado comunitario del Este de Los Ángeles.',
+  },
   '2026-05-09': {
     title: 'Ojai World Dance Festival',
     caption:
@@ -105,6 +110,15 @@ export const gatheringText: Record<string, { title: string; caption: string }> =
 
 // Photo descriptions by file name, video labels by video name.
 export const mediaText: Record<string, string> = {
+  'spanglish-group-2026.webp':
+    'El grupo de danza y sus invitados posan de noche en los escalones de madera',
+  'spanglish-circle-2026.webp': 'Danzantes con sus trajes bailan en un patio bajo luces colgantes',
+  'spanglish-audience-2026.webp': 'Los invitados observan a los danzantes en el patio',
+  'spanglish-drum-2026.webp':
+    'Un danzante con penacho de plumas anaranjadas toca un tambor de mano',
+  'spanglish-trio-2026.webp': 'Tres danzantes con penachos de plumas bailan juntos',
+  'spanglish-offering-2026.webp': 'Danzantes elevan el humo del sahumerio y tocan una caracola',
+  'spanglish-portrait-2026.webp': 'El grupo reunido para una foto después de danzar',
   'ojai-stage-2026.webp':
     'Danzantes con penachos de plumas en un escenario iluminado junto a un tamborero de huehuetl',
   'ojai-group-2026.webp': 'Seis danzantes con sus trajes posan con un huehuetl bajo los encinos',
