@@ -94,7 +94,9 @@ const Index = () => {
                     : {})}
                   className="w-full max-w-[400px] rounded-full flex items-center justify-center text-center px-[32px] py-[20px] text-white bg-[#1D6358] text-[22px] font-[600] lato-font hover:opacity-90"
                 >
-                  Donate to {siteConfig.name}
+                  <span>
+                    Donate to <span className="whitespace-nowrap">{siteConfig.name}</span>
+                  </span>
                 </a>
               )
             )}
