@@ -14,7 +14,7 @@ export const communityHosts = [
   'Mujeres de la Tierra',
   'City of Rosemead',
   'Dance Ojai',
-  'Healing in Spanglish',
+  'Healing in Spanglish Podcast',
 ]
 
 export type Gathering = {
