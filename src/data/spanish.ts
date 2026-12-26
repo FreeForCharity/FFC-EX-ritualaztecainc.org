@@ -61,6 +61,11 @@ export const metricText: Record<string, { value?: string; label: string }> = {
 
 // Keyed by the gathering's date.
 export const gatheringText: Record<string, { title: string; caption: string }> = {
+  '2025-07-13': {
+    title: 'Sacred Not Illegal: una experiencia de moda de protesta',
+    caption:
+      'Ritual Azteca Inc tuvo el honor de dirigir la bendición de apertura y unirse a artistas, diseñadores y organizadores indígenas, latinos y afrodescendientes en Superchief Gallery de Los Ángeles para Sacred Not Illegal: A Protest Fashion Experience, presentado por Creator’s Favorite LLC junto con Vividus Runway. Abriendo el encuentro con una ceremonia y uniendo a nuestras comunidades en solidaridad, nuestro calpulli compartió la danza azteca tradicional y la música en vivo del huehuetl en apoyo a un evento cuyas ganancias beneficiaron a familias inmigrantes por medio de CIELO y CHIRLA.',
+  },
   '2026-07-25': {
     title: 'Recaudación de fondos de cumpleaños de Healing in Spanglish',
     caption:
@@ -119,6 +124,13 @@ export const mediaText: Record<string, string> = {
   'spanglish-trio-2026.webp': 'Tres danzantes con penachos de plumas bailan juntos',
   'spanglish-offering-2026.webp': 'Danzantes elevan el humo del sahumerio y tocan una caracola',
   'spanglish-portrait-2026.webp': 'El grupo reunido para una foto después de danzar',
+  'sacred-trio-2025.webp':
+    'Dos danzantes con trajes y escudos de plumas junto a una mujer en la galería',
+  'sacred-duo-2025.webp':
+    'Un danzante con penacho de plumas junto a una mujer con pañuelo amarillo y falda de flores',
+  'sacred-conch-2025.webp':
+    'Un danzante de rodillas toca una caracola mientras los invitados observan en la galería',
+  'sacred-outside-2025.webp': 'Amigos y un niño afuera junto a un mural al anochecer',
   'ojai-stage-2026.webp':
     'Danzantes con penachos de plumas en un escenario iluminado junto a un tamborero de huehuetl',
   'ojai-group-2026.webp': 'Seis danzantes con sus trajes posan con un huehuetl bajo los encinos',
