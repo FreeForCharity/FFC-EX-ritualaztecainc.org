@@ -1,3 +1,5 @@
+import type { Lang } from '@/lib/i18n'
+import { teamRoles } from '@/data/spanish'
 import React from 'react'
 import TeamMemberCard from '@/components/ui/TeamMemberCard'
 import PendingNote from '@/components/ui/PendingNote'
@@ -15,7 +17,8 @@ export function teamHeading(name: string): string {
   return `${name.trim()} Calpolli`
 }
 
-const index = () => {
+const index = ({ lang }: { lang?: Lang }) => {
+  const es = lang === 'es'
   // Self-hide when no member is configured. `team` is a fixed list of JSON
   // imports, so a fork that blanks those files (rather than removing entries)
   // leaves team.length non-zero; configuredTeam keeps only members with a
@@ -33,7 +36,7 @@ const index = () => {
         {teamHeading(siteConfig.name)}
       </h2>
       <p className="mb-[50px] text-center text-[18px] text-gray-600 lato-font">
-        The {siteConfig.name} Team
+        {es ? `El equipo de ${siteConfig.name}` : `The ${siteConfig.name} Team`}
       </p>
 
       {configuredTeam.length === 0 && (
@@ -45,7 +48,7 @@ const index = () => {
             <TeamMemberCard
               key={member.name}
               name={member.name}
-              role={member.role}
+              role={(es && teamRoles[member.role]) || member.role}
               nahuatlTitle={member.nahuatlTitle}
               linkedinUrl={member.linkedinUrl}
               photo={member.photo}
@@ -58,7 +61,7 @@ const index = () => {
               <TeamMemberCard
                 key={member.name}
                 name={member.name}
-                role={member.role}
+                role={(es && teamRoles[member.role]) || member.role}
                 nahuatlTitle={member.nahuatlTitle}
                 linkedinUrl={member.linkedinUrl}
                 photo={member.photo}

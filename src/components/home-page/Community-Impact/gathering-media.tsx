@@ -4,14 +4,16 @@ import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { assetPath } from '@/lib/assetPath'
 import type { Gathering } from '@/data/community-impact'
+import type { Lang } from '@/lib/i18n'
 import { useDialogLightDismiss } from '@/lib/useDialogLightDismiss'
 
-type Props = { gathering: Gathering; date?: string }
+type Props = { gathering: Gathering; date?: string; lang?: Lang }
 
 const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`
 
 /** One same-size cover per card; events with more media open a gallery. */
-const GatheringMedia = ({ gathering, date }: Props) => {
+const GatheringMedia = ({ gathering, date, lang }: Props) => {
+  const es = lang === 'es'
   const photos = gathering.photos ?? []
   const videos = gathering.videos ?? []
   const coverVideo = videos.find((video) => video.name === gathering.coverVideo)
@@ -50,7 +52,10 @@ const GatheringMedia = ({ gathering, date }: Props) => {
   if (!cover) return null
 
   const hasGallery = items.length > 1
-  const badge = [count(photos.length, 'photo'), videos.length ? count(videos.length, 'video') : '']
+  const badge = [
+    count(photos.length, es ? 'foto' : 'photo'),
+    videos.length ? count(videos.length, 'video') : '',
+  ]
     .filter(Boolean)
     .join(' · ')
   const src = assetPath(`/Images/gatherings/${cover.file}`)
@@ -88,7 +93,7 @@ const GatheringMedia = ({ gathering, date }: Props) => {
         <button
           type="button"
           onClick={() => setIndex(0)}
-          aria-label={`View gallery for ${gathering.title}, ${gathering.location}: ${badge}`}
+          aria-label={`${es ? 'Ver galería de' : 'View gallery for'} ${gathering.title}, ${gathering.location}: ${badge}`}
           className="relative block w-full cursor-pointer"
         >
           {frame}
@@ -117,14 +122,14 @@ const GatheringMedia = ({ gathering, date }: Props) => {
             if (event.key === 'ArrowRight') step(1)
             if (event.key === 'ArrowLeft') step(-1)
           }}
-          aria-label={`${gathering.title} gallery`}
+          aria-label={es ? `Galería de ${gathering.title}` : `${gathering.title} gallery`}
           className="m-auto max-h-[95vh] w-[calc(100%-2rem)] max-w-[900px] overflow-y-auto rounded-lg bg-black p-0 backdrop:bg-black/80"
         >
           <div className="flex flex-col gap-3 p-4 text-center text-white">
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              aria-label="Close gallery"
+              aria-label={es ? 'Cerrar galería' : 'Close gallery'}
               className={`${arrow} self-end`}
             >
               ×
@@ -169,13 +174,13 @@ const GatheringMedia = ({ gathering, date }: Props) => {
             )}
             <div className="flex items-center justify-center gap-6">
               <button type="button" onClick={() => step(-1)} className={arrow}>
-                Previous
+                {es ? 'Anterior' : 'Previous'}
               </button>
               <span aria-live="polite" className="lato-font">
                 {index + 1} / {items.length}
               </span>
               <button type="button" onClick={() => step(1)} className={arrow}>
-                Next
+                {es ? 'Siguiente' : 'Next'}
               </button>
             </div>
           </div>

@@ -1,10 +1,12 @@
+import type { Lang } from '@/lib/i18n'
 import React from 'react'
 import Image from 'next/image'
 import { assetPath } from '@/lib/assetPath'
 import PendingNote from '@/components/ui/PendingNote'
 import { isPending, siteConfig, volunteerHref } from '@/lib/site.config'
 
-const index = () => {
+const index = ({ lang }: { lang?: Lang }) => {
+  const es = lang === 'es'
   const href = volunteerHref()
   const hasLink = /^https:/i.test(href) || siteConfig.contactEmail.trim() !== ''
   return (
@@ -14,12 +16,12 @@ const index = () => {
           Totlan Xitequiti
         </h2>
         <p className="mb-[42px] text-center text-[18px] text-white/80 lato-font">
-          Volunteer with Us
+          {es ? 'Sea voluntario' : 'Volunteer with Us'}
         </p>
         <p className="mb-[13px] w-[85%] mx-auto font-[500] text-[20px] leading-[30px] text-center text-white lato-font">
-          Your time and skills can create a lasting impact. Whether you&apos;re assisting with
-          outreach, providing technical expertise, or supporting our programs, your contributions
-          are invaluable to our mission.
+          {es
+            ? 'Su tiempo y sus habilidades pueden dejar un impacto duradero. Ya sea ayudando con la difusión, ofreciendo conocimientos técnicos o apoyando nuestros programas, sus contribuciones son muy valiosas para nuestra misión.'
+            : "Your time and skills can create a lasting impact. Whether you're assisting with outreach, providing technical expertise, or supporting our programs, your contributions are invaluable to our mission."}
         </p>
         {/* The email fallback needs an address to write to: with no volunteer
             URL and no contact email (e.g. both pending) there is no link. */}
@@ -31,7 +33,7 @@ const index = () => {
              flex items-center justify-center px-[32px] py-[18px] gap-[10px] 
              text-[#113563] mx-auto mt-[30px] bg-white text-[20px] font-[400] font-sans text-center lato-font"
           >
-            Volunteer
+            {es ? 'Ser voluntario' : 'Volunteer'}
           </a>
         )}
         {/* The charity's volunteer page is still to come: say so, as plain
@@ -42,7 +44,11 @@ const index = () => {
 
         <Image
           src={assetPath('/Images/Volunteer-with-Us.webp')}
-          alt="Aztec dancers in feathered headdresses dancing on grass under papel picado banners"
+          alt={
+            es
+              ? 'Danzantes aztecas con penachos de plumas bailando en el césped bajo papel picado'
+              : 'Aztec dancers in feathered headdresses dancing on grass under papel picado banners'
+          }
           width={1083}
           height={762}
           className="mx-auto mt-[40px]"

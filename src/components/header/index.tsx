@@ -9,6 +9,7 @@ import { LiaSearchSolid } from 'react-icons/lia'
 import { RxCross2 } from 'react-icons/rx'
 import { assetPath } from '@/lib/assetPath'
 import { sectionHref } from '@/lib/section-links'
+import { localHref } from '@/lib/i18n'
 import { isSupportingOrgSite, siteConfig } from '@/lib/site.config'
 import { calendarEmbedUrl } from '@/data/calendar'
 import { faqSectionVisible, anyProgramsSectionVisible } from '@/lib/section-visibility'
@@ -35,18 +36,19 @@ const ALL_MENU_ITEMS: MenuItem[] = [
   { label: 'Community Impact', path: '/#impact' },
   { label: 'FAQ', path: '/#faq' },
 ]
-// The drop-down on the Spanish page (src/app/es), which has its own sections.
-const SPANISH_MENU_ITEMS: MenuItem[] = [
-  { label: 'Inicio', path: '/es#inicio' },
-  { label: 'Clases', path: '/es#clases' },
-  { label: 'Presentaciones', path: '/es#presentaciones' },
-  { label: 'Calendario', path: '/es#calendario' },
-  { label: 'Participe', path: '/es#participe' },
-  { label: 'Contacto', path: '/es#contacto' },
-]
-const SCROLL_SPY_SECTIONS = [...ALL_MENU_ITEMS, ...SPANISH_MENU_ITEMS]
-  .map((item) => item.path.split('#')[1])
-  .filter((section) => section !== 'hero' && section !== 'inicio')
+const SCROLL_SPY_SECTIONS = ALL_MENU_ITEMS.map((item) => item.path.split('#')[1]).filter(
+  (section) => section !== 'hero'
+)
+const SPANISH_LABELS: Record<string, string> = {
+  Home: 'Inicio',
+  'About Us': 'Sobre nosotros',
+  Programs: 'Programas',
+  Calendar: 'Calendario',
+  'Community Impact': 'Impacto comunitario',
+  FAQ: 'Preguntas',
+}
+// English pages that have a Spanish twin under /es.
+const TRANSLATED = ['/', '/about', '/programs', '/community-impact']
 // The header shrinks once the page has scrolled this far.
 const SHRINK_AFTER = 50
 
@@ -69,19 +71,19 @@ const Header: React.FC = () => {
   })
   // "/about/" and "/index.html" are the same pages as "/about" and "/".
   const route = (usePathname() ?? '/').replace(/index\.html$/, '').replace(/(.)\/$/, '$1')
-  const isSpanish = route === '/es'
-  const activeSection = useScrollSpy(
-    SCROLL_SPY_SECTIONS,
-    SCROLL_OFFSET,
-    isSpanish ? 'inicio' : 'hero'
-  )
+  const isSpanish = route === '/es' || route.startsWith('/es/')
+  const activeSection = useScrollSpy(SCROLL_SPY_SECTIONS, SCROLL_OFFSET, 'hero')
   // ALL_MENU_ITEMS names sections; section-links says which page each is on.
-  const menuItems: MenuItem[] = isSpanish
-    ? SPANISH_MENU_ITEMS.filter((item) => item.path !== '/es#calendario' || calendarEmbedUrl)
-    : visibleItems.map((item) => ({
-        label: item.label,
-        path: sectionHref(item.path.split('#')[1]),
-      }))
+  const menuItems: MenuItem[] = visibleItems.map((item) => ({
+    label: isSpanish ? SPANISH_LABELS[item.label] : item.label,
+    path: localHref(sectionHref(item.path.split('#')[1]), isSpanish ? 'es' : 'en'),
+  }))
+  // The switch leads to the same page in the other language.
+  const otherLanguageHref = isSpanish
+    ? route.slice(3) || '/'
+    : TRANSLATED.includes(route)
+      ? localHref(route, 'es')
+      : '/es'
 
   const handleSearchToggle = () => setIsSearchOpen(!isSearchOpen)
   const handleLinkClick = () => {
@@ -108,7 +110,7 @@ const Header: React.FC = () => {
     const [page, sectionId] = path.split('#')
     if (page !== route) return false
     // Home stays lit until a section with its own entry on this page is reached.
-    if (sectionId === 'hero' || sectionId === 'inicio') {
+    if (sectionId === 'hero') {
       return !menuItems.some((m) => m.path === `${page}#${activeSection}`)
     }
     return activeSection === sectionId
@@ -117,7 +119,7 @@ const Header: React.FC = () => {
   // Always in view, search open or not, and named in the language it leads to.
   const languageSwitch = (
     <Link
-      href={isSpanish ? '/' : '/es'}
+      href={otherLanguageHref}
       lang={isSpanish ? 'en' : 'es'}
       onClick={handleLinkClick}
       className="ml-auto lg:ml-2 mr-1 whitespace-nowrap rounded-full border-2 border-[#1D6358] px-3 py-1 text-[14px] font-[600] text-[#1D6358] hover:bg-[#1D6358] hover:text-white"
