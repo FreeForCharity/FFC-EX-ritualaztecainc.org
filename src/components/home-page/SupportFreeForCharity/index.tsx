@@ -50,11 +50,11 @@ const Index = () => {
   return (
     <div id="donate">
       <div className="w-[90%] mx-auto py-[27px] mb-[60px] px-[20px] max-w-[1280px]">
-        <h2 className="font-[400] text-[40px] lg:text-[48px] leading-[100%] tracking-[0] text-center mx-auto mb-[8px] faustina-font">
-          Xicpalehui {siteConfig.name}
+        <h2 className="font-[400] text-[min(40px,8vw)] lg:text-[48px] leading-[100%] tracking-[0] text-center mx-auto mb-[8px] faustina-font">
+          Xicpalehui <span className="whitespace-nowrap">{siteConfig.name}</span>
         </h2>
         <p className="mb-[60px] text-center text-[18px] text-gray-600 lato-font">
-          Support {siteConfig.name}
+          Support <span className="whitespace-nowrap">{siteConfig.name}</span>
         </p>
 
         {/* Phones show the appeal and button first; wide screens put the photo on the left */}
@@ -94,7 +94,9 @@ const Index = () => {
                     : {})}
                   className="w-full max-w-[400px] rounded-full flex items-center justify-center text-center px-[32px] py-[20px] text-white bg-[#1D6358] text-[22px] font-[600] lato-font hover:opacity-90"
                 >
-                  Donate to {siteConfig.name}
+                  <span>
+                    Donate to <span className="whitespace-nowrap">{siteConfig.name}</span>
+                  </span>
                 </a>
               )
             )}
