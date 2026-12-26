@@ -1,8 +1,11 @@
+import type { Lang } from '@/lib/i18n'
+import { description } from '@/data/spanish'
 import React from 'react'
 import MissionVideo from './MissionVideo'
 import { isSupportingOrgSite, siteConfig } from '@/lib/site.config'
 
-const index = () => {
+const index = ({ lang }: { lang?: Lang }) => {
+  const es = lang === 'es'
   // The statement, strapline and video below are the supporting organization's
   // own. Any other site states its own mission, from siteConfig.description.
   if (!isSupportingOrgSite()) {
@@ -12,9 +15,11 @@ const index = () => {
           <h2 className="font-[400] text-[40px] lg:text-[48px] leading-[100%] tracking-[0] text-center w-full lg:w-[906px] mx-auto mb-[8px] faustina-font">
             Totlanequiliz
           </h2>
-          <p className="mb-[50px] text-center text-[18px] text-gray-600 lato-font">Our Mission</p>
+          <p className="mb-[50px] text-center text-[18px] text-gray-600 lato-font">
+            {es ? 'Nuestra misión' : 'Our Mission'}
+          </p>
           <p className="font-[500] text-[25px] leading-[150%] tracking-[0] text-center cinzel-font">
-            {siteConfig.description}
+            {es ? description : siteConfig.description}
           </p>
         </div>
 

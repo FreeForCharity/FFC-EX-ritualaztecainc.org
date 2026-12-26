@@ -1,3 +1,4 @@
+import type { Lang } from '@/lib/i18n'
 import React, { CSSProperties, IframeHTMLAttributes } from 'react'
 import Image from 'next/image'
 import { assetPath } from '@/lib/assetPath'
@@ -15,7 +16,8 @@ interface ExtendedIframeProps extends IframeHTMLAttributes<HTMLIFrameElement> {
   allowtransparency?: string
 }
 
-const Index = () => {
+const Index = ({ lang }: { lang?: Lang }) => {
+  const es = lang === 'es'
   const donationFormStyle: CSSProperties = {
     position: 'absolute',
     border: '0',
@@ -54,21 +56,24 @@ const Index = () => {
           Xicpalehui {siteConfig.name}
         </h2>
         <p className="mb-[60px] text-center text-[18px] text-gray-600 lato-font">
-          Support {siteConfig.name}
+          {es ? 'Apoye a' : 'Support'} {siteConfig.name}
         </p>
 
         {/* Phones show the appeal and button first; wide screens put the photo on the left */}
         <div className="flex items-center flex-col lg:flex-row gap-[40px]">
           <div className="w-full lg:w-[50%] flex flex-col items-center gap-[20px]">
             <p className="font-[400] text-[25px] leading-[150%] tracking-[0] text-center lato-font">
-              {isSupportingOrgSite()
-                ? 'By donating you help drive our mission and allow us to support more charities with our Domain, Website, and other services.'
-                : `By donating you help drive ${siteConfig.name}'s mission.`}
+              {es
+                ? `Al donar, usted ayuda a impulsar la misión de ${siteConfig.name}.`
+                : isSupportingOrgSite()
+                  ? 'By donating you help drive our mission and allow us to support more charities with our Domain, Website, and other services.'
+                  : `By donating you help drive ${siteConfig.name}'s mission.`}
             </p>
             {!isSupportingOrgSite() && (
               <p className="text-[20px] leading-[150%] text-center lato-font">
-                Your support helps us keep our practices, public presentations and workshops open to
-                the community.
+                {es
+                  ? 'Su apoyo nos ayuda a mantener nuestras prácticas, presentaciones públicas y talleres abiertos a la comunidad.'
+                  : 'Your support helps us keep our practices, public presentations and workshops open to the community.'}
               </p>
             )}
             {embedUrl ? (
@@ -95,7 +100,8 @@ const Index = () => {
                   className="w-full max-w-[400px] rounded-full flex items-center justify-center text-center px-[32px] py-[20px] text-white bg-[#1D6358] text-[22px] font-[600] lato-font hover:opacity-90"
                 >
                   <span>
-                    Donate to <span className="whitespace-nowrap">{siteConfig.name}</span>
+                    {es ? 'Donar a' : 'Donate to'}{' '}
+                    <span className="whitespace-nowrap">{siteConfig.name}</span>
                   </span>
                 </a>
               )
@@ -107,7 +113,10 @@ const Index = () => {
             )}
             {!isSupportingOrgSite() && recognized501c3 && siteConfig.ein.trim() !== '' && (
               <p className="text-[16px] text-gray-700 text-center lato-font">
-                {siteConfig.name} is a 501(c)(3) nonprofit. Contributions may be tax-deductible.
+                {siteConfig.name}{' '}
+                {es
+                  ? 'es una organización sin fines de lucro 501(c)(3). Las contribuciones pueden ser deducibles de impuestos.'
+                  : 'is a 501(c)(3) nonprofit. Contributions may be tax-deductible.'}
               </p>
             )}
           </div>
@@ -117,7 +126,11 @@ const Index = () => {
             <div className="relative w-full max-w-[400px] aspect-[800/1209] shadow-lg">
               <Image
                 src={assetPath('/Images/support-free-for-charity.webp')}
-                alt="A dancer holding a sleeping baby in a wrap as dancers and a musician move behind her. Photo by Sasha Olivas"
+                alt={
+                  es
+                    ? 'Una danzante carga a un bebé dormido en un rebozo mientras otros danzantes y un músico se mueven detrás de ella. Foto de Sasha Olivas'
+                    : 'A dancer holding a sleeping baby in a wrap as dancers and a musician move behind her. Photo by Sasha Olivas'
+                }
                 fill
                 className="object-contain"
                 loading="lazy"

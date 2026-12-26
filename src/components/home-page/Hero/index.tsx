@@ -1,3 +1,5 @@
+import type { Lang } from '@/lib/i18n'
+import { localHref } from '@/lib/i18n'
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -9,12 +11,15 @@ import { anyProgramsSectionVisible } from '@/lib/section-visibility'
 const BUTTON =
   'flex h-[54px] items-center justify-center rounded-[27px] bg-[#FFFFFF] px-[8px] text-[#113563] text-[20px] font-[400] leading-[100%] whitespace-nowrap lato-font'
 
-const CharityHeroBackground = () => {
+const CharityHeroBackground = ({ lang }: { lang?: Lang }) => {
+  const es = lang === 'es'
   // The strapline is the supporting organization's own positioning; any other
   // site leads with its own description instead.
   const strapline = isSupportingOrgSite()
     ? 'Connecting Students, Professionals, & Businesses with Charities in Need'
-    : cardDescription()
+    : es
+      ? `El propósito de ${siteConfig.name} es preservar, enseñar y practicar la cultura indígena mesoamericana a través de la tradición azteca incluyendo la danza, la música y el arte.`
+      : cardDescription()
   return (
     <div id="hero" className="relative w-full pb-[100px] overflow-hidden">
       {/* 1. Base Blue Layer */}
@@ -38,7 +43,8 @@ const CharityHeroBackground = () => {
       <div className="hero-container flex flex-col lg:flex-row gap-[40px] lg:gap-[0px] items-center justify-between relative z-10 text-white pt-[130px] w-[90%] mx-auto max-w-[1280px] lg:px-[20px]">
         <div className="w-full lg:w-[565px]">
           <h1 className="text-[length:min(8.5vw,50px)] lg:text-[54px] font-[500] text-[#FFFFFF] leading-[120%] mb-[20px] faustina-font">
-            Welcome to <br /> <span className="whitespace-nowrap">{siteConfig.name}</span>
+            {es ? 'Bienvenidos a' : 'Welcome to'} <br />{' '}
+            <span className="whitespace-nowrap">{siteConfig.name}</span>
           </h1>
           <p className="text-[24px] font-[400] leading-[120%] text-[#FFFFFF] mb-[20px] lato-font">
             {strapline}
@@ -46,17 +52,17 @@ const CharityHeroBackground = () => {
           {/* Four equal buttons, two to a row. */}
           <div className="grid w-full max-w-[351px] grid-cols-2 gap-[9px]">
             <a href="#volunteer" className={BUTTON}>
-              Volunteer
+              {es ? 'Voluntariado' : 'Volunteer'}
             </a>
-            <Link href={sectionHref('mission')} className={BUTTON}>
-              Mission
+            <Link href={localHref(sectionHref('mission'), lang)} className={BUTTON}>
+              {es ? 'Misión' : 'Mission'}
             </Link>
             <a href="#donate" className={BUTTON}>
-              Donate
+              {es ? 'Donar' : 'Donate'}
             </a>
             {anyProgramsSectionVisible() && (
-              <Link href={sectionHref('programs')} className={BUTTON}>
-                Our Programs
+              <Link href={localHref(sectionHref('programs'), lang)} className={BUTTON}>
+                {es ? 'Programas' : 'Our Programs'}
               </Link>
             )}
           </div>
@@ -68,7 +74,7 @@ const CharityHeroBackground = () => {
           <div className="absolute inset-12">
             <Image
               src={assetPath('/Images/figma-hero-img.webp')}
-              alt="Hero image"
+              alt={es ? 'Imagen principal' : 'Hero image'}
               fill
               className="object-contain"
               priority

@@ -1,18 +1,21 @@
 import React from 'react'
 import { isSupportingOrgSite } from '@/lib/site.config'
 import { communityHosts, gatherings, impactMetrics } from '@/data/community-impact'
+import { metricText, spanishGatherings } from '@/data/spanish'
+import type { Lang } from '@/lib/i18n'
 import GatheringMedia from './gathering-media'
 
 // UTC on both sides, so the day never shifts with the builder's time zone.
-const formatDate = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+const formatDate = (iso: string, lang?: Lang) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', {
     month: 'long',
     day: 'numeric',
     year: 'numeric',
     timeZone: 'UTC',
   })
 
-const CommunityImpact = () => {
+const CommunityImpact = ({ lang }: { lang?: Lang }) => {
+  const es = lang === 'es'
   if (isSupportingOrgSite()) return null
 
   return (
@@ -25,20 +28,22 @@ const CommunityImpact = () => {
           Altepetl &amp; Centlaliliztli
         </h2>
         <p className="mb-[40px] text-center text-[18px] text-gray-600 lato-font">
-          Community Impact &amp; Past Gatherings
+          {es ? 'Impacto comunitario y encuentros pasados' : 'Community Impact & Past Gatherings'}
         </p>
 
         <ul className="grid grid-cols-2 gap-4 text-center">
-          {impactMetrics.map((metric) => (
-            <li key={metric.label}>
-              <p className="text-[1.5rem] md:text-[2.5rem] font-[700] text-primary cinzel-font">
-                {metric.value}
-              </p>
-              <p className="text-[0.875rem] md:text-[1.125rem] leading-[140%] lato-font">
-                {metric.label}
-              </p>
-            </li>
-          ))}
+          {impactMetrics
+            .map((metric) => (es ? { ...metric, ...metricText[metric.label] } : metric))
+            .map((metric) => (
+              <li key={metric.label}>
+                <p className="text-[1.5rem] md:text-[2.5rem] font-[700] text-primary cinzel-font">
+                  {metric.value}
+                </p>
+                <p className="text-[0.875rem] md:text-[1.125rem] leading-[140%] lato-font">
+                  {metric.label}
+                </p>
+              </li>
+            ))}
         </ul>
 
         <p className="mt-[40px] border-y border-[#1D6358]/30 py-4 text-center text-[1.125rem] leading-[150%] lato-font">
@@ -46,14 +51,15 @@ const CommunityImpact = () => {
         </p>
 
         <ul className="mt-[40px] grid gap-8 md:grid-cols-3">
-          {gatherings.map((gathering) => (
+          {(es ? spanishGatherings : gatherings).map((gathering) => (
             <li
               key={gathering.title}
               className="overflow-hidden rounded-lg border border-[#1D6358]/30 bg-white shadow-sm"
             >
               <GatheringMedia
+                lang={lang}
                 gathering={gathering}
-                date={gathering.date && formatDate(gathering.date)}
+                date={gathering.date && formatDate(gathering.date, lang)}
               />
               <div className="p-8">
                 <h3 className="mb-2 text-[1.5rem] leading-[120%] cinzel-font">{gathering.title}</h3>
@@ -62,7 +68,7 @@ const CommunityImpact = () => {
                   {gathering.date && (
                     <>
                       {' · '}
-                      <time dateTime={gathering.date}>{formatDate(gathering.date)}</time>
+                      <time dateTime={gathering.date}>{formatDate(gathering.date, lang)}</time>
                     </>
                   )}
                 </p>
