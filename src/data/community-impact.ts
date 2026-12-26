@@ -3,7 +3,7 @@
 
 export const impactMetrics = [
   { value: '2x Weekly', label: 'Free Classes' },
-  { value: '6', label: 'Community Hosts' },
+  { value: '7', label: 'Community Hosts' },
 ]
 
 export const communityHosts = [
@@ -13,6 +13,7 @@ export const communityHosts = [
   'Boyle Heights Youth Fest',
   'Mujeres de la Tierra',
   'City of Rosemead',
+  'Dance Ojai',
 ]
 
 export type Gathering = {
@@ -30,6 +31,33 @@ export type Gathering = {
 }
 
 const allGatherings: Gathering[] = [
+  {
+    title: 'Ojai World Dance Festival',
+    location: 'Ojai, CA',
+    date: '2026-05-09',
+    caption:
+      'Ritual Azteca Inc was honored to lead the opening blessing and represent traditional Danza Azteca at the Ojai World Dance Festival, hosted by Dance Ojai at Libbey Park and Libbey Bowl. Joining cultural artists and dance troupes from across Southern California, our calpulli opened the gathering in ceremony and shared living Indigenous traditions, regalia, and live huehuetl drumming with families and festivalgoers of all ages.',
+    photos: [
+      {
+        file: 'ojai-stage-2026.webp',
+        alt: 'Dancers in feathered headdresses performing on a lit stage beside a huehuetl drummer',
+        width: 1200,
+        height: 774,
+      },
+      {
+        file: 'ojai-group-2026.webp',
+        alt: 'Six dancers in regalia posing with a huehuetl drum under oak trees',
+        width: 917,
+        height: 1158,
+      },
+      {
+        file: 'ojai-dancer-2026.webp',
+        alt: 'A dancer kneeling on a tree stump, raising a feathered rattle',
+        width: 1200,
+        height: 1600,
+      },
+    ],
+  },
   {
     title: 'Día de los Muertos community festival',
     location: 'Cypress Park, CA',

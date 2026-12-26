@@ -61,6 +61,11 @@ export const metricText: Record<string, { value?: string; label: string }> = {
 
 // Keyed by the gathering's date.
 export const gatheringText: Record<string, { title: string; caption: string }> = {
+  '2026-05-09': {
+    title: 'Ojai World Dance Festival',
+    caption:
+      'Ritual Azteca Inc tuvo el honor de dirigir la bendición de apertura y representar la danza azteca tradicional en el Ojai World Dance Festival, organizado por Dance Ojai en Libbey Park y Libbey Bowl. Junto a artistas culturales y grupos de danza de todo el sur de California, nuestro calpulli abrió el encuentro con una ceremonia y compartió tradiciones indígenas vivas, trajes y la música en vivo del huehuetl con familias y asistentes de todas las edades.',
+  },
   '2026-10-20': {
     title: 'Festival comunitario de Día de los Muertos',
     caption:
@@ -100,6 +105,10 @@ export const gatheringText: Record<string, { title: string; caption: string }> =
 
 // Photo descriptions by file name, video labels by video name.
 export const mediaText: Record<string, string> = {
+  'ojai-stage-2026.webp':
+    'Danzantes con penachos de plumas en un escenario iluminado junto a un tamborero de huehuetl',
+  'ojai-group-2026.webp': 'Seis danzantes con sus trajes posan con un huehuetl bajo los encinos',
+  'ojai-dancer-2026.webp': 'Una danzante arrodillada sobre un tronco levanta una sonaja con plumas',
   'river-center-arch-2026.webp':
     'El grupo de danza frente al arco iluminado del Los Angeles River Center and Gardens',
   'river-center-courtyard-2026.webp': 'Danzantes con sus trajes posando en el patio de noche',
