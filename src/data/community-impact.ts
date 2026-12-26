@@ -3,7 +3,7 @@
 
 export const impactMetrics = [
   { value: '2x Weekly', label: 'Free Classes' },
-  { value: '8', label: 'Community Hosts' },
+  { value: '9', label: 'Community Hosts' },
 ]
 
 export const communityHosts = [
@@ -15,6 +15,7 @@ export const communityHosts = [
   'City of Rosemead',
   'Dance Ojai',
   'Healing in Spanglish Podcast',
+  'Superchief Gallery',
 ]
 
 export type Gathering = {
@@ -32,6 +33,39 @@ export type Gathering = {
 }
 
 const allGatherings: Gathering[] = [
+  {
+    title: 'Sacred Not Illegal: A Protest Fashion Experience',
+    location: 'Los Angeles, CA',
+    date: '2025-07-13',
+    caption:
+      'Ritual Azteca Inc was honored to lead the opening blessing and join Indigenous, Latino, and Black artists, designers, and organizers at Superchief Gallery in Los Angeles for Sacred Not Illegal: A Protest Fashion Experience, presented by Creator’s Favorite LLC alongside Vividus Runway. Opening the gathering in ceremony and bringing our communities together in solidarity, our calpulli shared traditional Danza Azteca and live huehuetl drumming in support of an event whose proceeds benefited immigrant families through CIELO and CHIRLA.',
+    photos: [
+      {
+        file: 'sacred-trio-2025.webp',
+        alt: 'Two dancers in regalia with feathered shields standing beside a woman at the gallery',
+        width: 1200,
+        height: 1600,
+      },
+      {
+        file: 'sacred-duo-2025.webp',
+        alt: 'A dancer in a feathered headdress with a woman in a yellow headscarf and floral skirt',
+        width: 1200,
+        height: 1600,
+      },
+      {
+        file: 'sacred-conch-2025.webp',
+        alt: 'A kneeling dancer sounding a conch shell as guests watch in the gallery',
+        width: 1200,
+        height: 1595,
+      },
+      {
+        file: 'sacred-outside-2025.webp',
+        alt: 'Friends and a child outside beside a mural in the evening',
+        width: 646,
+        height: 860,
+      },
+    ],
+  },
   {
     title: 'Healing in Spanglish Birthday Fundraiser',
     location: 'Boyle Heights, CA',
