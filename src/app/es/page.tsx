@@ -39,7 +39,7 @@ export default function Spanish() {
         </h1>
         <p className={TEXT}>
           El propósito de {siteConfig.name} es preservar, enseñar y practicar la cultura indígena
-          mesoamericana por medio de la danza, la música y el arte aztecas tradicionales.
+          mesoamericana a través de la tradición Azteca incluyendo la danza, la música y el arte.
         </p>
       </section>
 
