@@ -47,11 +47,11 @@ export default function Spanish() {
         <h2 className={H2}>Macehualiztli Nemachtilli</h2>
         <p className={SUBTITLE}>Clases de danza azteca</p>
         <p className={TEXT}>
-          Son clases semanales gratuitas donde los miembros de la comunidad se reúnen para practicar
-          música, cantos y danzas. Están abiertas a personas de todas las edades y de cualquier
-          origen. El espacio es seguro, está bajo techo y cuenta con amplio estacionamiento y baños
-          cercanos. Enseñamos las formas en que nuestros ancestros rezaban, para que estas
-          costumbres y tradiciones no se pierdan.
+          Organizamos clases semanales gratuitas donde los miembros de la comunidad se reúnen para
+          practicar música, cantos, y danzas. Las clases están abiertas a todas las edades y desde
+          cualquier origen. El espacio es seguro, tiene un amplio estacionamiento, baños
+          convenientes y está dentro de un hermoso edificio. Enseñamos las formas en que nuestros
+          ancestros rezaban para que estas costumbres y tradiciones no se pierdan.
         </p>
         {location && (
           <p className={`${TEXT} text-center`}>
