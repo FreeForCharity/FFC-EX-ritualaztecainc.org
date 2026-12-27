@@ -162,6 +162,9 @@ const GatheringMedia = ({ gathering, date, lang }: Props) => {
                   height={960}
                   poster={assetPath(`/Images/gatherings/${current.video.name}.webp`)}
                   aria-label={current.video.label}
+                  aria-describedby={
+                    current.video.description ? `${current.video.name}-description` : undefined
+                  }
                   className="mx-auto h-auto max-h-[60vh] w-auto max-w-full bg-black"
                 >
                   <source
@@ -170,6 +173,11 @@ const GatheringMedia = ({ gathering, date, lang }: Props) => {
                   />
                 </video>
                 <p className="text-[0.875rem] lato-font">{current.video.label}</p>
+                {current.video.description && (
+                  <p id={`${current.video.name}-description`} className="text-[0.875rem] lato-font">
+                    {current.video.description}
+                  </p>
+                )}
               </>
             )}
             <div className="flex items-center justify-center gap-6">

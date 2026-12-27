@@ -9,20 +9,7 @@ import AxeBuilder from '@axe-core/playwright'
  * If a future change introduces (for example) a missing form label, a
  * keyboard trap, or contrast below WCAG AA on a NEW element, this spec
  * will surface it before the deploy.
- *
- * Known pre-existing violations on main are listed in BASELINE_ALLOWLIST
- * below. They should be addressed in a dedicated accessibility-push PR;
- * once a baseline entry is fixed, remove its rule id from the allowlist.
  */
-
-// Rule ids that are currently failing on main and are intentionally NOT
-// gated by this guardrail. Track each in a follow-up issue when adding.
-const BASELINE_ALLOWLIST = new Set<string>([
-  // 5 nodes on the homepage as of 2026-05-24. To be addressed in a
-  // dedicated color-contrast remediation PR; that work is out of scope for
-  // the guardrail itself.
-  'color-contrast',
-])
 
 test.describe('axe-core homepage guardrail', () => {
   test('homepage has no new serious or critical violations', async ({ page }) => {
@@ -48,7 +35,7 @@ test.describe('axe-core homepage guardrail', () => {
       .analyze()
 
     const blocking = results.violations.filter(
-      (v) => (v.impact === 'serious' || v.impact === 'critical') && !BASELINE_ALLOWLIST.has(v.id)
+      (v) => v.impact === 'serious' || v.impact === 'critical'
     )
 
     if (blocking.length > 0) {
@@ -106,6 +93,47 @@ test.describe('heading order on static pages', () => {
         .analyze()
 
       expect(results.violations).toEqual([])
+    })
+  }
+})
+
+/**
+ * Every page, English and Spanish.
+ */
+const ALL_PAGES = [
+  '/',
+  '/about',
+  '/programs',
+  '/community-impact',
+  '/es',
+  '/es/about',
+  '/es/programs',
+  '/es/community-impact',
+  '/cookie-policy',
+  '/privacy-policy',
+  '/terms-of-service',
+]
+
+test.describe('axe-core on every page', () => {
+  for (const path of ALL_PAGES) {
+    test(`no serious or critical violations on ${path}`, async ({ page }) => {
+      const response = await page.goto(path)
+      expect(response?.status()).toBe(200)
+      await page.waitForLoadState('domcontentloaded')
+      await page.locator('footer').waitFor({ state: 'visible' })
+
+      const results = await new AxeBuilder({ page })
+        .include('body')
+        .exclude('iframe')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze()
+
+      // Name each failing element so a failure says what to fix.
+      const blocking = results.violations
+        .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+        .flatMap((v) => v.nodes.map((node) => `${v.id}: ${node.target.join(' ')}`))
+
+      expect(blocking).toEqual([])
     })
   }
 })
