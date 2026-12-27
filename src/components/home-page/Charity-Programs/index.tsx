@@ -22,12 +22,12 @@ const CharityPrograms = ({ lang }: { lang?: Lang }) => {
         <p className="mb-[50px] text-center text-[18px] text-gray-600 lato-font">
           {es ? 'Nuestros programas' : 'Our Programs'}
         </p>
-        <ul className="grid gap-8 md:grid-cols-3">
+        <ul className="grid gap-8 md:grid-cols-2">
           {(es ? spanishPrograms : configuredPrograms).map((program) => (
             <li
               key={program.title}
               className={`rounded-lg border border-[#1D6358]/30 bg-white p-8 shadow-sm ${
-                program.schedule ? 'md:col-span-3' : ''
+                program.schedule ? 'md:col-span-2' : ''
               }`}
             >
               <h3 className="mb-1 text-[1.625rem] font-[600] leading-[120%] cinzel-font">
