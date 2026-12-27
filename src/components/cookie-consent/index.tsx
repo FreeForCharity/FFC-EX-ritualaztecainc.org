@@ -670,12 +670,13 @@ export default function CookieConsent() {
                 </div>
               </div>
               <p className="text-sm text-gray-600 mb-2">
-                These services make parts of our website work. Any cookies they set belong to the
-                company that runs the service.
+                These cookies enable enhanced functionality and features that are essential for our
+                core services. This includes our donation processing and application form systems
+                which require cookies to function properly.
               </p>
               <p className="text-xs text-gray-500">
-                Services: Google Calendar (public calendar), Candid (transparency seal), Zeffy
-                (donations, on its own site)
+                Services: Zeffy (Donation Processing), Microsoft Forms (Application Forms - may
+                include HubSpot analytics)
               </p>
             </div>
 
@@ -698,9 +699,10 @@ export default function CookieConsent() {
               </div>
               <p className="text-sm text-gray-600 mb-2">
                 These cookies help us understand how visitors interact with our website by
-                collecting and reporting information anonymously. We use Google Analytics.
+                collecting and reporting information anonymously. We use Google Analytics and
+                Microsoft Clarity.
               </p>
-              <p className="text-xs text-gray-500">Services: Google Analytics</p>
+              <p className="text-xs text-gray-500">Services: Google Analytics, Microsoft Clarity</p>
             </div>
 
             {/* Marketing Cookies */}
@@ -721,10 +723,10 @@ export default function CookieConsent() {
                 </label>
               </div>
               <p className="text-sm text-gray-600 mb-2">
-                These cookies are used to track visitors across websites. We run no ads and use no
-                marketing services right now.
+                These cookies are used to track visitors across websites. The intention is to
+                display ads that are relevant and engaging for the individual user.
               </p>
-              <p className="text-xs text-gray-500">Services: none</p>
+              <p className="text-xs text-gray-500">Services: Meta Pixel (Facebook)</p>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 mt-6">
