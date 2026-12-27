@@ -36,7 +36,7 @@ const CommunityImpact = ({ lang }: { lang?: Lang }) => {
           {impactMetrics.map((metric) => {
             const { value, label } = es ? { ...metric, ...metricText[metric.label] } : metric
             return (
-              <li key={metric.label}>
+              <li key={metric.label} className="border-b border-[#1D6358]/30 pb-8">
                 <p className="text-[1.5rem] md:text-[2.5rem] font-[700] text-primary cinzel-font">
                   {value}
                 </p>
@@ -44,7 +44,7 @@ const CommunityImpact = ({ lang }: { lang?: Lang }) => {
                   {label}
                 </p>
                 {metric.label === 'Past Community Hosts' && (
-                  <p className="mt-4 border-y border-[#1D6358]/30 py-4 text-[1.125rem] leading-[150%] lato-font">
+                  <p className="mt-4 text-[1.125rem] leading-[150%] lato-font">
                     {communityHosts.join(' · ')}
                   </p>
                 )}
