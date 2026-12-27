@@ -31,24 +31,27 @@ const CommunityImpact = ({ lang }: { lang?: Lang }) => {
           {es ? 'Impacto comunitario y encuentros pasados' : 'Community Impact & Past Gatherings'}
         </p>
 
-        <ul className="grid grid-cols-2 gap-4 text-center">
-          {impactMetrics
-            .map((metric) => (es ? { ...metric, ...metricText[metric.label] } : metric))
-            .map((metric) => (
+        {/* One block per number; the host names sit under their own count. */}
+        <ul className="grid gap-8 text-center">
+          {impactMetrics.map((metric) => {
+            const { value, label } = es ? { ...metric, ...metricText[metric.label] } : metric
+            return (
               <li key={metric.label}>
                 <p className="text-[1.5rem] md:text-[2.5rem] font-[700] text-primary cinzel-font">
-                  {metric.value}
+                  {value}
                 </p>
                 <p className="text-[0.875rem] md:text-[1.125rem] leading-[140%] lato-font">
-                  {metric.label}
+                  {label}
                 </p>
+                {metric.label === 'Community Hosts' && (
+                  <p className="mt-4 border-y border-[#1D6358]/30 py-4 text-[1.125rem] leading-[150%] lato-font">
+                    {communityHosts.join(' · ')}
+                  </p>
+                )}
               </li>
-            ))}
+            )
+          })}
         </ul>
-
-        <p className="mt-[40px] border-y border-[#1D6358]/30 py-4 text-center text-[1.125rem] leading-[150%] lato-font">
-          {communityHosts.join(' · ')}
-        </p>
 
         <ul className="mt-[40px] grid gap-8 md:grid-cols-3">
           {(es ? spanishGatherings : gatherings).map((gathering) => (
