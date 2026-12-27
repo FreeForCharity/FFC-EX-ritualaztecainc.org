@@ -109,3 +109,44 @@ test.describe('heading order on static pages', () => {
     })
   }
 })
+
+/**
+ * Every page, English and Spanish, with no allowlist: color contrast included.
+ */
+const ALL_PAGES = [
+  '/',
+  '/about',
+  '/programs',
+  '/community-impact',
+  '/es',
+  '/es/about',
+  '/es/programs',
+  '/es/community-impact',
+  '/cookie-policy',
+  '/privacy-policy',
+  '/terms-of-service',
+]
+
+test.describe('axe-core on every page', () => {
+  for (const path of ALL_PAGES) {
+    test(`no serious or critical violations on ${path}`, async ({ page }) => {
+      const response = await page.goto(path)
+      expect(response?.status()).toBe(200)
+      await page.waitForLoadState('domcontentloaded')
+      await page.locator('footer').waitFor({ state: 'visible' })
+
+      const results = await new AxeBuilder({ page })
+        .include('body')
+        .exclude('iframe')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze()
+
+      // Name each failing element so a failure says what to fix.
+      const blocking = results.violations
+        .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+        .flatMap((v) => v.nodes.map((node) => `${v.id}: ${node.target.join(' ')}`))
+
+      expect(blocking).toEqual([])
+    })
+  }
+})
