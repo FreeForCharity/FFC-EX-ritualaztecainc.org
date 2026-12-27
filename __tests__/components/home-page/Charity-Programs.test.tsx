@@ -54,7 +54,7 @@ describe('Charity-Programs', () => {
   it('gives only the card with a schedule the full row', () => {
     render(<CharityPrograms />)
     const [practice, workshops] = screen.getAllByRole('listitem')
-    expect(practice).toHaveClass('md:col-span-3')
-    expect(workshops).not.toHaveClass('md:col-span-3')
+    expect(practice).toHaveClass('md:col-span-2')
+    expect(workshops).not.toHaveClass('md:col-span-2')
   })
 })
