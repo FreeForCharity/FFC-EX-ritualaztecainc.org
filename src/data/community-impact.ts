@@ -3,6 +3,7 @@
 
 export const impactMetrics = [
   { value: '2x Weekly', label: 'Free Classes' },
+  { value: '104', label: 'Community Members Who Have Attended' },
   { value: '9', label: 'Past Community Hosts' },
 ]
 

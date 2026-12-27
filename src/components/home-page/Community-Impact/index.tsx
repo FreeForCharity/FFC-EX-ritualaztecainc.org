@@ -32,11 +32,16 @@ const CommunityImpact = ({ lang }: { lang?: Lang }) => {
         </p>
 
         {/* One block per number; the host names sit under their own count. */}
-        <ul className="grid gap-8 text-center">
+        <ul className="grid grid-cols-2 gap-y-8 text-center">
           {impactMetrics.map((metric) => {
             const { value, label } = es ? { ...metric, ...metricText[metric.label] } : metric
             return (
-              <li key={metric.label} className="border-b border-[#1D6358]/30 pb-8">
+              <li
+                key={metric.label}
+                className={`border-b border-[#1D6358]/30 px-2 pb-8 ${
+                  metric.label === 'Past Community Hosts' ? 'col-span-2' : ''
+                }`}
+              >
                 <p className="text-[1.5rem] md:text-[2.5rem] font-[700] text-primary cinzel-font">
                   {value}
                 </p>

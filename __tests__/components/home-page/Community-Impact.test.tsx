@@ -94,6 +94,14 @@ describe('Community-Impact', () => {
     expect(block).toHaveTextContent(communityHosts.join(' · '))
   })
 
+  it.each([
+    [undefined, 'Community Members Who Have Attended'],
+    ['es' as const, 'Miembros de la comunidad que han asistido'],
+  ])('shows how many people have attended practice (%s)', (lang, label) => {
+    render(<CommunityImpact lang={lang} />)
+    expect(screen.getByText(label).closest('li')).toHaveTextContent('104')
+  })
+
   it("renders nothing on the supporting organization's own site", () => {
     asSupporterSite()
     const { container } = render(<CommunityImpact />)
