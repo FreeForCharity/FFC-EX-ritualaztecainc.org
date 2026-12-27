@@ -74,7 +74,7 @@ const CharityHeroBackground = ({ lang }: { lang?: Lang }) => {
           <div className="absolute inset-12">
             <Image
               src={assetPath('/Images/figma-hero-img.webp')}
-              alt={es ? 'Imagen principal' : 'Hero image'}
+              alt={es ? `Logotipo de ${siteConfig.name}` : `${siteConfig.name} logo`}
               fill
               className="object-contain"
               priority

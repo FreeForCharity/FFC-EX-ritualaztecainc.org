@@ -167,6 +167,13 @@ export const mediaText: Record<string, string> = {
     'Danzantes preparándose fuera de su carpa, vistos desde un ángulo bajo',
 }
 
+export const videoDescriptions: Record<string, string> = {
+  'smc-community-dance-2026':
+    'Bajo tiras de papel picado de colores, en el césped soleado del campus, estudiantes y danzantes con penachos de plumas forman un gran círculo y bailan mientras otras personas observan y toman fotos.',
+  'smc-kickoff-remarks-2026':
+    'Danzantes con sus trajes, de pie en fila frente a un telón azul, mientras los oradores hablan en un podio de madera bajo altas palmeras.',
+}
+
 export const spanishGatherings: Gathering[] = gatherings.map((gathering) => ({
   ...gathering,
   ...gatheringText[gathering.date ?? ''],
@@ -178,5 +185,6 @@ export const spanishGatherings: Gathering[] = gatherings.map((gathering) => ({
   videos: gathering.videos?.map((video) => ({
     ...video,
     label: mediaText[video.name] ?? video.label,
+    description: videoDescriptions[video.name] ?? video.description,
   })),
 }))

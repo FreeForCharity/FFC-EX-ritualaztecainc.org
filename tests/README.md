@@ -289,7 +289,7 @@ export const testConfig = {
 
   logo: {
     headerAlt: 'Acme Charity',
-    heroAlt: 'Hero image',
+    heroAlt: 'Ritual Azteca Inc logo',
     navBarAriaLabel: 'Acme Charity home',
   },
 

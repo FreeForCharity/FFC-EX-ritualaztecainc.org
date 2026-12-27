@@ -157,7 +157,7 @@ export const testConfig = {
   logo: {
     // The header logo's alt is siteConfig.name (src/components/header/index.tsx).
     headerAlt: siteConfig.name,
-    heroAlt: 'Hero image',
+    heroAlt: 'Ritual Azteca Inc logo',
     navBarAriaLabel: `${siteConfig.name} home`,
   },
 

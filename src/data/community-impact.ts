@@ -25,7 +25,7 @@ export type Gathering = {
   /** ISO date (YYYY-MM-DD). Cards are listed newest first; undated ones go last. */
   date?: string
   /** Optional videos in public/Images/gatherings/; `name` covers the .mp4 and its .webp poster. */
-  videos?: { name: string; label: string }[]
+  videos?: { name: string; label: string; description?: string }[]
   /** Name of a video whose poster is the card's cover; it also opens the gallery. */
   coverVideo?: string
   /** Optional photos in public/Images/gatherings/, the first is the card's cover unless `coverVideo` is set. */
@@ -239,10 +239,14 @@ const allGatherings: Gathering[] = [
       {
         name: 'smc-community-dance-2026',
         label: 'Video: students and dancers in the community dance',
+        description:
+          'Under strings of colorful papel picado on a sunny campus lawn, students and dancers in feathered headdresses form a large circle and dance while others watch and take photos.',
       },
       {
         name: 'smc-kickoff-remarks-2026',
         label: 'Video: the group standing with guest speakers at the podium',
+        description:
+          'Dancers in regalia stand in a row in front of a blue backdrop while speakers talk at a wooden podium, with tall palm trees overhead.',
       },
     ],
   },
