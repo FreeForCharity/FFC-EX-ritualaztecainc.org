@@ -3,13 +3,16 @@
 import { scriptString } from '@/lib/script-string'
 
 import Script from 'next/script'
-import { analyticsConfig } from '@/lib/analytics.config'
+import { analyticsConfig, isConfigured } from '@/lib/analytics.config'
 
 // Google Tag Manager container ID. Edit it in src/lib/analytics.config.ts —
 // the single, easy-to-find place for all analytics IDs.
 const GTM_ID = analyticsConfig.gtmId
 
 export default function GoogleTagManager() {
+  // No container of the charity's own yet: load nothing.
+  if (!isConfigured(GTM_ID)) return null
+
   return (
     <>
       {/* Google Tag Manager Script - loaded with lazyOnload for better performance */}

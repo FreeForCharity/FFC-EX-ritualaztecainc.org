@@ -12,7 +12,10 @@
 export const analyticsConfig = {
   // Google Tag Manager container ID, e.g. 'GTM-ABC1234'. GTM is the umbrella
   // that can load the others, so this is the main one most sites set.
-  gtmId: 'GTM-TQ5H8HPR',
+  // This is the site's own container. It loads the site's own Google Analytics,
+  // so gaMeasurementId stays a placeholder: filling it in too would count every
+  // visit twice.
+  gtmId: 'GTM-535MT8TR' as string,
 
   // Google Analytics 4 measurement ID, e.g. 'G-ABC1234567'.
   gaMeasurementId: 'G-XXXXXXXXXX',
