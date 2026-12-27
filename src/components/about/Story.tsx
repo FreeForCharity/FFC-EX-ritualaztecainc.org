@@ -16,7 +16,7 @@ const STORY: Record<Lang, string[]> = {
 
 const Story = ({ lang = 'en' }: { lang?: Lang }) => (
   <section id="story" aria-labelledby="story-heading" className="py-[52px]">
-    <div className="w-[90%] mx-auto max-w-[800px] mb-[60px]">
+    <div className="w-[90%] mx-auto max-w-[1280px] mb-[60px]">
       <h2
         id="story-heading"
         className="mb-[8px] text-center text-[40px] lg:text-[48px] font-[400] leading-[100%] faustina-font"
