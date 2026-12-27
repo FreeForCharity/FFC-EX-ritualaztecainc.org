@@ -72,9 +72,16 @@ describe('Community-Impact', () => {
     render(<CommunityImpact lang="es" />)
     const kickoff = spanishGatherings.find((g) => g.videos)!
     fireEvent.click(screen.getByRole('button', { name: /1 foto · 2 videos/ }))
-    const { label, description } = kickoff.videos![0]
-    expect(description).not.toBe(gatherings.find((g) => g.videos)!.videos![0].description)
-    expect(screen.getByLabelText(label)).toHaveAccessibleDescription(description)
+    const english = gatherings.find((g) => g.videos)!.videos!
+    const total = kickoff.photos!.length + kickoff.videos!.length
+    for (const [i, { label, description }] of kickoff.videos!.entries()) {
+      // Step past any photo between the videos.
+      for (let step = 0; step < total && !screen.queryByLabelText(label); step++) {
+        fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
+      }
+      expect(description).not.toBe(english[i].description)
+      expect(screen.getByLabelText(label)).toHaveAccessibleDescription(description)
+    }
   })
 
   it("renders nothing on the supporting organization's own site", () => {
