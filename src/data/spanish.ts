@@ -56,7 +56,7 @@ export const spanishPrograms: Program[] = configuredPrograms.map((program) => ({
 
 export const metricText: Record<string, { value?: string; label: string }> = {
   'Free Classes': { value: '2 por semana', label: 'Clases gratuitas' },
-  'Community Hosts': { label: 'Anfitriones comunitarios' },
+  'Past Community Hosts': { label: 'Anfitriones comunitarios anteriores' },
 }
 
 // Keyed by the gathering's date.

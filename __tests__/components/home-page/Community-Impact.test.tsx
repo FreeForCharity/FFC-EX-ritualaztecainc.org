@@ -1,7 +1,7 @@
 import React from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import CommunityImpact from '../../../src/components/home-page/Community-Impact'
-import { gatherings } from '@/data/community-impact'
+import { communityHosts, gatherings } from '@/data/community-impact'
 import { spanishGatherings } from '@/data/spanish'
 import { asCharitySite, asSupporterSite, restoreSiteConfig } from '../../helpers/site-identity'
 
@@ -82,6 +82,16 @@ describe('Community-Impact', () => {
       expect(description).not.toBe(english[i].description)
       expect(screen.getByLabelText(label)).toHaveAccessibleDescription(description)
     }
+  })
+
+  it.each([
+    [undefined, 'Past Community Hosts'],
+    ['es' as const, 'Anfitriones comunitarios anteriores'],
+  ])('lists every host under the host count (%s)', (lang, label) => {
+    render(<CommunityImpact lang={lang} />)
+    const block = screen.getByText(label).closest('li')!
+    expect(block).toHaveTextContent(String(communityHosts.length))
+    expect(block).toHaveTextContent(communityHosts.join(' · '))
   })
 
   it("renders nothing on the supporting organization's own site", () => {
