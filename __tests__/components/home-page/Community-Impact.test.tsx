@@ -2,6 +2,7 @@ import React from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import CommunityImpact from '../../../src/components/home-page/Community-Impact'
 import { gatherings } from '@/data/community-impact'
+import { spanishGatherings } from '@/data/spanish'
 import { asCharitySite, asSupporterSite, restoreSiteConfig } from '../../helpers/site-identity'
 
 describe('Community-Impact', () => {
@@ -52,7 +53,7 @@ describe('Community-Impact', () => {
     const kickoff = gatherings.find((g) => g.videos)!
     // The cover video comes first, so the gallery opens on it.
     expect(kickoff.videos![0].name).toBe(kickoff.coverVideo)
-    for (const { name, label } of kickoff.videos!) {
+    for (const { name, label, description } of kickoff.videos!) {
       // Step past any photo between the videos.
       const total = kickoff.photos!.length + kickoff.videos!.length
       for (let step = 0; step < total && !screen.queryByLabelText(label); step++) {
@@ -62,7 +63,18 @@ describe('Community-Impact', () => {
       expect(video).toHaveAttribute('preload', 'none')
       expect(video.getAttribute('poster')).toContain(`${name}.webp`)
       expect(video.querySelector('source')?.getAttribute('src')).toContain(`${name}.mp4`)
+      expect(description).toBeTruthy()
+      expect(video).toHaveAccessibleDescription(description)
     }
+  })
+
+  it('describes each video in Spanish on the Spanish page', () => {
+    render(<CommunityImpact lang="es" />)
+    const kickoff = spanishGatherings.find((g) => g.videos)!
+    fireEvent.click(screen.getByRole('button', { name: /1 foto · 2 videos/ }))
+    const { label, description } = kickoff.videos![0]
+    expect(description).not.toBe(gatherings.find((g) => g.videos)!.videos![0].description)
+    expect(screen.getByLabelText(label)).toHaveAccessibleDescription(description)
   })
 
   it("renders nothing on the supporting organization's own site", () => {
