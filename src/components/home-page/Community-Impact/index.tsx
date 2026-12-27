@@ -43,7 +43,7 @@ const CommunityImpact = ({ lang }: { lang?: Lang }) => {
                 <p className="text-[0.875rem] md:text-[1.125rem] leading-[140%] lato-font">
                   {label}
                 </p>
-                {metric.label === 'Community Hosts' && (
+                {metric.label === 'Past Community Hosts' && (
                   <p className="mt-4 border-y border-[#1D6358]/30 py-4 text-[1.125rem] leading-[150%] lato-font">
                     {communityHosts.join(' · ')}
                   </p>
