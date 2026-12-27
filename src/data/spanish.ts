@@ -56,7 +56,7 @@ export const spanishPrograms: Program[] = configuredPrograms.map((program) => ({
 
 export const metricText: Record<string, { value?: string; label: string }> = {
   'Free Classes': { value: '2 por semana', label: 'Clases gratuitas' },
-  'Community Members Who Have Attended': { label: 'Miembros de la comunidad que han asistido' },
+  'People Have Joined Our Practice': { label: 'Personas se han unido a nuestra práctica' },
   'Past Community Hosts': { label: 'Anfitriones comunitarios anteriores' },
 }
 

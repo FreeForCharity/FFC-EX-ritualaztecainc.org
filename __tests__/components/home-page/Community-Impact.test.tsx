@@ -95,8 +95,8 @@ describe('Community-Impact', () => {
   })
 
   it.each([
-    [undefined, 'Community Members Who Have Attended'],
-    ['es' as const, 'Miembros de la comunidad que han asistido'],
+    [undefined, 'People Have Joined Our Practice'],
+    ['es' as const, 'Personas se han unido a nuestra práctica'],
   ])('shows how many people have attended practice (%s)', (lang, label) => {
     render(<CommunityImpact lang={lang} />)
     expect(screen.getByText(label).closest('li')).toHaveTextContent('104')
