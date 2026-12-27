@@ -1,6 +1,7 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
+import Story from '@/components/about/Story'
 import Mission from '@/components/home-page/Mission'
 import Team from '@/components/home-page/TheFreeForCharityTeam'
 import { pageMetadata } from '@/lib/page-metadata'
@@ -21,6 +22,7 @@ export default function SpanishAbout() {
       <BreadcrumbSchema name={PAGE_NAME} path={CANONICAL_PATH} />
       <h1 className="sr-only">{PAGE_NAME}</h1>
       <Mission lang="es" />
+      <Story lang="es" />
       <Team lang="es" />
     </div>
   )
