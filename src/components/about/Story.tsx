@@ -15,8 +15,17 @@ const STORY: Record<Lang, string[]> = {
 }
 
 const Story = ({ lang = 'en' }: { lang?: Lang }) => (
-  <section id="story" className="pb-[52px]">
+  <section id="story" aria-labelledby="story-heading" className="py-[52px]">
     <div className="w-[90%] mx-auto max-w-[800px] mb-[60px]">
+      <h2
+        id="story-heading"
+        className="mb-[8px] text-center text-[40px] lg:text-[48px] font-[400] leading-[100%] faustina-font"
+      >
+        Totlahtol
+      </h2>
+      <p className="mb-[50px] text-center text-[18px] text-gray-600 lato-font">
+        {lang === 'es' ? 'Nuestra historia' : 'Our Story'}
+      </p>
       {STORY[lang].map((paragraph) => (
         <p key={paragraph} className="mb-[20px] text-[19px] leading-[160%] lato-font">
           {paragraph}
