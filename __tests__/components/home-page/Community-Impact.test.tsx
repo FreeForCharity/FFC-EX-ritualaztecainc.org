@@ -124,6 +124,31 @@ describe('Community-Impact', () => {
     expect(row[0].parentElement!.lastElementChild).toHaveClass('col-span-3')
   })
 
+  it.each([
+    [undefined, 'Past gatherings', 'Previous event', 'Next event'],
+    ['es' as const, 'Encuentros pasados', 'Evento anterior', 'Evento siguiente'],
+  ])('moves the event carousel and wraps at the ends (%s)', (lang, name, previous, next) => {
+    render(<CommunityImpact lang={lang} />)
+    const track = screen.getByRole('region', { name })
+    const scrollTo = jest.fn()
+    Object.defineProperties(track, {
+      scrollWidth: { value: 900 },
+      clientWidth: { value: 300 },
+      scrollLeft: { value: 0, writable: true },
+      scrollTo: { value: scrollTo },
+    })
+    const cards = track.querySelector('ul')!.children
+    Object.defineProperty(cards[1], 'offsetLeft', { value: 332 })
+
+    fireEvent.click(screen.getByRole('button', { name: next }))
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 332 })
+    fireEvent.click(screen.getByRole('button', { name: previous }))
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 600 })
+    track.scrollLeft = 600
+    fireEvent.click(screen.getByRole('button', { name: next }))
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 0 })
+  })
+
   it("renders nothing on the supporting organization's own site", () => {
     asSupporterSite()
     const { container } = render(<CommunityImpact />)

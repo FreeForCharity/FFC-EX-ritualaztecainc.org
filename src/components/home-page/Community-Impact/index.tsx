@@ -4,6 +4,7 @@ import { communityHosts, gatherings, impactMetrics } from '@/data/community-impa
 import { metricText, spanishGatherings } from '@/data/spanish'
 import type { Lang } from '@/lib/i18n'
 import GatheringMedia from './gathering-media'
+import GatheringCarousel from './gathering-carousel'
 
 // UTC on both sides, so the day never shifts with the builder's time zone.
 const formatDate = (iso: string, lang?: Lang) =>
@@ -62,11 +63,11 @@ const CommunityImpact = ({ lang }: { lang?: Lang }) => {
           })}
         </ul>
 
-        <ul className="mt-[40px] grid gap-8 md:grid-cols-3">
+        <GatheringCarousel lang={lang}>
           {(es ? spanishGatherings : gatherings).map((gathering) => (
             <li
               key={gathering.title}
-              className="overflow-hidden rounded-lg border border-[#1D6358]/30 bg-white shadow-sm"
+              className="w-full shrink-0 snap-start overflow-hidden rounded-lg md:w-[calc((100%-4rem)/3)] border border-[#1D6358]/30 bg-white shadow-sm"
             >
               <GatheringMedia
                 lang={lang}
@@ -88,7 +89,7 @@ const CommunityImpact = ({ lang }: { lang?: Lang }) => {
               </div>
             </li>
           ))}
-        </ul>
+        </GatheringCarousel>
       </div>
       <div className="w-[95%] mt-[80px] mx-auto border border-[#1D6358]"></div>
     </section>
