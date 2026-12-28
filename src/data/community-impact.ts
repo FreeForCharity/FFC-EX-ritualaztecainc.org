@@ -2,6 +2,7 @@
 // the charity has confirmed: grant reviewers and event organizers read it.
 
 export const impactMetrics = [
+  { value: '2022', label: 'Practice Established' },
   { value: '2x Weekly', label: 'Free Classes' },
   { value: '104', label: 'People Have Joined Our Practice' },
   { value: '9', label: 'Past Community Hosts' },
