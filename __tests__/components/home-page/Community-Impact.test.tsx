@@ -110,6 +110,21 @@ describe('Community-Impact', () => {
     expect(screen.getByText(label).closest('li')).toHaveTextContent('2022')
   })
 
+  it.each([
+    [undefined, ['Practice Established', 'Free Classes'], 'People Have Joined Our Practice'],
+    [
+      'es' as const,
+      ['Práctica establecida', 'Clases gratuitas'],
+      'Personas se han unido a nuestra práctica',
+    ],
+  ])('puts the year beside the weekly classes (%s)', (lang, pair, people) => {
+    render(<CommunityImpact lang={lang} />)
+    for (const label of pair) {
+      expect(screen.getByText(label).closest('li')).not.toHaveClass('col-span-2')
+    }
+    expect(screen.getByText(people).closest('li')).toHaveClass('col-span-2')
+  })
+
   it("renders nothing on the supporting organization's own site", () => {
     asSupporterSite()
     const { container } = render(<CommunityImpact />)
