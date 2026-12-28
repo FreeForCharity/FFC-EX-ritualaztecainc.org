@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import type { Lang } from '@/lib/i18n'
 
 /**
@@ -11,6 +11,17 @@ const GatheringCarousel = ({ children, lang }: { children: React.ReactNode; lang
   const es = lang === 'es'
   const trackRef = useRef<HTMLDivElement>(null)
 
+  // Where the last press is heading, so a quick second press counts from there
+  // and not from wherever the smooth scroll has got to.
+  const target = useRef<number | null>(null)
+  const settle = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const [status, setStatus] = useState('')
+  useEffect(() => () => clearTimeout(settle.current), [])
+
+  const forget = () => {
+    target.current = null
+  }
+
   const step = (by: 1 | -1) => {
     const track = trackRef.current
     const cards = track?.querySelector('ul')?.children
@@ -19,10 +30,15 @@ const GatheringCarousel = ({ children, lang }: { children: React.ReactNode; lang
     const next = cards[1] as HTMLElement | undefined
     const distance = next ? next.offsetLeft - card.offsetLeft : card.offsetWidth
     const end = track.scrollWidth - track.clientWidth
-    let left = track.scrollLeft + by * distance
-    if (by === 1 && track.scrollLeft >= end - 1) left = 0
-    if (by === -1 && track.scrollLeft <= 1) left = end
-    track.scrollTo({ left })
+    // The last position that still fills the row.
+    const last = distance ? Math.ceil((end - 1) / distance) : 0
+    let index = (target.current ?? Math.round(track.scrollLeft / (distance || 1))) + by
+    if (index > last) index = 0
+    if (index < 0) index = last
+    target.current = index
+    track.scrollTo({ left: Math.min(index * distance, end) })
+    const title = cards[index]?.querySelector('h3')?.textContent
+    setStatus(`${title} (${index + 1} ${es ? 'de' : 'of'} ${cards.length})`)
   }
 
   const button =
@@ -35,10 +51,20 @@ const GatheringCarousel = ({ children, lang }: { children: React.ReactNode; lang
         role="region"
         aria-label={es ? 'Encuentros pasados' : 'Past gatherings'}
         tabIndex={0}
+        onScroll={() => {
+          clearTimeout(settle.current)
+          settle.current = setTimeout(forget, 150)
+        }}
+        // A swipe or wheel takes over from the buttons.
+        onPointerDown={forget}
+        onWheel={forget}
         className="snap-x snap-mandatory overflow-x-auto pb-2 motion-safe:scroll-smooth"
       >
         <ul className="relative flex gap-8">{children}</ul>
       </div>
+      <p aria-live="polite" className="sr-only">
+        {status}
+      </p>
       <div className="mt-4 flex justify-center gap-4">
         <button type="button" onClick={() => step(-1)} className={button}>
           <span aria-hidden="true">‹ </span>

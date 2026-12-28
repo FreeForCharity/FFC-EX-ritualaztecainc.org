@@ -132,7 +132,7 @@ describe('Community-Impact', () => {
     const track = screen.getByRole('region', { name })
     const scrollTo = jest.fn()
     Object.defineProperties(track, {
-      scrollWidth: { value: 900 },
+      scrollWidth: { value: gatherings.length * 332 - 32 },
       clientWidth: { value: 300 },
       scrollLeft: { value: 0, writable: true },
       scrollTo: { value: scrollTo },
@@ -140,11 +140,23 @@ describe('Community-Impact', () => {
     const cards = track.querySelector('ul')!.children
     Object.defineProperty(cards[1], 'offsetLeft', { value: 332 })
 
+    const end = gatherings.length * 332 - 32 - 300
+    const titles = gatherings.map((g) => g.title)
+    const of = lang === 'es' ? 'de' : 'of'
+
+    // Two quick presses move two cards, though the scroll has not moved yet.
     fireEvent.click(screen.getByRole('button', { name: next }))
-    expect(scrollTo).toHaveBeenLastCalledWith({ left: 332 })
+    fireEvent.click(screen.getByRole('button', { name: next }))
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 664 })
+    expect(screen.getByText(`${titles[2]} (3 ${of} ${titles.length})`)).toHaveAttribute(
+      'aria-live',
+      'polite'
+    )
     fireEvent.click(screen.getByRole('button', { name: previous }))
-    expect(scrollTo).toHaveBeenLastCalledWith({ left: 600 })
-    track.scrollLeft = 600
+    fireEvent.click(screen.getByRole('button', { name: previous }))
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: 0 })
+    fireEvent.click(screen.getByRole('button', { name: previous }))
+    expect(scrollTo).toHaveBeenLastCalledWith({ left: end })
     fireEvent.click(screen.getByRole('button', { name: next }))
     expect(scrollTo).toHaveBeenLastCalledWith({ left: 0 })
   })
