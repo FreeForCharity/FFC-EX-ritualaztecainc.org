@@ -141,7 +141,7 @@ describe('Community-Impact', () => {
     Object.defineProperty(cards[1], 'offsetLeft', { value: 332 })
 
     const end = gatherings.length * 332 - 32 - 300
-    const titles = gatherings.map((g) => g.title)
+    const titles = (lang === 'es' ? spanishGatherings : gatherings).map((g) => g.title)
     const of = lang === 'es' ? 'de' : 'of'
 
     // Two quick presses move two cards, though the scroll has not moved yet.

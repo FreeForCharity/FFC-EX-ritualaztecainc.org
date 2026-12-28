@@ -31,12 +31,12 @@ const GatheringCarousel = ({ children, lang }: { children: React.ReactNode; lang
     const distance = next ? next.offsetLeft - card.offsetLeft : card.offsetWidth
     const end = track.scrollWidth - track.clientWidth
     // The last position that still fills the row.
-    const last = distance ? Math.ceil((end - 1) / distance) : 0
+    const last = distance ? Math.round(end / distance) : 0
     let index = (target.current ?? Math.round(track.scrollLeft / (distance || 1))) + by
     if (index > last) index = 0
     if (index < 0) index = last
     target.current = index
-    track.scrollTo({ left: Math.min(index * distance, end) })
+    track.scrollTo({ left: index === last ? end : index * distance })
     const title = cards[index]?.querySelector('h3')?.textContent
     setStatus(`${title} (${index + 1} ${es ? 'de' : 'of'} ${cards.length})`)
   }
