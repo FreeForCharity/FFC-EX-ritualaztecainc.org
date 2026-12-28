@@ -111,18 +111,17 @@ describe('Community-Impact', () => {
   })
 
   it.each([
-    [undefined, ['Practice Established', 'Free Classes'], 'People Have Joined Our Practice'],
+    [undefined, ['Practice Established', 'Free Classes', 'People Have Joined Our Practice']],
     [
       'es' as const,
-      ['Práctica establecida', 'Clases gratuitas'],
-      'Personas se han unido a nuestra práctica',
+      ['Práctica establecida', 'Clases gratuitas', 'Personas se han unido a nuestra práctica'],
     ],
-  ])('puts the year beside the weekly classes (%s)', (lang, pair, people) => {
+  ])('shows the first three numbers in one row (%s)', (lang, labels) => {
     render(<CommunityImpact lang={lang} />)
-    for (const label of pair) {
-      expect(screen.getByText(label).closest('li')).not.toHaveClass('col-span-2')
-    }
-    expect(screen.getByText(people).closest('li')).toHaveClass('col-span-2')
+    const row = labels.map((label) => screen.getByText(label).closest('li')!)
+    expect(row[0].parentElement).toHaveClass('grid-cols-3')
+    for (const item of row) expect(item).not.toHaveClass('col-span-3')
+    expect(row[0].parentElement!.lastElementChild).toHaveClass('col-span-3')
   })
 
   it("renders nothing on the supporting organization's own site", () => {
