@@ -39,7 +39,7 @@ const CommunityImpact = ({ lang }: { lang?: Lang }) => {
               <li
                 key={metric.label}
                 className={`border-b border-[#1D6358]/30 px-2 pb-8 ${
-                  ['Practice Established', 'Past Community Hosts'].includes(metric.label)
+                  ['People Have Joined Our Practice', 'Past Community Hosts'].includes(metric.label)
                     ? 'col-span-2'
                     : ''
                 }`}
