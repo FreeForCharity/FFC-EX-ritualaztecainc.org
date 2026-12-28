@@ -102,6 +102,14 @@ describe('Community-Impact', () => {
     expect(screen.getByText(label).closest('li')).toHaveTextContent('104')
   })
 
+  it.each([
+    [undefined, 'Practice Established'],
+    ['es' as const, 'Práctica establecida'],
+  ])('shows the year the practice was established (%s)', (lang, label) => {
+    render(<CommunityImpact lang={lang} />)
+    expect(screen.getByText(label).closest('li')).toHaveTextContent('2022')
+  })
+
   it("renders nothing on the supporting organization's own site", () => {
     asSupporterSite()
     const { container } = render(<CommunityImpact />)
