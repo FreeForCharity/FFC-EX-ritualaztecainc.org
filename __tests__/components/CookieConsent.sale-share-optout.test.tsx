@@ -72,7 +72,13 @@ jest.mock('../../src/lib/analytics.config', () => {
   const actual = jest.requireActual('../../src/lib/analytics.config')
   return {
     ...actual,
-    analyticsConfig: { ...actual.analyticsConfig, metaPixelId: '123456789012345' },
+    analyticsConfig: {
+      ...actual.analyticsConfig,
+      metaPixelId: '123456789012345',
+      // Inert here: the direct GA4 loader's inline script would push gtag
+      // calls into the dataLayer these tests read.
+      gaMeasurementId: 'G-XXXXXXXXXX',
+    },
   }
 })
 

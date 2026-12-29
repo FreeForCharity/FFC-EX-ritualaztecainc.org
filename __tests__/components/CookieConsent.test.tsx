@@ -3,6 +3,16 @@ import { render, screen, waitFor } from '@testing-library/react'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import CookieConsent from '../../src/components/cookie-consent'
 
+// These tests cover consent handling, so the direct GA4 loader stays inert:
+// its inline script would otherwise run here and replace window.gtag.
+jest.mock('../../src/lib/analytics.config', () => {
+  const actual = jest.requireActual('../../src/lib/analytics.config')
+  return {
+    ...actual,
+    analyticsConfig: { ...actual.analyticsConfig, gaMeasurementId: 'G-XXXXXXXXXX' },
+  }
+})
+
 // Extend Jest matchers
 expect.extend(toHaveNoViolations)
 
@@ -156,7 +166,7 @@ describe('CookieConsent Google Consent Mode integration', () => {
   })
 
   it('keeps the direct GA4 loader inert while the measurement ID is the placeholder', async () => {
-    // The template ships the placeholder G-XXXXXXXXXX, so even though the
+    // With the placeholder G-XXXXXXXXXX, even though the
     // GA4 loader now runs on every pageview (Consent Mode gates storage,
     // not loading), no gtag.js script may be injected until a real ID is
     // configured — GTM delivers GA4 for fleet sites.
