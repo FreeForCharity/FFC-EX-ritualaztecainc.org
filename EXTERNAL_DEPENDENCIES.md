@@ -44,9 +44,12 @@ These are services we directly integrate into our application code.
   container. Ritual Azteca's own (`gaMeasurementId`, `G-R50P84B5FL`) is loaded directly by
   `src/components/cookie-consent/index.tsx` under the same Consent Mode defaults. Never add the
   same property in both places, or every visit counts twice
-- **Location:** `src/components/google-tag-manager/index.tsx`
+- **Location:** `src/components/google-tag-manager/index.tsx` (Free For Charity's) and
+  `src/components/cookie-consent/index.tsx` (Ritual Azteca's)
 - **Data Collected:** Page views, session duration, user demographics, device information
-- **User Control:** Requires explicit user consent via cookie banner
+- **User Control:** Loads before any banner choice. Outside the EEA, UK and Switzerland analytics
+  cookies are set from the first visit and can be turned off in cookie preferences; inside them,
+  cookies are set only after the visitor accepts
 - **Privacy Policy:** https://policies.google.com/privacy
 - **Opt-out:** https://tools.google.com/dlpage/gaoptout
 
