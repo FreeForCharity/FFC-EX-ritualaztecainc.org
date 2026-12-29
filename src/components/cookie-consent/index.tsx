@@ -676,7 +676,7 @@ export default function CookieConsent() {
                 which require cookies to function properly.
               </p>
               <p className="text-xs text-gray-500">
-                Services: Zeffy (Donation Processing), Microsoft Forms (Application Forms - may
+                Services: Givebutter (Donation Processing), Microsoft Forms (Application Forms - may
                 include HubSpot analytics)
               </p>
             </div>

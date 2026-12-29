@@ -173,11 +173,12 @@ export default function CookiePolicy() {
             </p>
           </div>
 
-          {/* Zeffy */}
+          {/* Givebutter */}
           <div className="bg-gray-50 p-4 rounded-lg mb-4">
-            <h3 className="font-semibold mb-2 text-[#333]">Zeffy Donation Platform</h3>
+            <h3 className="font-semibold mb-2 text-[#333]">Givebutter Donation Platform</h3>
             <p className="text-sm mb-2 text-[#666]">
-              Zero-fee donation processing platform embedded on our website to accept donations.
+              Donation platform that our Donate button opens, on its own website, to accept
+              donations.
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
@@ -190,9 +191,9 @@ export default function CookiePolicy() {
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="py-2 pr-4 font-mono text-[#666]">Zeffy</td>
+                    <td className="py-2 pr-4 font-mono text-[#666]">Givebutter</td>
                     <td className="py-2 pr-4 text-[#666]">Donation form and payment processing</td>
-                    <td className="py-2 text-[#666]">Embedded on donation section</td>
+                    <td className="py-2 text-[#666]">When you choose Donate</td>
                   </tr>
                 </tbody>
               </table>
@@ -200,12 +201,12 @@ export default function CookiePolicy() {
             <p className="text-xs mt-2 text-gray-600">
               Privacy Policy:{' '}
               <a
-                href="https://support.zeffy.com/legal-data-privacy-security"
+                href="https://givebutter.com/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
               >
-                https://support.zeffy.com/legal-data-privacy-security
+                https://givebutter.com/privacy
               </a>
             </p>
           </div>
