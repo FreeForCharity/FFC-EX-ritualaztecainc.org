@@ -257,7 +257,7 @@ export const siteConfig: SiteConfig = {
   mission:
     'Preserving, teaching, and practicing indigenous Mesoamerican culture through traditional Aztec dance, music, and art.',
   // Empty = a charity's Donate / Volunteer sections email contactEmail instead.
-  donationUrl: 'https://www.zeffy.com/en-US/donation-form/ritual-azteca-inc',
+  donationUrl: 'https://givebutter.com/support-ritual-azteca-inc',
   volunteerUrl:
     'https://www.idealist.org/en/nonprofit/ef77a74d78044c49842e3b0a9d5000b1-ritual-azteca-inc-los-angeles',
   description:
