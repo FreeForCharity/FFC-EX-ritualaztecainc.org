@@ -82,13 +82,14 @@ export default function CookieConsent() {
   // tags speak Consent Mode, so the bootstrap in src/lib/consent-mode.ts
   // gates their cookie STORAGE by region while the script itself loads on
   // every pageview (a visitor who has not opted in is measured via
-  // cookieless pings only, in the EEA/UK/CH). With the shipped placeholder
-  // ID this loader is inert — GTM delivers GA4 for fleet sites.
+  // cookieless pings only, in the EEA/UK/CH). With a placeholder ID
+  // this loader is inert.
   const loadGoogleAnalytics = useCallback(() => {
     if (
       typeof window !== 'undefined' &&
       isConfigured(GA_MEASUREMENT_ID) &&
-      !document.querySelector('script[src*="googletagmanager.com/gtag"]')
+      // Only skip for this same ID: GTM may load another property's tag first.
+      !document.querySelector(`script[src*="gtag/js?id=${GA_MEASUREMENT_ID}"]`)
     ) {
       const gaScript = document.createElement('script')
       gaScript.async = true

@@ -155,18 +155,18 @@ describe('CookieConsent Google Consent Mode integration', () => {
     })
   })
 
-  it('keeps the direct GA4 loader inert while the measurement ID is the placeholder', async () => {
-    // The template ships the placeholder G-XXXXXXXXXX, so even though the
-    // GA4 loader now runs on every pageview (Consent Mode gates storage,
-    // not loading), no gtag.js script may be injected until a real ID is
-    // configured — GTM delivers GA4 for fleet sites.
+  it("loads the charity's GA4 property even when GTM already loaded another", async () => {
+    const other = document.createElement('script')
+    other.src = 'https://www.googletagmanager.com/gtag/js?id=G-OTHER00000'
+    document.head.appendChild(other)
+
     render(<CookieConsent />)
 
     await waitFor(() => {
-      expect(screen.queryByText(/cookies/i)).toBeInTheDocument()
+      expect(document.querySelectorAll('script[src*="gtag/js?id=G-R50P84B5FL"]')).toHaveLength(1)
     })
 
-    expect(document.querySelector('script[src*="googletagmanager.com/gtag"]')).toBeNull()
+    document.querySelectorAll('script[src*="googletagmanager.com/gtag"]').forEach((s) => s.remove())
   })
 
   it('deletes non-granted categories’ cookies on load, even without a prior stored grant', async () => {
