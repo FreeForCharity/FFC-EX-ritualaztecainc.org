@@ -29,7 +29,8 @@ These are services we directly integrate into our application code.
 - **Purpose:** Tag management system for analytics and marketing pixels
 - **GTM ID:** `GTM-535MT8TR`, this site's own container (set in `src/lib/analytics.config.ts`)
 - **Who runs it:** Free For Charity, in this site's own container and its own Google Analytics
-  property. If Ritual Azteca adds Google Analytics of its own, Free For Charity's comes off the site.
+  property. Ritual Azteca has now added Google Analytics of its own, so Free For Charity's is due to
+  come off the site; both run until it does.
 - **Implementation:** `src/components/google-tag-manager/index.tsx`
 - **Load Strategy:** `lazyOnload` for better performance
 - **Data Collected:** Page views, user interactions, custom events
@@ -39,8 +40,10 @@ These are services we directly integrate into our application code.
 #### 2. Google Analytics
 
 - **Purpose:** Website traffic and user behavior analytics
-- **Implementation:** Loaded by this site's Tag Manager container. `gaMeasurementId` stays a
-  placeholder on purpose, because filling it in as well would count every visit twice
+- **Implementation:** Two separate properties. Free For Charity's is loaded by the Tag Manager
+  container. Ritual Azteca's own (`gaMeasurementId`, `G-R50P84B5FL`) is loaded directly by
+  `src/components/cookie-consent/index.tsx` under the same Consent Mode defaults. Never add the
+  same property in both places, or every visit counts twice
 - **Location:** `src/components/google-tag-manager/index.tsx`
 - **Data Collected:** Page views, session duration, user demographics, device information
 - **User Control:** Requires explicit user consent via cookie banner

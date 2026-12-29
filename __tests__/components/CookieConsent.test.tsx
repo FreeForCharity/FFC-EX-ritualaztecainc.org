@@ -166,7 +166,7 @@ describe('CookieConsent Google Consent Mode integration', () => {
   })
 
   it('keeps the direct GA4 loader inert while the measurement ID is the placeholder', async () => {
-    // With the placeholder G-XXXXXXXXXX, so even though the
+    // With the placeholder G-XXXXXXXXXX, even though the
     // GA4 loader now runs on every pageview (Consent Mode gates storage,
     // not loading), no gtag.js script may be injected until a real ID is
     // configured — GTM delivers GA4 for fleet sites.
